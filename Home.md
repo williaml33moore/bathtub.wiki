@@ -12,4 +12,4 @@ B.A.T.H.T.U.B.:
 - Behavior
 
 
-_More information coming soon!_
+[Docs](https://github.com/williaml33moore/bathtub/wiki/Docs)
