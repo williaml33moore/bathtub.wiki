@@ -12,6 +12,4 @@ B.A.T.H.T.U.B.:
 - Behavior
 
 
-[Docs](https://github.com/williaml33moore/bathtub/wiki/Docs)
 [Docs](Docs)
-<Docs>
