@@ -2,4 +2,7 @@
 
 This is the technical documentation for Bathtub.
 
-* [Docs](Docs)
+| Page | Description |
+| :--- | :---------- |
+| [Docs](Docs) | Technical documentation |
+
