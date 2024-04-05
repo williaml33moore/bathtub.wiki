@@ -26,7 +26,7 @@ We do _not_ recommend storing everything in a single directory like this on an a
 
 ## Gherkin Feature File
 
-The Bathtub flow begins with a Gherkin Feature File.
+The Bathtub flow begins with a Gherkin feature file.
 Presumably teammates gather to discuss the behavior of a new feature, and formulate their findings in a plain text file like this.
 The ALU Division feature file is [alu_division.feature](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/alu_division.feature):
 
@@ -49,7 +49,7 @@ Feature: Arithmetic Logic Unit division operations
         Then the DIV_BY_ZERO flag should be raised
 ```
 
-It's a complete, but very small sample that illustrates only the basics of the Gherkin language.
+It's a functional, but very small sample that illustrates only the basics of the Gherkin language.
 
 Comments begin with _#_. 
 This comment helpfully demonstrates the convention that feature filenames end with the suffix “.feature.”
@@ -147,7 +147,7 @@ Input opcode (0 = add, 1 = subtract, 2 = multiply, 3 = divide)
 Output result
 
 `logic[31:0] status`: \
-Outpus status flags (bit[0] = OKAY, bit[2] = DIV_BY_ZERO error, bit[2] = invalid opcode error)
+Outpus status flags (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid opcode error)
 
 
 ### Module
@@ -208,3 +208,91 @@ endmodule : alu
 ```
 
 It's simple combinational logic that continuously outputs an arithmetic result and status based on the operand and opcode inputs.
+
+
+## Testbench
+
+Now that we have a DUT and its interface, we can build a testbench.
+
+The testbench is in [testbench.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/testbench.sv).
+This file consists of:
+* A testbench `top` module
+* A UVM environment class
+* A UVM virtual sequencer class
+* A UVM virtual sequence base class, compatible with the virtual sequencer
+* A UVM test
+
+Following the familiar refrain, everything is as minimal as possible with the sole goal of validating the examples in the paper.
+This is not representative of best practices for a working verification environment.
+
+### Testbench Top Module
+
+```Verilog
+module top();
+
+  import uvm_pkg::*;
+  
+  typedef enum {ADD=0, SUBTRACT=1, MULTIPLY=2, DIVIDE=3} op_type;
+  typedef enum {OKAY=0, DIV_BY_ZERO=1, OP_ERR=2} status_type;
+
+  alu_if vif();
+  alu dut(vif);
+
+  initial begin
+    $timeformat(0, 3, "s", 20);
+    uvm_config_db#(virtual alu_if)::set(uvm_coreservice_t::get().get_root(), "top", "vif", vif);
+    run_test();
+  end
+
+...
+
+`include "alu_step_definition.svh"
+
+endmodule : top
+```
+
+The top module of the simulation instantiates the DUT module and its interface, and passes the interface to the module.
+
+The `initial` block stores the interface virtually in the UVM configuration database using `uvm_root` as context. Then it calls `run_test()`.
+
+The file which declares our step definitions, `alu_step_definition.svh`, is included near the bottom of the module. 
+Adding these step definitions is the only change to the top module required for Bathtub.
+
+
+### UVM Environment Class
+
+Module `top` defines a UVM environment class for the ALU, extending base class `uvm_env`:
+
+```SystemVerilog
+  class alu_env extends uvm_env;
+    `uvm_component_utils(alu_env)
+
+    alu_sequencer alu_vseqr;
+    virtual alu_if vif;
+
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction : new
+
+    virtual function void build_phase(uvm_phase phase);
+      alu_vseqr = alu_sequencer::type_id::create("alu_vseqr", this);
+    endfunction : build_phase
+
+    virtual function void connect_phase(uvm_phase phase);
+      bit ok;
+
+      ok = uvm_config_db#(virtual alu_if)::get(uvm_coreservice_t::get().get_root(), "top", "vif", vif);
+      assert (ok);
+      assert_vif_not_null : assert (vif != null);
+      alu_vseqr.vif = vif;
+    endfunction : connect_phase
+
+  endclass : alu_env
+```
+
+The build phase instantiates our virtual sequencer, `alu_vseqr`, described in the following section.
+
+The connect phase retrieves the virtual interface from the UVM configuration database and passes it to the virtual sequencer.
+
+The environment has no dependencies on Bathtub.
+This environment could be used unchanged from a "normal" test bench without Bathtub.
