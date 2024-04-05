@@ -1,15 +1,5 @@
-# Bathtub
+# Bathtub Wiki
 
-BDD Gherkin implementation in native SystemVerilog, based on UVM.
+This is the technical documentation for Bathtub.
 
-B.A.T.H.T.U.B.:
-- BDD
-- Automated
-- Tests
-- Helping
-- Teams
-- Understand
-- Behavior
-
-
-[Docs](Docs)
+* [Docs](Docs)
