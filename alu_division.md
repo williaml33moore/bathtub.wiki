@@ -3,9 +3,9 @@
 ## Introduction
 
 ALU Division is a small example of a complete Bathtub environment.
-It depicts 
+It depicts a simple arithmetic logic unit (ALU) that can do integer division.
 This example is included in the DVCon U.S. 2024 paper, “Gherkin Implementation in SystemVerilog Brings Agile Behavior-Driven Development to UVM.”
-The paper contains:
+The paper contains complete code for:
 * The ALU Division Gherkin feature file
 * Two step definitions
 * The Bathtub UVM test
@@ -21,14 +21,14 @@ It is open freely for viewing, but registration is required to run it.
 
 Most the files from EDA Playground have been downloaded and committed to the GitHub repository here: <https://github.com/williaml33moore/bathtub/tree/main/examples/alu_division>.
 EDA Playground downloads the entire playground--input and output files--in a single directory called `results`.
-The entire `results` directory (minus a few unnecessary files) is committed in the repository for simplicity.
+The entire `results` directory (minus a few unnecessary files) is committed to the repository for simplicity.
 We do _not_ recommend storing everything in a single directory like this on an actual ASIC project.
 
 
 ## Gherkin Feature File
 
 The Bathtub flow begins with a Gherkin feature file.
-Presumably teammates gather to discuss the behavior of a new feature, and formulate their findings in a plain text file like this.
+Presumably teammates gather to discuss the behavior of a new feature and formulate their findings in a plain text file like this.
 The ALU Division feature file is [alu_division.feature](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/alu_division.feature):
 
 ```Gherkin
@@ -88,8 +88,8 @@ The text following each keyword is arbitrary, not subject to any syntactic or gr
 
 The feature file describes what our RTL should do.
 The RTL file is [design.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/design.sv).
-This is very simple Verilog code for a combinational arithmetic logic unit that can add, subtract, multiply, and divide two 16-bit integers.
-It's not intended to be synthesizable; it only needs to satisfy our sample feature file.
+This is very simple Verilog code for a combinational arithmetic logic unit that can add, subtract, multiply, and do integer division on two 16-bit integers.
+It's not intended to be realistic or synthesizable; it only needs to satisfy our sample feature file.
 The file contains a Verilog interface and a module.
 
 ### Interface
@@ -165,8 +165,8 @@ module alu (alu_if i);
   OP_DIVIDE = 3;
   
   localparam int unsigned
-  	STATUS_OKAY = 0,
-  	STATUS_DIV_BY_ZERO = 1,
+    STATUS_OKAY = 0,
+    STATUS_DIV_BY_ZERO = 1, f
     STATUS_OP_ERR = 2;
   
   always_comb begin
@@ -175,23 +175,23 @@ module alu (alu_if i);
     case (i.dut.operation)
       OP_ADD : begin
         i.dut.result = i.dut.operand_a + i.dut.operand_b;
-   		i.dut.status[STATUS_OKAY] = 1;
+        i.dut.status[STATUS_OKAY] = 1;
       end
       
       OP_SUBTRACT : begin
         i.dut.result = i.dut.operand_a - i.dut.operand_b;
-   		i.dut.status[STATUS_OKAY] = 1;
+        i.dut.status[STATUS_OKAY] = 1;
       end
       
       OP_MULTIPLY : begin
         i.dut.result = i.dut.operand_a * i.dut.operand_b;
-   		i.dut.status[STATUS_OKAY] = 1;
+        i.dut.status[STATUS_OKAY] = 1;
       end
       
       OP_DIVIDE : begin
         if (i.dut.operand_b != 0) begin
           i.dut.result = i.dut.operand_a / i.dut.operand_b;
-   		  i.dut.status[STATUS_OKAY] = 1;
+          i.dut.status[STATUS_OKAY] = 1;
         end
         else begin
           i.dut.result = 0;
@@ -260,6 +260,7 @@ The `initial` block stores the interface virtually in the UVM configuration data
 
 The file which declares our step definitions, `alu_step_definition.svh`, is included near the bottom of the module. 
 Adding these step definitions is the only change to the top module required for Bathtub.
+Step definitions are UVM sequences, so you should include or read them the same way you include or read your other sequences.
 
 
 ### UVM Environment Class
@@ -327,8 +328,8 @@ Like the environment, the sequencer does not require any changes for Bathtub.
 ### UVM Virtual Sequence Base Class
 
 We need virtual sequences to run on our virtual sequencer.
-To avoid repetition we declare a base class that all our sequences can extend.
-The base class contains common setup and covenient API methods our sequences can use.
+Following standard object-oriented programming practices, we declare a base class that all our sequences can extend.
+The base class contains common setup and convenient API methods our sequences can use to access the DUT.
 
 ```SystemVerilog
   class alu_base_vsequence extends uvm_sequence#(uvm_sequence_item);
@@ -430,6 +431,8 @@ In the run phase, we configure `bathtub` with a handle to the virtual sequencer 
 This way Bathtub is able to run sequences on our virtual sequencer.
 
 Next, the run phase pushes our Gherkin feature filename `alu_division.feature` onto `bathtub`'s queue of file names.
+In EDA Playground, all source files are in the same directory--the simulation directory--so the pathname is relative and correct.
+If the feature files were in a different directory, the filenames passed to `bathtub` would require correct absolute or relative pathnames.
 We hard-code the filename inside the test.
 Best practice would be to pass filenames into the test through some more flexible run-time means, such as a plusarg.
 Finally the run phase launches `bathtub` with the `bathtub::run_test()` task, guarded by an objection.
