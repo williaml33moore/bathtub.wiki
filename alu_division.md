@@ -3,6 +3,7 @@
 ## Introduction
 
 ALU Division is a small example of a complete Bathtub environment.
+It depicts 
 This example is included in the DVCon U.S. 2024 paper, “Gherkin Implementation in SystemVerilog Brings Agile Behavior-Driven Development to UVM.”
 The paper contains:
 * The ALU Division Gherkin feature file
@@ -151,7 +152,9 @@ Outpus status flags (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid
 
 
 ### Module
+
 Here is the module:
+
 ```Verilog
 module alu (alu_if i);
 
@@ -220,7 +223,7 @@ This file consists of:
 * A UVM environment class
 * A UVM virtual sequencer class
 * A UVM virtual sequence base class, compatible with the virtual sequencer
-* A UVM test
+* A UVM test class
 
 Following the familiar refrain, everything is as minimal as possible with the sole goal of validating the examples in the paper.
 This is not representative of best practices for a working verification environment.
@@ -294,5 +297,139 @@ The build phase instantiates our virtual sequencer, `alu_vseqr`, described in th
 
 The connect phase retrieves the virtual interface from the UVM configuration database and passes it to the virtual sequencer.
 
+In the interest of simplicity, this environment has no additional customary components like UVM agents or scoreboards.
+
 The environment has no dependencies on Bathtub.
 This environment could be used unchanged from a "normal" test bench without Bathtub.
+
+
+### UVM Virtual Sequencer
+
+Our UVM virtual sequencer class is as follows:
+
+```SystemVerilog
+  class alu_sequencer extends uvm_sequencer#(uvm_sequence_item);
+    `uvm_component_utils(alu_sequencer)
+    virtual alu_if vif;
+
+    function new (string name="alu_sequencer", uvm_component parent) ;
+      super.new(name, parent);
+    endfunction : new
+  endclass
+```
+
+Our minimal test bench does not have agents, sub-sequencers, or sequence items, so the sequencer is quite small.
+All it needs is the DUT's virtual interface, which it gets from the environment.
+
+Like the environment, the sequencer does not require any changes for Bathtub.
+
+
+### UVM Virtual Sequence Base Class
+
+We need virtual sequences to run on our virtual sequencer.
+To avoid repetition we declare a base class that all our sequences can extend.
+The base class contains common setup and covenient API methods our sequences can use.
+
+```SystemVerilog
+  class alu_base_vsequence extends uvm_sequence#(uvm_sequence_item);
+    `uvm_object_utils(alu_base_vsequence)
+    `uvm_declare_p_sequencer(alu_sequencer)
+    
+    function new(string name="alu_base_vsequence");
+      super.new(name);
+      set_automatic_phase_objection(1);
+    endfunction : new
+    
+    task set_operand_A(bit[15:0] operand_A);
+      `uvm_info(get_name(), "set_operand_A", UVM_MEDIUM)
+      p_sequencer.vif.driver.operand_a = operand_A;
+    endtask : set_operand_A
+    
+    task set_operand_B(bit[15:0] operand_B);
+      `uvm_info(get_name(), "set_operand_B", UVM_MEDIUM)
+      p_sequencer.vif.driver.operand_b = operand_B;
+    endtask : set_operand_B
+    
+    task do_operation(bit[3:0] operation);
+      `uvm_info(get_name(), "set_operation", UVM_MEDIUM)
+      p_sequencer.vif.driver.operation = operation;
+    endtask : do_operation
+    
+    task get_result(output bit[31:0] result);
+      `uvm_info(get_name(), "get_result", UVM_MEDIUM)
+      result = p_sequencer.vif.driver.result;
+    endtask : get_result
+    
+    task get_div_by_zero_flag(output bit div_by_zero_flag);
+      bit[31:0] status;
+      `uvm_info(get_name(), "get_div_by_zero_flag", UVM_MEDIUM)
+      status = p_sequencer.vif.driver.status;
+      div_by_zero_flag = status[DIV_BY_ZERO];
+    endtask : get_div_by_zero_flag
+    
+  endclass : alu_base_vsequence
+```
+
+We use the \``uvm_declare_p_sequencer` macro to declare a `p_sequencer` variable and assign it to the parent sequencer.
+
+Instead of executing sequence items on a driver, our sequencer simply declares "setter" and "getter" accessor methods to peek and poke the signals of the virtual interface `driver` modport directly.
+
+* `set_oerand_A()`
+* `set_operand_B()`
+* `do_operation()` // sets DUT opcode input
+* `get_result()`
+* `get_div_by_zero_flag()` // reads DUT status flag output bit\[1\]
+
+Like our other components, this sequence base class is unchanged for Bathtub.
+
+
+## UVM Test Class
+
+The last item in the file is the UVM test class.
+The test is similar to other tests, but it does require special modifications for Bathtub.
+
+```SystemVerilog
+  class bathtub_test extends uvm_test;
+    `uvm_component_utils(bathtub_test)
+    alu_env my_alu_env; // uvm_env containing the virtual sequencer
+    bathtub_pkg::bathtub bathtub;
+
+    function new(string name = "bathtub_test", uvm_component parent = null);
+      super.new(name, parent);
+    endfunction : new
+
+    virtual function void build_phase(uvm_phase phase);
+      bathtub = bathtub_pkg::bathtub::type_id::create("bathtub");
+      super.build_phase(phase);
+      my_alu_env = alu_env::type_id::create("my_alu_env", this);
+    endfunction : build_phase
+    
+    task run_phase(uvm_phase phase);
+      bathtub.configure(my_alu_env.alu_vseqr); // Virtual sequencer
+      bathtub.feature_files.push_back("alu_division.feature"); // Feature file
+      phase.raise_objection(this);
+      bathtub.run_test(phase); // Run Bathtub!
+      phase.drop_objection(this);
+    endtask : run_phase
+
+  endclass : bathtub_test
+```
+
+We call our test class `bathtub_test` to signify that it will run Bathtub.
+Recall that you will pass this test name to the simulator on the command line, i.e., `+UVM_TESTNAME=bathtub_test`.
+Our test extends raw base class `uvm_test`.
+If your project has a custom base class for tests, your Bathtub test could likely extend that same custom base class.
+
+In the build phase, our test instantiates a `bathtub_pkg::bathtub` object and calls it `bathtub`.
+It also instantiates an ALU environment object.
+
+Note that this test does not specify a default sequence to run.
+It "runs" `bathtub` instead.
+
+In the run phase, we configure `bathtub` with a handle to the virtual sequencer instance inside the environment, `my_alu_env.alu_vseqr`.
+This way Bathtub is able to run sequences on our virtual sequencer.
+
+Next, the run phase pushes our Gherkin feature filename `alu_division.feature` onto `bathtub`'s queue of file names.
+We hard-code the filename inside the test.
+Best practice would be to pass filenames into the test through some more flexible run-time means, such as a plusarg.
+Finally the run phase launches `bathtub` with the `bathtub::run_test()` task, guarded by an objection.
