@@ -134,13 +134,13 @@ This interface has modports for the DUT, the testbench driver, and a testbench m
 This example doesn't have a monitor, but the modport is included for symmetry.
 
 The DUT's interface is:
-| Port | Direction | Type | Description |
-| :--- | :-------- | :--- | :---------- |
-| `operand_a` | `input` | `logic[15:0]` | operand A |
-| `operand_b` | `input` | `logic[15:0]` | operand B |
-| `operation` | `input` | `logic[3:0]` | opcode (0 = add, 1 = subtract, 2 = multiply, 3 = divide) |
-| `result` | `output` | `logic[31:0]` | result of operation `A op B` |
-| `status` | `output` | `logic[31:0]` | status flags following operation (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid opcode error) |
+| Port        | Direction | Type          | Description |
+| :---------- | :-------- | :------------ | :---------- |
+| `operand_a` | `input`   | `logic[15:0]` | operand A   |
+| `operand_b` | `input`   | `logic[15:0]` | operand B   |
+| `operation` | `input`   | `logic[3:0]`  | opcode (0 = add, 1 = subtract, 2 = multiply, 3 = divide) |
+| `result`    | `output`  | `logic[31:0]` | result of operation, i.e., `A op B = result` |
+| `status`    | `output`  | `logic[31:0]` | status flags following operation (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid opcode error) |
 
 
 ### Module
