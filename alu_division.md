@@ -456,11 +456,13 @@ If we factor out the integer constants and the DIV_BY_ZERO flag value strings, w
 Given operand A is %d and operand B is %d
 When the ALU performs the division operation
 Then the result should be %d
-And the DIV_BY_ZERO flag should be %s
+Then the DIV_BY_ZERO flag should be %s
 ```
 
+We replace any _And_ and _But_ keywords with the canonical keywords, in this case, _Then_.
+
 This is not the only way to refactor the step strings.
-For example we could have replaced the word "division" with a "%s" placeholder in order to handle different operations.
+For example we could have replaced the word "division" with a "`%s`" placeholder in order to handle different operations.
 For the purposes of this example, we have gone with four steps, which means we need four step definitions.
 
 The step definitions are all UVM virtual sequences, and they all extend our virtual sequence base class `alu_base_vsequence` from our [testbench.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/testbench.sv) file.
@@ -491,8 +493,11 @@ class set_operand_A_and_B_vseq extends alu_base_vsequence implements bathtub_pkg
     endtask : body
 endclass : set_operand_A_and_B_vseq
 ```
-The macro \``Given()` associates the parameterized step string with this step definition.
+The macro \``Given()` associates the parameterized template string with this step definition.
 The hard-working macro implements all the methods required by `step_definition_interface`.
+Note that the word "Given" is not repeated inside the template string.
+This underscores the fact that _Given_ is a Bathtub keyword and is separate from the rest of the step string.
+Plus, this way the macro line reads naturally and grammatically, similar to the original step string.
 
 We declare two local integers to hold our two operands, `operand_A` and `operand_B`.
 
@@ -510,9 +515,118 @@ First we extract the actual parameters from the step string with the \``step_par
 
 The arguments to the \``step_parameter_get_next_arg_as()` macros--in this case `int`--must match the type declaration of the `operand_A` and `operand_B` variables so the values get converted correctly.
 
-Lastly we call the `set_operand_A()` and `set_operand_B()` functions from our base class ("`super`"), passing them our two operands. (The "`super`" is not required; it's included here just to point out where those methods came from.)
+Lastly we call the `set_operand_A()` and `set_operand_B()` functions from our base class ("`super`"), passing them our two operands. (The "`super`" is not required; it's included here just to emphasize where those methods came from.)
 
 ### "the ALU performs the division operation"
+
+The next step definition is a _When_ step, so it performs the triggering action for this behavior.
+It has no parameters so it's considerably simpler than the previous one.
+
+```SystemVerilog
+class do_division_operation_vseq extends alu_base_vsequence implements bathtub_pkg::step_definition_interface;
+  `When("the ALU performs the division operation")
+  int operation;
+  `uvm_object_utils(do_division_operation_vseq)
+  function new (string name="do_division_operation_vseq");
+    super.new(name);
+  endfunction : new
+  virtual task body();
+    operation = DIVIDE;
+    super.do_operation(operation);
+  endtask : body
+endclass : do_division_operation_vseq
+```
+
+We simply call the sequence base class method `do_operation()` with the constant `enum`, `DIVIDE`.
+
 ### "the result should be %d"
+
+As a _Then_ step, this step definition should contain the equivalent of an assertion.
+If the expected check fails, then this step should indicate an error.
+
+```SystemVerilog
+class check_result_vseq extends alu_base_vsequence implements bathtub_pkg::step_definition_interface;
+  `Then("the result should be %d")
+    int expected_result;
+  	int actual_result;
+  `uvm_object_utils(check_result_vseq)
+    function new (string name="check_DIV_BY_ZERO_flag_vseq");
+        super.new(name);
+    endfunction : new
+    virtual task body();
+        // Extract the parameter
+        `step_parameter_get_args_begin()
+      expected_result = `step_parameter_get_next_arg_as(int);
+        `step_parameter_get_args_end
+      super.get_result(actual_result);
+      check_result : assert (expected_result === actual_result) else
+        `uvm_error("MISMATCH", $sformatf("expected %0d; actual %0d", expected_result, actual_result)) 
+    endtask : body
+endclass : check_result_vseq
+```
+
+The parameter in the step string holds the expected value for `result`.
+We declare a local `int` variable for the expected result, and another for the actual result.
+
+Inside `body()` we use the macros to extract `expected_result` from the step string.
+Then we use the base class method `get_result()` to read the actual result from the DUT.
+
+Lastly we use a labeled immediate assertion ("`check_result : assert`") to compare `expected_result` to `actual_result` and call \``uvm_error()` if there's a mismatch.
+We include ample details in the error message to assist with debug.
+There are other styles of coding a check like this, for example with an `if-then` statement, or the Verilog `$error()` system task, or perhaps with a custom macro or function call.
+Regardless of style, the important thing is that the test should fail if any _Then_ checks fail.
+
+
 ### "the DIV_BY_ZERO flag should be %s"
+
+This is another check, like the previous step.
+This time we check the value of `DIV_BY_ZERO` flag.
+However, to make things interesting, we add some flexibility so that this step definition will respond to all the following alternative phrasings:
+* Then the DIV_BY_ZERO flag should be raised
+* Then the DIV_BY_ZERO flag should be asserted
+* Then the DIV_BY_ZERO flag should be clear
+* Then the DIV_BY_ZERO flag should be deasserted
+
+The point is that Gherkin feature files are written in natural language, and a best practice in BDD is to be reasonably accommodating in the feature file so as to avoid over-constraining the language that can be used.
+We imagine a scenario where sometimes the feature file formulation team wants to use "raised" and "clear", and sometimes wants to use "asserted" and "deasserted."
+Our step definition can handle all those cases.
+
+```SystemVerilog
+class check_DIV_BY_ZERO_flag_vseq extends alu_base_vsequence implements bathtub_pkg::step_definition_interface;
+    `Then("the DIV_BY_ZERO flag should be %s")
+    string flag_arg;
+    bit expected_flag;
+    bit actual_flag;
+  `uvm_object_utils(check_DIV_BY_ZERO_flag_vseq)
+    function new (string name="check_DIV_BY_ZERO_flag_vseq");
+        super.new(name);
+    endfunction : new
+    virtual task body();
+        // Extract the parameter
+        `step_parameter_get_args_begin()
+        flag_arg = `step_parameter_get_next_arg_as(string);
+        `step_parameter_get_args_end
+        case (flag_arg) // convert the string to a bit value
+            "raised", "asserted" : expected_flag = 1;
+            "clear", "deasserted" : expected_flag = 0;
+            default: `uvm_error("UNEXPECTED ARG", flag_arg)
+        endcase
+        super.get_div_by_zero_flag(actual_flag);
+        check_DIV_BY_ZERO_flag : assert (expected_flag === actual_flag) else
+            `uvm_error("MISMATCH", $sformatf("expected %b; actual %b", expected_flag, actual_flag)) 
+    endtask : body
+endclass : check_DIV_BY_ZERO_flag_vseq
+```
+
+We declare a local string variable `flag_arg` to hold the actual word from the step string: "raised," "clear," "asserted," or "deasserted."
+We also declare two one-bit variables, `expected_flag` and `actual_flag`, for the expected and actual bit value from the DUT.
+Since the `flag_arg` string represents our expected value, we need to map the `flag_arg` string to a bit value for `expected_flag`.
+We use a `case` statement.
+If `flag_arg` is "raised" or "asserted," the expected flag value is 1.
+If `flag_arg` is "clear" or "deasserted," the expected flag value is 0.
+Otherwise we call \``uvm_error()` and complain about the unexpected arg word.
+
+We read the actual value with the base class method `get_div_by_zero_flag()`, then compare it to the expected value with another labeled immediate assertion, `check_DIV_BY_ZERO_flag`.
+
+
 
