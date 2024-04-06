@@ -134,21 +134,13 @@ This interface has modports for the DUT, the testbench driver, and a testbench m
 This example doesn't have a monitor, but the modport is included for symmetry.
 
 The DUT's interface is:
-
-`logic[15:0] operand_a`: \
-Input operand A
-
-`logic[15:0] operand_b`: \
-Input operand B
-
-`logic[3:0] operation`: \
-Input opcode (0 = add, 1 = subtract, 2 = multiply, 3 = divide)
-
-`logic[31:0] result`: \
-Output result
-
-`logic[31:0] status`: \
-Outpus status flags (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid opcode error)
+| Port | Direction | Type | Description |
+| :--- | :-------- | :--- | :---------- |
+| `operand_a` | `input` | `logic[15:0]` | operand A |
+| `operand_b` | `input` | `logic[15:0]` | operand B |
+| `operation` | `input` | `logic[3:0]` | opcode (0 = add, 1 = subtract, 2 = multiply, 3 = divide) |
+| `result` | `output` | `logic[31:0]` | result of operation `A op B` |
+| `status` | `output` | `logic[31:0]` | status flags following operation (bit[0] = OKAY, bit[1] = DIV_BY_ZERO error, bit[2] = invalid opcode error) |
 
 
 ### Module
@@ -166,7 +158,7 @@ module alu (alu_if i);
   
   localparam int unsigned
     STATUS_OKAY = 0,
-    STATUS_DIV_BY_ZERO = 1, f
+    STATUS_DIV_BY_ZERO = 1,
     STATUS_OP_ERR = 2;
   
   always_comb begin
@@ -301,7 +293,7 @@ The connect phase retrieves the virtual interface from the UVM configuration dat
 In the interest of simplicity, this environment has no additional customary components like UVM agents or scoreboards.
 
 The environment has no dependencies on Bathtub.
-This environment could be used unchanged from a "normal" test bench without Bathtub.
+This environment could be used unchanged from a "normal" testbench without Bathtub.
 
 
 ### UVM Virtual Sequencer
@@ -319,7 +311,7 @@ Our UVM virtual sequencer class is as follows:
   endclass
 ```
 
-Our minimal test bench does not have agents, sub-sequencers, or sequence items, so the sequencer is quite small.
+Our minimal testbench does not have agents, sub-sequencers, or sequence items, so the sequencer is quite small.
 All it needs is the DUT's virtual interface, which it gets from the environment.
 
 Like the environment, the sequencer does not require any changes for Bathtub.
@@ -375,11 +367,13 @@ We use the \``uvm_declare_p_sequencer` macro to declare a `p_sequencer` variable
 
 Instead of executing sequence items on a driver, our sequencer simply declares "setter" and "getter" accessor methods to peek and poke the signals of the virtual interface `driver` modport directly.
 
-* `set_oerand_A()`
-* `set_operand_B()`
-* `do_operation()` // sets DUT opcode input
-* `get_result()`
-* `get_div_by_zero_flag()` // reads DUT status flag output bit\[1\]
+| Method                   | Description            |
+| :----------------------- | :--------------------- |
+| `set_operand_A()`        | Drive `operand_a`      |
+| `set_operand_B()`        | Drive `operand_b`      |
+| `do_operation()`         | Drive `operation`      |
+| `get_result()`           | Read `result`          |
+| `get_div_by_zero_flag()` | Read `status` bit\[1\] |
 
 Like our other components, this sequence base class is unchanged for Bathtub.
 
@@ -416,8 +410,8 @@ The test is similar to other tests, but it does require special modifications fo
   endclass : bathtub_test
 ```
 
-We call our test class `bathtub_test` to signify that it will run Bathtub.
-Recall that you will pass this test name to the simulator on the command line, i.e., `+UVM_TESTNAME=bathtub_test`.
+We call our test class `bathtub_test` to signify that it runs Bathtub.
+Recall that you pass this test name to the simulator on the command line, i.e., `+UVM_TESTNAME=bathtub_test`.
 Our test extends raw base class `uvm_test`.
 If your project has a custom base class for tests, your Bathtub test could likely extend that same custom base class.
 
