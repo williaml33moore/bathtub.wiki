@@ -378,7 +378,7 @@ Instead of executing sequence items on a driver, our sequencer simply declares "
 Like our other components, this sequence base class is unchanged for Bathtub.
 
 
-## UVM Test Class
+### UVM Test Class
 
 The last item in the file is the UVM test class.
 The test is similar to other tests, but it does require special modifications for Bathtub.
@@ -430,3 +430,89 @@ If the feature files were in a different directory, the filenames passed to `bat
 We hard-code the filename inside the test.
 Best practice would be to pass filenames into the test through some more flexible run-time means, such as a plusarg.
 Finally the run phase launches `bathtub` with the `bathtub::run_test()` task, guarded by an objection.
+
+## Step Definitions
+
+We have a feature file, a testbench, and a test.
+Now we need step definitions to map the English steps in the feature file into executable SystemVerilog code.
+The step definitions are all in [alu_step_definition.svh](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/alu_step_definition.svh).
+Ours are all in one file, but they could be partitioned into separate files.
+Just make sure all the step definitions are compiled with the testbench, or else the feature file will fail.
+
+Our feature file has seven steps:
+```Gherkin
+Given operand A is 15 and operand B is 4
+When the ALU performs the division operation
+Then the result should be 3
+And the DIV_BY_ZERO flag should be clear
+Given operand A is 10 and operand B is 0
+When the ALU performs the division operation
+Then the DIV_BY_ZERO flag should be raised
+```
+
+If we factor out the integer constants and the DIV_BY_ZERO flag value strings, we can condense that down to four parameterized steps.
+
+```Gherkin
+Given operand A is %d and operand B is %d
+When the ALU performs the division operation
+Then the result should be %d
+And the DIV_BY_ZERO flag should be %s
+```
+
+This is not the only way to refactor the step strings.
+For example we could have replaced the word "division" with a "%s" placeholder in order to handle different operations.
+For the purposes of this example, we have gone with four steps, which means we need four step definitions.
+
+The step definitions are all UVM virtual sequences, and they all extend our virtual sequence base class `alu_base_vsequence` from our [testbench.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/testbench.sv) file.
+Our step definitions must all implement interface class `bathtub_pkg::step_definition_interface`.
+That is what makes them eligible to be Bathtub step definitions, and not just normal sequences.
+
+### "operand A is %d and operand B is %d"
+
+Here is the first step definition, which sets operands A and B to given integer values.
+
+```SystemVerilog
+class set_operand_A_and_B_vseq extends alu_base_vsequence implements bathtub_pkg::step_definition_interface;
+    `Given("operand A is %d and operand B is %d")
+    int operand_A, operand_B;
+   `uvm_object_utils(set_operand_A_and_B_vseq)
+    function new (string name="set_operand_A_and_B_vseq");
+        super.new(name);
+    endfunction : new
+    virtual task body();
+        // Extract the parameters
+        `step_parameter_get_args_begin()
+        operand_A = `step_parameter_get_next_arg_as(int);
+        operand_B = `step_parameter_get_next_arg_as(int);
+        `step_parameter_get_args_end
+        // Do the actual work using the API in the base sequence
+        super.set_operand_A(operand_A); 
+        super.set_operand_B(operand_B);
+    endtask : body
+endclass : set_operand_A_and_B_vseq
+```
+The macro \``Given()` associates the parameterized step string with this step definition.
+The hard-working macro implements all the methods required by `step_definition_interface`.
+
+We declare two local integers to hold our two operands, `operand_A` and `operand_B`.
+
+The \``uvm_object_utils` macro and constructor are the "usual stuff" required when declaring UVM classes.
+
+We override the sequence `body()` task to implement the step's behavior.
+First we extract the actual parameters from the step string with the \``step_parameter_*` macros.
+
+| Code | Description |
+| :--- | :---------- |
+| \``step_parameter_get_args_begin()` | Begin the \``step_parameter_*` "sandwich" |
+| `operand_A = `\``step_parameter_get_next_arg_as(int);` | Extract the first argument from the step string using the parameterized \``Given` string as a template |
+| `operand_B = `\``step_parameter_get_next_arg_as(int);` | Extract the next argument |
+| \``step_parameter_get_args_end` | End the \``step_paramter_*` "sandwich" |
+
+The arguments to the \``step_parameter_get_next_arg_as()` macros--in this case `int`--must match the type declaration of the `operand_A` and `operand_B` variables so the values get converted correctly.
+
+Lastly we call the `set_operand_A()` and `set_operand_B()` functions from our base class ("`super`"), passing them our two operands. (The "`super`" is not required; it's included here just to point out where those methods came from.)
+
+### "the ALU performs the division operation"
+### "the result should be %d"
+### "the DIV_BY_ZERO flag should be %s"
+
