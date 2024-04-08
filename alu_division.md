@@ -13,15 +13,43 @@ The paper contains complete code for:
 This sample environment contains just enough testbench to validate that the code samples in the paper are functional.
 Still, this example may be instructive.
 
+To summarize, this example:
+* Provides
+  * A complete, executable Bathtub test
+    * Gherkin feature file
+      * Two scenarios
+      * Steps with integer and string parameters
+    * Functional RTL
+      * A Verilog interface
+      * A DUT module
+    * Functional UVM testbench
+      * Top module
+      * UVM environment class
+      * UVM virtual sequencer class
+      * UVM virtual sequence base class
+      * UVM bathtub test class
+    * Step definitions for all feature file steps
+      * Parameters
+      * Checks
+  * Elaboration on the DVCon paper
+  * An EDA Playground
+    * Simulator command line
+    * Log file
+* Omits
+  * Many Gherkin language features
+  * Realistic design RTL
+  * Many UVM testbench features
+  * Advanced step definition features
+
 
 ## EDA Playground
 
 This complete example is available as an [EDA Playground](https://edaplalyground.com/) at [bathtub_test_paper](https://edaplayground.com/x/Prp5).
-It is open freely for viewing, but registration is required to run it.
+It is open freely for viewing, but user registration is required to run it.
 
 Most the files from EDA Playground have been downloaded and committed to the GitHub repository here: <https://github.com/williaml33moore/bathtub/tree/main/examples/alu_division>.
 EDA Playground downloads the entire playground--input and output files--in a single directory called `results`.
-The entire `results` directory (minus a few unnecessary files) is committed to the repository for simplicity.
+The entire `results` directory (minus a few unnecessary files) is committed to the repository as-is as illustration.
 We do _not_ recommend storing everything in a single directory like this on an actual ASIC project.
 
 
@@ -84,7 +112,7 @@ Gherkin syntax consists solely of the keywords at the beginning of each line.
 The text following each keyword is arbitrary, not subject to any syntactic or grammatical requirements.
 
 
-## RTL Design
+## Design RTL
 
 The feature file describes what our RTL should do.
 The RTL file is [design.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/design.sv).
@@ -627,6 +655,164 @@ If `flag_arg` is "clear" or "deasserted," the expected flag value is 0.
 Otherwise we call \``uvm_error()` and complain about the unexpected arg word.
 
 We read the actual value with the base class method `get_div_by_zero_flag()`, then compare it to the expected value with another labeled immediate assertion, `check_DIV_BY_ZERO_flag`.
+
+
+## Bathtub Source
+
+To simulate with Bathtub, naturally we need the Bathtub source code.
+EDA Playground stores the entire simulation in one flat directory, so it contains Bathtub right alongside the DUT and testbench.
+In an actual project, it would be sensible to organize files in separate directories.
+
+The Bathtub files in the directory are:
+
+| File              | Description |
+| :---------------- | :---------- |
+| [gherkin_pkg.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/gherkin_pkg.sv) | Package containing classes for Gherkin AST |
+| [bathtub_pkg.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/bathtub_pkg.sv) | Package containing Bathtub parser, runner, printer, and utilities |
+| [bathtub_macros.sv](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/bathtub_macros.sv) | Bathtub macros for use in step definitions |
+| [files.f](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/files.f) | List of files for simulator to read, e.g., `-f files.f` |
+
+
+## Run Command
+
+The EDA Playground runs with Cadence Xcelium 20.09.
+The run script is [run.sh](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/run.sh), and it contains the following run command:
+
+```bash
+xrun -Q -unbuffered -f files.f +define+EDAPG -timescale 1ns/1ns -sysv -access +rw +UVM_TESTNAME=bathtub_test +UVM_VERBOSITY=UVM_HIGH -uvmnocdnsextra -uvmhome $UVM_HOME $UVM_HOME/src/uvm_macros.svh design.sv testbench.sv
+```
+The key arguments are:
+| Argument | Description |
+| :------- | :---------- |
+| -f files.f | Bathtub source files |
+| +define+EDAPG | Currently required as a workaround for an issue specific to EDA Playground |
+| +UVM_TESTNAME=bathtub_test | Run our Bathtub test |
+| +UVM_VERBOSITY=UVM_HIGH | Choose any verbosity level; Bathtub uses `UVM_MEDIUM` and `UVM_HIGH` messages |
+| design.sv | Our design RTL file |
+| testbench.sv | Our testbench file |
+
+The rest of the arguments are specific to Xcelium.
+They include required UVM arguments.
+
+## Log File
+
+The log file is committed to the repo as [xrun.log](https://github.com/williaml33moore/bathtub/blob/main/examples/alu_division/result/xrun.log).
+
+Here are some highlights, as produced with `+UVM_HIGH` verbosity.
+
+### Step Definitions
+
+Bathtub prints static information as each step definition class is registered at time zero, e.g.:
+```
+UVM_INFO bathtub_pkg.sv(921) @ 0: reporter [bathtub_pkg::step_nature.register_step] 
+-----------------------------------------------------------------------------------------------------------------------------
+Name                Type            Size  Value                                                                              
+-----------------------------------------------------------------------------------------------------------------------------
+static_step_object  step_nature     -     @1980                                                                              
+  keyword           step_keyword_t  32    Given                                                                              
+  expression        string          35    operand A is %d and operand B is %d                                                
+  regexp            string          83    /^operand A is (([-+]?[0-9_]+)|[xXzZ?]) and operand B is (([-+]?[0-9_]+)|[xXzZ?])$/
+  step_obj_name     string          24    set_operand_A_and_B_vseq                                                           
+-----------------------------------------------------------------------------------------------------------------------------
+```
+
+### Gherkin Parser
+
+The Gherkin parser prints information as it reads the feature files and processes each line and builds its internal representation of the data structure, e.g.:
+
+```
+UVM_INFO bathtub_pkg.sv(2312) @ 0.000s: reporter [bathtub_pkg::gherkin_parser.parse_step.unmblk1] gherkin_parser::parse_step enter
+-----------------------------------------------------------------------------------------------------------------
+ +Name               Type                                  Size  Value                                             
+ +-----------------------------------------------------------------------------------------------------------------
+ +element_container  uvm_report_message_element_container  -     @2957                                             
+ +  file_name        string                                20    alu_division.feature                              
+ +  line_number      integral                              32    'd8                                               
+ +  eof              integral                              1     'b0                                               
+ +  text             string                                50            Given operand A is 15 and operand B is 4
+
+ +-----------------------------------------------------------------------------------------------------------------
+ +
+```
+
+When the parsing is done, Bathtub recreates and dumps the entire feature file into the log, e.g.:
+
+```
+# language: 
+Feature: Arithmetic Logic Unit division operations
+  The arithmetic logic unit performs integer division.
+   
+  Scenario: In integer division, the remainder is discarded
+     
+    Given operand A is 15 and operand B is 4
+    When the ALU performs the division operation
+    Then the result should be 3
+    And the DIV_BY_ZERO flag should be clear
+ 
+  Scenario: Attempting to divide by zero results in an error
+     
+    Given operand A is 10 and operand B is 0
+    When the ALU performs the division operation
+    Then the DIV_BY_ZERO flag should be raised
+ 
+```
+
+### Gherkin Runner
+
+After the Bathtub parser parses the Gherkin file, the Bathtub runner executes it.
+
+The runner prints each step as it runs, e.g.:
+```
+UVM_INFO bathtub_pkg.sv(3116) @ 0.000s: reporter [runner] Given operand A is 15 and operand B is 4
+```
+
+Then it reports the matching step definition, e.g.:
+```
+UVM_INFO bathtub_pkg.sv(2882) @ 0.000s: reporter [runner] Executing sequence set_operand_A_and_B_vseq (set_operand_A_and_B_vseq)
+```
+
+The runner prints step arguments as they are extracted from the step string, e.g.:
+```
+UVM_INFO bathtub_pkg.sv(767) @ 0.000s: reporter [bathtub_pkg::step_parameters.scan_step_params.unmblk1] 
+--------------------------------------------------------------------------------------------------
+ +Name               Type                                  Size  Value                              
+ +--------------------------------------------------------------------------------------------------
+ +element_container  uvm_report_message_element_container  -     @3171                              
+ +  step_text        string                                34    operand A is 15 and operand B is 4 
+ +  scanf_format     string                                35    operand A is %d and operand B is %d
+ +--------------------------------------------------------------------------------------------------
+ +
+UVM_INFO bathtub_pkg.sv(838) @ 0.000s: reporter [bathtub_pkg::step_parameters.scan_step_params.unmblk3] 
+------------------------------------------------
+Name          Type                Size  Value   
+------------------------------------------------
+anonymous     step_parameter_arg  -     @3151   
+  arg_type    arg_type_t          32    INT     
+  int_arg     integral            32    'hf     
+------------------------------------------------
+
+UVM_INFO bathtub_pkg.sv(838) @ 0.000s: reporter [bathtub_pkg::step_parameters.scan_step_params.unmblk3] 
+------------------------------------------------
+Name          Type                Size  Value   
+------------------------------------------------
+anonymous     step_parameter_arg  -     @3192   
+  arg_type    arg_type_t          32    INT     
+  int_arg     integral            32    'h4     
+------------------------------------------------
+```
+If there were any errors from the _Then_ steps or any other source, they would be indicated in the log file.
+The UVM Report Summary in our log shows that there were no UVM errors:
+```
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  121
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+```
+
+
 
 
 
