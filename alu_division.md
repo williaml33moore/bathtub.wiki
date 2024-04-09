@@ -497,7 +497,7 @@ The step definitions are all UVM virtual sequences, and they all extend our virt
 Our step definitions must all implement interface class `bathtub_pkg::step_definition_interface`.
 That is what makes them eligible to be Bathtub step definitions, and not just normal sequences.
 
-### Given operand A is %d and operand B is %d
+### "Given operand A is %d and operand B is %d"
 
 Here is the first step definition, which sets operands A and B to given integer values.
 
@@ -545,7 +545,7 @@ The arguments to the \``step_parameter_get_next_arg_as()` macros--in this case `
 
 Lastly we call the `set_operand_A()` and `set_operand_B()` functions from our base class ("`super`"), passing them our two operands. (The "`super`" is not required; it's included here just to emphasize where those methods came from.)
 
-### When the ALU performs the division operation
+### "When the ALU performs the division operation"
 
 The next step definition is a _When_ step, so it performs the triggering action for this behavior.
 It has no parameters so it's considerably simpler than the previous one.
@@ -567,7 +567,7 @@ endclass : do_division_operation_vseq
 
 We simply call the sequence base class method `do_operation()` with the constant `enum`, `DIVIDE`.
 
-### Then the result should be %d
+### "Then the result should be %d"
 
 As a _Then_ step, this step definition should contain the equivalent of an assertion.
 If the expected check fails, then this step should indicate an error.
@@ -605,7 +605,7 @@ There are other styles of coding a check like this, for example with an `if-then
 Regardless of style, the important thing is that the test should fail if any _Then_ checks fail.
 
 
-### Then the DIV_BY_ZERO flag should be %s
+### "Then the DIV_BY_ZERO flag should be %s"
 
 This is another check, like the previous step.
 This time we check the value of the `DIV_BY_ZERO` flag.
