@@ -1,3 +1,4 @@
+This page describes the steps to get up and running with your first Bathtub simulation.
 1. Download and Install Bathtub
 2. Set up your Environment
 3. "Hello, World!"
@@ -63,7 +64,7 @@ export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
 # or
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub-X.Y.Z
 ```
-The Bathtub directory contains simple setup scripts you can use: `bathtub_vip.csh` and `bathtub_vip.sh`.
+The Bathtub directory contains simple setup scripts you can use to setup your environment: `bathtub_vip.csh` and `bathtub_vip.sh`.
 ```
 cd /path/to/installation/dir/bathtub*
 
@@ -80,7 +81,9 @@ Run a simple simulation to ensure that Bathtub is functional.
 Your First Bathtub Testbench
 ----------------------------
 Create the following two plain text files, `hello_world.sv` and `hello_world.feature`, in a suitable workspace directory.
-
+You can copy the files from your Bathtub installation:
+* $BATHTUB_VIP_DIR/examples/getting_started/hello_world.feature
+* $BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv
 ```sv
 // hello_world.sv
 
@@ -146,6 +149,7 @@ The most prevalent options are:
 * [Siemens EDA Questa](https://eda.sw.siemens.com/en-US/ic/questa/simulation/advanced-simulator/)
 * [Synopsys VCS](https://www.synopsys.com/verification/simulation/vcs.html)
 
+Change to your workspace directory, where you created the two files `hello_world.sv` and `hello_world.feature`.
 Use the command for your preferred simulator to run Bathtub with UVM.
 You may customize the command for your system, environment, and preferences.
 (The VCS command line is untested; it's a guess.)
