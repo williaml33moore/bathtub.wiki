@@ -180,4 +180,17 @@ An excerpt:
 ```
 Congratulations, Bathtub is installed correctly and functional!
 
+Bathtub Options File
+--------------------
+You ran your simulation with the Bathtub options file `bathtub_vip.f`.
+It specifies search directories for included files and paths to the Bathtub source code packages.
+The options files are available in a few different ways.
+
+There are two versions of the options file in the installation directory:
+
+| File | Description |
+| --- | --- |
+| `$BATHTUB_VIP_DIR/src/bathtub_vip.f` | Specifies absolute paths by means of the `$BATHTUB_VIP_DIR` environment variable. This file is suitable for use with the simulators' `-f <file>` command line option. |
+| `$BATHTUB_VIP_DIR/src/bathtub_vip_rel.f` | Specifies relative paths, relative to `bathtub_vip_rel.f` itself. This file is suitable for use with the simulators' `-F <file>` command line option. |
+
 
