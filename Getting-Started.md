@@ -4,7 +4,78 @@ This page describes the steps to get up and running with your first Bathtub simu
 3. "Hello, World!"
 
 The theme here is [TMTOWTDI](https://en.wiktionary.org/wiki/TMTOWTDI).
+Use this flowchart to navigate the process with its many options.
+```mermaid
+---
+title: Getting Started
+---
+flowchart
+    start([Start]) --> create_install_dir
 
+    create_install_dir["Create install dir"] --> release_or_repo
+
+    release_or_repo{"Release
+    or repository?"}
+
+    release_or_repo -- release --> download_release["Download release"] --> unzip_to_install_dir["Unzip into install dir"] --> define_env_var
+    release_or_repo -- repository -->clone_repo["Clone repository to install dir"] --> define_env_var
+    
+    define_env_var{"Define environment
+    variable?"}
+
+    define_env_var -- yes --> env_setup
+    define_env_var -- no --> create_wd
+
+    env_setup{"Manually or
+    with setup script?"}
+
+    env_setup -- manually --> env_setup_manual_sh
+    env_setup -- script --> env_setup_script_sh
+
+    env_setup_manual_sh[[csh/sh]] --> env_setup_manual
+    env_setup_manual["Define environment variable"]
+    env_setup_manual --> create_wd
+
+    env_setup_script_sh[[csh/sh]] --> env_setup_script
+    env_setup_script["Run install dir setup script"]
+    env_setup_script --> create_wd
+
+    create_wd["Create working dir"]
+    create_wd --> cp1
+
+    cp1["Copy 'Hello, World!' files"]
+    cp1 --> run_vip_setup
+
+    run_vip_setup{"Run setup program
+    in working dir?"}
+    run_vip_setup -- yes --> run_vip_setup_sim[[Xcelium/Questa/VCS]] --> run_vip_setup_here["Run install dir setup program
+to prepare working dir"] --> sim_local
+    run_vip_setup -- no --> abs_or_rel
+
+    sim_local[[Xcelium/Questa/VCS]] --> run_local
+    run_local["Run 'Hello, World!' with
+local options file"]
+    run_local --> finish
+
+    abs_or_rel{"Use options file with
+    absolute or relative paths?"}
+    
+    abs_or_rel -- absolute --> sim_abs
+    abs_or_rel -- relative --> sim_rel
+
+    sim_abs[[Xcelium/Questa/VCS]] --> run_abs
+    run_abs["Run 'Hello, World!' with
+installed absolute path options file"]
+    run_abs --> finish
+
+    sim_rel[[Xcelium/Questa/VCS]] --> run_rel
+    run_rel["Run 'Hello, World!' with
+installed relative path options file"]
+    run_rel --> finish
+
+
+    finish([Finish])
+```
 Download and Install Bathtub
 ============================
 There are two ways to download and install Bathtub: download a release or clone the Git repository.
