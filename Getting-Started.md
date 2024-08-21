@@ -10,8 +10,8 @@ Download and Install Bathtub
 There are two ways to download and install Bathtub: download a release or clone the Git repository.
 
 A release is a stable snapshot of the repository at a particular point in time.
-The repository contains the entire history of the project, and will continue to evolve.
-Also the repository contains every file associated with the project, whereas the release is a curated subset of files.
+In contrast, the repository contains the entire history of the project, and will continue to evolve.
+Also, the repository contains every file associated with the project, whereas the release is a curated subset.
 
 The release is the recommended choice if you want to _use_ Bathtub.
 The repository is the better choice if you want to _develop_ Bathtub.
@@ -68,7 +68,7 @@ export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
 # or
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub-X.Y.Z
 ```
-The Bathtub directory contains simple setup scripts you can use to set up your environment: `bathtub_vip.csh` and `bathtub_vip.sh`.
+The Bathtub directory contains simple setup scripts you can use to set up your environment: [`bathtub_vip.csh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.csh) and [`bathtub_vip.sh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.sh).
 ```
 cd /path/to/installation/dir/bathtub*
 
@@ -214,14 +214,14 @@ Bathtub Options File
 --------------------
 You ran your simulation with the Bathtub options file `bathtub_vip.f`.
 It specifies search directories for included files and paths to the Bathtub source code packages.
-The options files are available in a few different ways.
+The options file is available in a few different ways.
 
 There are two equivalent versions of the options file in the installation directory:
 
 | File | Description |
 | --- | --- |
-| `$BATHTUB_VIP_DIR/src/bathtub_vip.f` | Specifies absolute paths by means of the `$BATHTUB_VIP_DIR` environment variable. This file is suitable for use with the simulators' `-f <file>` command line option. |
-| `$BATHTUB_VIP_DIR/src/bathtub_vip_rel.f` | Specifies relative paths, relative to `bathtub_vip_rel.f` itself. This file is suitable for use with the simulators' `-F <file>` command line option. |
+| [`$BATHTUB_VIP_DIR/src/bathtub_vip.f`](https://github.com/williaml33moore/bathtub/blob/main/src/bathtub_vip.f) | Specifies absolute paths by means of the `$BATHTUB_VIP_DIR` environment variable. This file is suitable for use with the simulators' `-f <file>` command line option (lowercase `-f`). |
+| [`$BATHTUB_VIP_DIR/src/bathtub_vip_rel.f`](https://github.com/williaml33moore/bathtub/blob/main/src/bathtub_vip_rel.f) | Specifies relative paths, relative to `bathtub_vip_rel.f` itself. This file is suitable for use with the simulators' `-F <file>` command line option (uppercase `-F`). |
 
 The motivation behind having two versions is that the absolute path version requires that `$BATHTUB_VIP_DIR` be defined, whereas the relative path version does not, and works fine without it.
 There may be situations where you do not have the environment variable defined, or you do have it defined but want to use a different installation of Bathtub without having to redefine the variable.
@@ -240,7 +240,7 @@ vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_
 ```
 ### VIP Setup Script
 There is one more way to acquire a Bathtub options file.
-The installation directory contains a SystemVerilog program called `vip_setup.sv` that outputs an options file in your current working directory.
+The installation directory contains a SystemVerilog program called [`vip_setup.sv`](https://github.com/williaml33moore/bathtub/blob/main/vip_setup.sv) that outputs an options file in your current working directory.
 The program also generates local copies of the `bathtub_vip.csh` and `bathtub_vip.sh` environment setup scripts.
 You run the program in any directory to "bless" it in preparation for Bathtub simulations.
 ```sh
