@@ -46,7 +46,7 @@ You'll be bouncing around a few different directories, so let's give them pseudo
 | `USER_UVM_HOME` | Path to your personal UVM installation. |
 | `CODEC_WORKING_DIR` | Path to your codec example. This is your working directory. `CODEC_WORKING_DIR=$USER_UVM_HOME/examples/integrated/codec` |
 | `BATHTUB_VIP_DIR` | Path to your Bathtub installation directory. This should be an actual environment variable. |
-| `BATHTUB_CODEC_SRC` | Path to the Bathtub codec example source, i.e., the directory containing this `README.md` file. You will copy files from `$BATHTUB_CODEC_SRC` to `$CODEC_WORKING_DIR`. `BATHTUB_CODEC_SRC=$BATHTUB_VIP_DIR/examples/uvm_examples/codec` |
+| `BATHTUB_CODEC_SRC` | Path to the Bathtub codec example source directory. You will copy files from `$BATHTUB_CODEC_SRC` to `$CODEC_WORKING_DIR`. `BATHTUB_CODEC_SRC=$BATHTUB_VIP_DIR/examples/uvm_examples/codec` |
 
 Change to your working directory (`cd $CODEC_WORKING_DIR`) and try to run the codec example as-is.
 The directory contains makefiles for the Big Three simulators: Incisive (`ius`), Questa, and VCS.
@@ -451,7 +451,7 @@ Try running it.
 Hopefully it passes.
 Congratulations, you have run the codec example with Bathtub!
 ## Automated Version
-The script `run_me.sh` in this directory performs the steps in this `README`.
+The script [`$BATHTUB_CODEC_SRC/run_me.sh`](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/run_me.sh) in this directory performs the steps in this `README`.
 From the script's Usage section:
 > This script automatically runs through the process of applying Bathtub to the UVM 1.2 codec example.
 It downloads your own personal UVM 1.2 installation, gets it running as-is, adds Bathtub by copying files from this directory, then runs everything all together.
