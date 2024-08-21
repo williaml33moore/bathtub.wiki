@@ -104,7 +104,7 @@ Once your simulation is running and passing, you're ready to move on.
 You got the codec testbench running as-is.
 Now we're going to modify it.
 
-`$CODEC_WORKING_DIR/README.txt` briefly describes the DUT, and `$CODEC_WORKING_DIR/block_diagram.pdf` gives an overview of the testbench.
+[`$CODEC_WORKING_DIR/README.txt`](https://github.com/beeflobill/uvm-1.2/blob/master/examples/integrated/codec/README.txt) briefly describes the DUT, and [`$CODEC_WORKING_DIR/block_diagram.pdf`](https://github.com/beeflobill/uvm-1.2/blob/master/examples/integrated/codec/block_diagram.pdf) gives an overview of the testbench.
 Here's a UML class diagram of the testbench that focuses on the parts relevant to this Bathtub exercise.
 ```mermaid
 ---
@@ -174,12 +174,12 @@ classDiagram
 
 The testbench has a `uvm_test` class called `test` which is our top component.
 We're going to extend it into a new class called `bathtub_test`.
-The existing `test` class is defined in file `$CODEC_WORKING_DIR/test.sv`.
-That file `` `include``s a file called `$CODEC_WORKING_DIR/testlib.svh`, which is a library of additional tests.
+The existing `test` class is defined in file [`$CODEC_WORKING_DIR/test.sv`](https://github.com/beeflobill/uvm-1.2/blob/master/examples/integrated/codec/test.sv).
+That file `` `include``s a file called [`$CODEC_WORKING_DIR/testlib.svh`](https://github.com/beeflobill/uvm-1.2/blob/master/examples/integrated/codec/testlib.svh), which is a library of additional tests.
 We'll add our new test to `testlib.svh`.
-You can find our new Bathtub test in `$BATHTUB_CODEC_SRC/bathtub_test.svh`.
-You can also find in `$BATHTUB_CODEC_SRC` a modified version of `testlib.svh` which`` `include``s our Bathtub test.
-All you need to do is copy `bathtub_test.svh` and a `testlib.svh` from `$BATHTUB_CODEC_SRC` into `$CODEC_WORKING_DIR`.
+You can find our new Bathtub test in [`$BATHTUB_CODEC_SRC/bathtub_test.svh`](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/bathtub_test.svh).
+You can also find in `$BATHTUB_CODEC_SRC` a modified version of [`testlib.svh`](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/testlib.svh) which`` `include``s our Bathtub test.
+All you need to do is copy `bathtub_test.svh` and `testlib.svh` from `$BATHTUB_CODEC_SRC` into `$CODEC_WORKING_DIR`.
 `bathtub_test.svh` is new to `$CODEC_WORKING_DIR`, but `testlib.svh` will overwrite the existing version so you should make a backup first.
 ```
 # Copy two files from the Bathtub examples directory into your working directory
