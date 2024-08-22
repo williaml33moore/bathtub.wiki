@@ -48,8 +48,8 @@ flowchart
 
     run_vip_setup{"Run setup program
     in working dir?"}
-    run_vip_setup -- yes --> run_vip_setup_sim[[Xcelium/Questa/VCS]] --> run_vip_setup_here["Run install dir setup program
-to prepare working dir"] --> sim_local
+    run_vip_setup -- yes --> run_vip_setup_sim[[Xcelium/Questa/VCS]] --> run_vip_setup_here["Run install dir's setup program
+to prepare working dir"] --> env_setup_script_sh2[[csh/sh]] --> opt_run_setup["Optionally run local setup script"] --> sim_local
     run_vip_setup -- no --> abs_or_rel
 
     sim_local[[Xcelium/Questa/VCS]] --> run_local
