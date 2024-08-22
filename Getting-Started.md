@@ -17,7 +17,7 @@ flowchart
     release_or_repo{"Release
     or repository?"}
 
-    release_or_repo -- release --> download_release["Download release"] --> unzip_to_install_dir["Unzip into install dir"] --> define_env_var
+    release_or_repo -- release --> download_release["Download release"] --> zip_tar[[.zip/.tar.gz]] --> unzip_to_install_dir["Unpack into install dir"] --> define_env_var
     release_or_repo -- repository -->clone_repo["Clone repository to install dir"] --> define_env_var
     
     define_env_var{"Define environment
@@ -115,6 +115,12 @@ mkdir -p /path/to/installation/dir
 mv bathtub-X.Y.Z /path/to/installation/dir
 ls /path/to/installation/dir/bathtub-X.Y.Z
 ```
+It's a common practice to create symbolic links that point to the latest installed release so users' environments don't need to change each time a new release is installed.
+```
+ln -s /path/to/installation/dir/bathtub-X.Y.Z /path/to/installation/dir/bathtub-latest
+ln -s /path/to/installation/dir/bathtub-latest /path/to/installation/dir/bathtub
+```
+ 
 Clone the Repository
 --------------------
 Create an empty Bathtub VIP directory in your installation location.
@@ -127,21 +133,32 @@ git clone https://github.com/williaml33moore/bathtub.git /path/to/installation/d
 ```
 Set up Your Environment
 =======================
-Define an environment variable called `BATHTUB_VIP_DIR` and set it to the absolute path to your bathtub installation directory.
+We recommend you define an environment variable called `BATHTUB_VIP_DIR` and set it to the absolute path to your bathtub installation directory.
+The Bathtub source code doesn't strictly require the environment variable, but some of the included scripts do, and the documentation assumes you have it set.
+Without the environment variable, you'll need to provide explicit paths.
+
+
+By definition, you need to define the environment variable every time you start a new shell.
+We recommend setting it in some type of project initialization script.
+You can set the environment variable yourself manually, or you can use the setup scripts provided with Bathtub.
+
+Set BATHTUB_VIP_DIR Manually
+----------------------------
+The syntax varies whether you are using the csh/tcsh family of shells, or the sh/bash family.
 ```sh
 # csh/tcsh
 setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub
+
 # or
-setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub-X.Y.Z
 
 # sh/bash
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
-# or
-export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub-X.Y.Z
 ```
+Run a Bathtub Setup Script
+--------------------------
 The Bathtub directory contains simple setup scripts you can use to set up your environment: [`bathtub_vip.csh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.csh) and [`bathtub_vip.sh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.sh).
 ```
-cd /path/to/installation/dir/bathtub*
+cd /path/to/installation/dir/bathtub
 
 source ./bathtub_vip.csh
 # or
