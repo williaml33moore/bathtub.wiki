@@ -328,7 +328,7 @@ vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_
 ```
 ### VIP Setup Script
 There is one more way to acquire a Bathtub options file.
-The installation directory contains a SystemVerilog program called [`vip_setup.sv`](https://github.com/williaml33moore/bathtub/blob/main/vip_setup.sv) that outputs an options file in your current working directory.
+The installation directory contains a SystemVerilog program called [`vip_setup.sv`](https://github.com/williaml33moore/bathtub/blob/main/vip_setup.sv) that outputs a `bathtub_vip.f` options file in your current working directory.
 You run the program in any directory to "bless" it in preparation for Bathtub simulations.
 
 The program also generates local copies of the `bathtub_vip.csh` and `bathtub_vip.sh` environment setup scripts.
