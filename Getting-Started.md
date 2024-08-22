@@ -329,21 +329,23 @@ vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_
 ### VIP Setup Script
 There is one more way to acquire a Bathtub options file.
 The installation directory contains a SystemVerilog program called [`vip_setup.sv`](https://github.com/williaml33moore/bathtub/blob/main/vip_setup.sv) that outputs an options file in your current working directory.
-The program also generates local copies of the `bathtub_vip.csh` and `bathtub_vip.sh` environment setup scripts.
 You run the program in any directory to "bless" it in preparation for Bathtub simulations.
+
+The program also generates local copies of the `bathtub_vip.csh` and `bathtub_vip.sh` environment setup scripts.
+If you didn't set your environment variable before, you can do so now by running one of these local scripts.
 ```sh
 # Create a new working directory
 mkdir -p my/new/work/dir
 cd my/new/work/dir
 
-# Run the setup program
+# Run the setup program with Xcelium/Questa/VCS
 xrun /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
 # or
 qrun /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
 # or
 vcs -R /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
 
-# Run a simulation with the newly created options file, "./bathtub_vip.f"
+# Run a Bathtub simulation with the newly created options file, "./bathtub_vip.f"
 xrun -uvm -f ./bathtub_vip.f # <additional files and options...>
 # or
 qrun -uvm -f ./bathtub_vip.f # <additional files and options...>
