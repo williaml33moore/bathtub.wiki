@@ -3,7 +3,7 @@
     * [Getting Started](Getting-Started)
     * [Reference](Reference)
       * [Bathtub Package](bathtub_pkg-Reference)
-        * [Bathtub Class Reference](bathtub-Class-Reference)
+        * [`bathtub` Class Reference](bathtub-Class-Reference)
     * [Examples](Examples)
       * [alu_division](alu_division)
       * [UVM Codec](UVM-Codec)
