@@ -2,4 +2,4 @@
 
 | Page | Description |
 | :--- | :---------- |
-| [`bathtub` class](bathtub-Class-Reference) | Bathtub class reference |
+| [`bathtub` Class Reference](bathtub-Class-Reference) | Bathtub class reference |
