@@ -1,3 +1,0 @@
-# Whatever
-
-[Folder](Folder)
