@@ -451,7 +451,7 @@ Try running it.
 Hopefully it passes.
 Congratulations, you have run the codec example with Bathtub!
 ## Automated Version
-The script [`$BATHTUB_CODEC_SRC/run_me.sh`](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/run_me.sh) in this directory performs the steps in this `README`.
+The script [`$BATHTUB_CODEC_SRC/run_me.sh`](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/run_me.sh) performs the steps in this `README`.
 From the script's Usage section:
 > This script automatically runs through the process of applying Bathtub to the UVM 1.2 codec example.
 It downloads your own personal UVM 1.2 installation, gets it running as-is, adds Bathtub by copying files from this directory, then runs everything all together.
