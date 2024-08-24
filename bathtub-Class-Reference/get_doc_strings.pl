@@ -7,8 +7,8 @@ $tf_end_marker = ';';
 @records = ();
 
 $doc_marker = '';
-@doc_string = ();
-@tf_header = ();
+$doc_string = [];
+$tf_header = [];
 
 $state = 'START';
 while (<>) {
@@ -17,7 +17,7 @@ while (<>) {
         if (/$doc_marker_begin/) {
             s/\\$//;
             $doc_marker = $doc_marker_begin;
-            @doc_string = ();
+            $doc_string = [];
             $state = 'DOC_STRING';
             next;
         }
@@ -27,36 +27,44 @@ while (<>) {
         s/\\"/"/g; # Unescape double quotes
         if (/$doc_marker_end/) {
             $state = 'TASK_FUNCTION';
-            @tf_header = ();
+            $tf_header = [];
             next;
         }
-        push @doc_string, $_;
+        push @$doc_string, $_;
     }
     if ($state eq 'TASK_FUNCTION') {
         s/^\s*//; # Trim leading whitespace
-        push @tf_header, $_;
+        push @$tf_header, $_;
         if (/$tf_end_marker/) {
             $state = 'START';
+            $tf_header->[0] =~ /([a-zA-Z_][a-zA-Z0-9_\$]*)\s*\([^(]*$/;
+            $tf_identifier = $1;
             $record = {
-                'tf_header' => \@tf_header,
-                'doc_string' => \@doc_string,
+                'tf_identifier' => $tf_identifier,
+                'tf_header' => $tf_header,
+                'doc_string' => $doc_string,
             };
             push @records, $record;
-            print $records[scalar(@records) - 1]{'tf_header'}[0], "\n";
             next;
         }
     }
 }
 
-print "\n";
+print("| Name | Description |\n");
+print("| :--- | :---------- |\n");
+foreach $record (@records) {
+    printf("| `%s` | %s |\n", $record->{'tf_identifier'}, $record->{'doc_string'}[0]);
+}
+print ("\n");
+
 
 foreach $record (@records) {
-    print @{$record->{'tf_header'}}[0], "\n";
-    # print ('```', "\n");
-    # print join("\n", @{$record->{'tf_header'}});
-    # print "\n";
-    # print ('```', "\n");
-    # print "\n";
-    # print join("\n", @($record->{'doc_string'}));
-    # print "\n\n";
+    print ("## `" , $record->{'tf_identifier'}, "`\n");
+    print ('```', "\n");
+    print join("\n", @{$record->{'tf_header'}});
+    print "\n";
+    print ('```', "\n");
+    print "\n";
+    print join("\n", @{$record->{'doc_string'}});
+    print "\n\n";
 }
