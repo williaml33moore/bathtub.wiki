@@ -1,0 +1,62 @@
+#!/usr/bin/perl -w
+
+$doc_marker_begin = '\(\*\s*doc\$?([a-zA-Z0-9_$])*\s*=';
+$doc_marker_end = '\*\)';
+$tf_end_marker = ';';
+
+@records = ();
+
+$doc_marker = '';
+@doc_string = ();
+@tf_header = ();
+
+$state = 'START';
+while (<>) {
+    chomp;
+    if ($state eq 'START') {
+        if (/$doc_marker_begin/) {
+            s/\\$//;
+            $doc_marker = $doc_marker_begin;
+            @doc_string = ();
+            $state = 'DOC_STRING';
+            next;
+        }
+    }
+    if ($state eq 'DOC_STRING') {
+        s/\\$//; # Strip trailing backslashes
+        s/\\"/"/g; # Unescape double quotes
+        if (/$doc_marker_end/) {
+            $state = 'TASK_FUNCTION';
+            @tf_header = ();
+            next;
+        }
+        push @doc_string, $_;
+    }
+    if ($state eq 'TASK_FUNCTION') {
+        s/^\s*//; # Trim leading whitespace
+        push @tf_header, $_;
+        if (/$tf_end_marker/) {
+            $state = 'START';
+            $record = {
+                'tf_header' => \@tf_header,
+                'doc_string' => \@doc_string,
+            };
+            push @records, $record;
+            print $records[scalar(@records) - 1]{'tf_header'}[0], "\n";
+            next;
+        }
+    }
+}
+
+print "\n";
+
+foreach $record (@records) {
+    print @{$record->{'tf_header'}}[0], "\n";
+    # print ('```', "\n");
+    # print join("\n", @{$record->{'tf_header'}});
+    # print "\n";
+    # print ('```', "\n");
+    # print "\n";
+    # print join("\n", @($record->{'doc_string'}));
+    # print "\n\n";
+}
