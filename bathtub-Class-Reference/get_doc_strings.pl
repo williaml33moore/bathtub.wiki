@@ -3,6 +3,7 @@
 $doc_marker_begin = '\(\*\s*doc\$?([a-zA-Z0-9_$])*\s*=';
 $doc_marker_end = '\*\)';
 $tf_end_marker = ';';
+$file_separator = "\t\t\t   \t\t"; # 0x1C
 
 @records = ();
 
@@ -49,6 +50,9 @@ while (<>) {
         }
     }
 }
+
+print("# bathtub\n");
+print($file_separator, "\n");
 
 print("| Name | Description |\n");
 print("| :--- | :---------- |\n");
