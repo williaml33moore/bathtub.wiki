@@ -3,6 +3,8 @@
 
 
 
+
+
 			   		
 | Name | Description |
 | :--- | :---------- |
@@ -37,11 +39,11 @@ Initializes the Bathtub object with the given `name`.
 ## `configure`
 ```sv
 virtual function void configure(
-uvm_sequencer_base sequencer,
-uvm_sequence_base parent_sequence = null,
-int sequence_priority = 100,
-bit sequence_call_pre_post = 1
-);
+		uvm_sequencer_base sequencer,
+		uvm_sequence_base parent_sequence = null,
+		int sequence_priority = 100,
+		bit sequence_call_pre_post = 1
+	);
 ```
 
 Configures how the Bathtub object runs its sequences.

@@ -27,14 +27,22 @@ while (<>) {
         s/\\$//; # Strip trailing backslashes
         s/\\"/"/g; # Unescape double quotes
         if (/$doc_marker_end/) {
-            $state = 'TASK_FUNCTION';
+            $state = 'CLASS_METHOD';
             $tf_header = [];
+            undef $leading_whitespace;
             next;
         }
         push @$doc_string, $_;
     }
-    if ($state eq 'TASK_FUNCTION') {
-        s/^\s*//; # Trim leading whitespace
+    if ($state eq 'CLASS_METHOD') {
+        if (!defined $leading_whitespace) {
+            # Observe leading whitespace in the first line
+            /^(\s*)/;
+            $leading_whitespace = $1;
+        }
+        if (defined $leading_whitespace) {
+            s/^$leading_whitespace//; # Trim leading whitespace from all lines
+        }
         push @$tf_header, $_;
         if (/$tf_end_marker/) {
             $state = 'START';
