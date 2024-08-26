@@ -170,7 +170,7 @@ function plusarg_options get_plusarg_opts();
 
 Gets the plusarg options object.
 
-The plus arg options object contains values passed as `+bathtub_*` plusargs on the simulator command line.
+The plusarg options object contains values passed as `+bathtub_*` plusargs on the simulator command line.
 
 ## `get_feature_files()`
 ```sv
