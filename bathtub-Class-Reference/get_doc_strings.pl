@@ -59,7 +59,7 @@ while (<>) {
     }
 }
 
-print("\n", $file_separator, "\n");
+print($file_separator, "\n");
 
 print("| Name | Description |\n");
 print("| :--- | :---------- |\n");

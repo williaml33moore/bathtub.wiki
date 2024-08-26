@@ -10,7 +10,7 @@ bathtub-Class-Reference/bathtub-Class-Reference.md: bathtub-Class-Reference/bath
 	cp bathtub-Class-Reference/bathtub-Class-Reference.out.md bathtub-Class-Reference/bathtub-Class-Reference.md
 
 bathtub-Class-Reference/bathtub-Class-Reference.preamble.md:
-	sed -n -e "/			   		/q;p" bathtub-Class-Reference/bathtub-Class-Reference.md > bathtub-Class-Reference/bathtub-Class-Reference.preamble.md
+	sed -n -e "/^			   		$$/q;p" bathtub-Class-Reference/bathtub-Class-Reference.md > bathtub-Class-Reference/bathtub-Class-Reference.preamble.md
 
 bathtub-Class-Reference/bathtub.docstring.md: $(BATHTUB_VIP_DIR)/src/bathtub_pkg/bathtub.svh
 	perl bathtub-Class-Reference/get_doc_strings.pl $(BATHTUB_VIP_DIR)/src/bathtub_pkg/bathtub.svh > bathtub-Class-Reference/bathtub.docstring.md
