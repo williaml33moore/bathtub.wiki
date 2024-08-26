@@ -51,13 +51,12 @@ while (<>) {
     }
 }
 
-print("# bathtub\n");
 print($file_separator, "\n");
 
 print("| Name | Description |\n");
 print("| :--- | :---------- |\n");
 foreach $record (@records) {
-    printf("| `%s` | %s |\n", $record->{'tf_identifier'}, $record->{'doc_string'}[0]);
+    printf("| [`%s`](#%s) | %s |\n", $record->{'tf_identifier'}, $record->{'tf_identifier'}, $record->{'doc_string'}[0]);
 }
 print ("\n");
 
