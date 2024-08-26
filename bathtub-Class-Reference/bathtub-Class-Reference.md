@@ -4,6 +4,7 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
+| [`bathtub`](#bathtub) | The simulation's entry point to Bathtub. |
 | [`new()`](#new) | Constructor. |
 | [`configure()`](#configure) | Configures how the Bathtub object runs its sequences. |
 | [`run_test()`](#run_test) | Runs the Bathtub test. |
@@ -22,6 +23,52 @@
 | [`get_include_tags()`](#get_include_tags) | Gets the list of Bathtub's include tags. |
 | [`get_exclude_tags()`](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
 | [`concat_undefined_steps()`](#concat_undefined_steps) | Concatenates steps to Bathtub's list of undefined steps. |
+
+## `bathtub()`
+```sv
+class bathtub extends uvm_report_object;
+```
+
+The simulation's entry point to Bathtub.
+
+The Bathtub class reads Gherkin features files and runs them aginst the DUT.
+In your UVM test, instantiate a Bathtub object, configure it with a sequencer (perhaps a virtual sequencer from your UVM environment), then run it.
+Note that `bathtub` is a UVM object, not a `uvm_component`.
+
+Typical usage:
+```sv
+class bathtub_test extends uvm_test;
+	bathtub_pkg::bathtub bathtub;
+	uvm_env my_env;
+
+    virtual function void build_phase(uvm_phase phase);
+        bathtub = bathtub_pkg::bathtub::type_id::create("bathtub");
+        super.build_phase(phase);
+        ...
+    endfunction
+
+    task run_phase(uvm_phase phase);
+        phase.raise_objection(this);
+        bathtub.configure(my_env.my_sequencer);
+        bathtub.run_test(phase);
+        phase.drop_objection(this);
+    endtask
+endclass
+```
+
+```mermaid
+---
+title: Class Diagram
+---
+classDiagram
+    class bathtub{
+        +new()
+        +configure()
+        +run_test()
+    }
+    bathtub --|> uvm_report_object
+    bathtub *-- test_sequence : current_test_seq
+```
 
 ## `new()`
 ```sv

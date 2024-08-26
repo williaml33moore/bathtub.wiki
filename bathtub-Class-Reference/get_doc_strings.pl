@@ -4,13 +4,13 @@ use YAML::PP;
 
 $doc_marker_begin = '\(\*\s*doc\$?([a-zA-Z0-9_$])*\s*=';
 $doc_marker_end = '\*\)';
-$tf_end_marker = ';';
+$element_end_marker = ';';
 
 @records = ();
 
 $doc_marker = '';
 $doc_string = [];
-$tf_header = [];
+$element = [];
 
 $state = 'START';
 while (<>) {
@@ -28,30 +28,37 @@ while (<>) {
         s/\\$//; # Strip trailing backslashes
         s/\\"/"/g; # Unescape double quotes
         if (/$doc_marker_end/) {
-            $state = 'CLASS_METHOD';
-            $tf_header = [];
-            undef $leading_whitespace;
+            $state = 'ELEMENT';
+            $element = [];
+            $leading_whitespace = "";
             next;
         }
         push @$doc_string, $_;
     }
-    if ($state eq 'CLASS_METHOD') {
-        if (!defined $leading_whitespace) {
+    if ($state eq 'ELEMENT') {
+        if (scalar(@$element) == 0) {
             # Observe leading whitespace in the first line
             /^(\s*)/;
             $leading_whitespace = $1;
         }
-        if (defined $leading_whitespace) {
-            s/^$leading_whitespace//; # Trim leading whitespace from all lines
-        }
-        push @$tf_header, $_;
-        if (/$tf_end_marker/) {
+        s/^$leading_whitespace//; # Trim leading whitespace from all lines
+        push @$element, $_;
+        if (/$element_end_marker/) {
             $state = 'START';
-            $tf_header->[0] =~ /([a-zA-Z_][a-zA-Z0-9_\$]*)\s*\([^(]*$/;
-            $tf_identifier = $1;
+            # Derive element's type and attributes from the first line.
+            if ($element->[0] =~ /\b(task|function)\b/) {
+                $element_type = 'class_method';
+                $element->[0] =~ /([a-zA-Z_][a-zA-Z0-9_\$]*)\s*\([^(]*$/;
+                $element_identifier = $1;
+            } elsif ($element->[0] =~ /\b(class)\b/) {
+                $element_type = 'class_declaration';
+                $element->[0] =~ /\bclass\b\s+([a-zA-Z_][a-zA-Z0-9_\$]*)/;
+                $element_identifier = $1;
+            }
             $record = {
-                'tf_identifier' => $tf_identifier,
-                'tf_header' => $tf_header,
+                'type' => $element_type,
+                'identifier' => $element_identifier,
+                'element' => $element,
                 'doc_string' => $doc_string,
             };
             push @records, $record;

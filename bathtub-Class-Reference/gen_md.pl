@@ -19,15 +19,20 @@ print($file_separator, "\n");
 print("| Name | Description |\n");
 print("| :--- | :---------- |\n");
 foreach $record (@$records) {
-    printf("| [`%s()`](#%s) | %s |\n", $record->{'tf_identifier'}, $record->{'tf_identifier'}, $record->{'doc_string'}[0]);
+    if ($record->{'type'} eq 'class_method') {
+        $suffix = '()';
+    } else {
+        $suffix = '';
+    }
+    printf("| [`%s%s`](#%s) | %s |\n", $record->{'identifier'}, $suffix, $record->{'identifier'}, $record->{'doc_string'}[0]);
 }
 print ("\n");
 
 
 foreach $record (@$records) {
-    print ("## `" , $record->{'tf_identifier'}, "()`\n");
+    print ("## `" , $record->{'identifier'}, "()`\n");
     print ('```sv', "\n");
-    print join("\n", @{$record->{'tf_header'}});
+    print join("\n", @{$record->{'element'}});
     print "\n";
     print ('```', "\n");
     print "\n";
