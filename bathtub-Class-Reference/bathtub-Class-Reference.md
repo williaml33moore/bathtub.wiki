@@ -31,8 +31,8 @@ class bathtub extends uvm_report_object;
 
 The simulation's entry point to Bathtub.
 
-The Bathtub class reads Gherkin features files and runs them aginst the DUT.
-In your UVM test, instantiate a Bathtub object, configure it with a sequencer (perhaps a virtual sequencer from your UVM environment), then run it.
+The Bathtub class reads Gherkin feature files and runs them aginst the DUT.
+In your UVM test or some other component, instantiate a Bathtub object, configure it with a sequencer (perhaps a virtual sequencer from your UVM environment), then run it.
 Note that `bathtub` is a UVM object, not a `uvm_component`.
 
 Typical usage:
@@ -63,6 +63,23 @@ title: Class Diagram
 classDiagram
     namespace bathtub_pkg{
         class bathtub{
+			#sequencer : uvm_sequencer_base
+			#feature_files : string[*]
+			gherkin_docs : gherkin_doc_bundle[*]
+			sequencer : uvm_sequencer_base
+			parent_sequence : uvm_sequence_base
+			sequence_priority : int
+			sequence_call_pre_post : bit
+			dry_run : bit
+			starting_scenario_number : int
+			stopping_scenario_number : int
+			bathtub_verbosity : uvm_verbosity
+			report_object : uvm_report_object
+			include_tags : string[*]
+			exclude_tags : string[*]
+			current_test_seq : test_sequence
+			undefined_steps : gherkin_pkg::step[*]
+			plusarg_opts : plusarg_options$ 
             +new()
             +configure()
             +run_test()
