@@ -1,6 +1,8 @@
 # bathtub
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 
+
+
 			   		
 | Name | Description |
 | :--- | :---------- |
@@ -12,16 +14,16 @@
 | [`concat_feature_files`](#concat_feature_files) | Concatenates strings to the end of the internal list of feature files to run. |
 | [`push_back_feature_file`](#push_back_feature_file) | Pushes a single string to the end of the internal list of feature files to run. |
 | [`set_report_object`](#set_report_object) | Sets the Bathtub object's report object. |
-| [`get_report_object`](#get_report_object) | docstring |
-| [`get_sequencer`](#get_sequencer) | docstring |
-| [`get_sequence_priority`](#get_sequence_priority) | docstring |
-| [`get_sequence_call_pre_post`](#get_sequence_call_pre_post) | docstring |
-| [`get_dry_run`](#get_dry_run) | docstring |
-| [`get_starting_scenario_number`](#get_starting_scenario_number) | docstring |
-| [`get_stopping_scenario_number`](#get_stopping_scenario_number) | docstring |
-| [`get_include_tags`](#get_include_tags) | docstring |
-| [`get_exclude_tags`](#get_exclude_tags) | docstring |
-| [`concat_undefined_steps`](#concat_undefined_steps) | docstring |
+| [`get_report_object`](#get_report_object) | Gets the Bathtub object's report object. |
+| [`get_sequencer`](#get_sequencer) | Gets Bathtub's configured sequencer. |
+| [`get_sequence_priority`](#get_sequence_priority) | Gets Bathtub's configured sequence priority. |
+| [`get_sequence_call_pre_post`](#get_sequence_call_pre_post) | Gets Bathtub's configured `call_pre_post` value. |
+| [`get_dry_run`](#get_dry_run) | Gets Bathtub's dry-run status. |
+| [`get_starting_scenario_number`](#get_starting_scenario_number) | Gets Bathtub's starting scenario number. |
+| [`get_stopping_scenario_number`](#get_stopping_scenario_number) | Gets Bathtub's stopping scenario number. |
+| [`get_include_tags`](#get_include_tags) | Gets the list of Bathtub's include tags. |
+| [`get_exclude_tags`](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
+| [`concat_undefined_steps`](#concat_undefined_steps) | Concatenates steps to Bathtub's list of undefined steps. |
 
 ## `new`
 ```sv
@@ -159,68 +161,98 @@ bathtub.set_report_object(bathtub); // Back to self
 function uvm_report_object get_report_object();
 ```
 
-docstring
+Gets the Bathtub object's report object.
+
+By default, Bathtub is its own UVM report object for the reports (`` `uvm_info()``, `` `uvm_error()``, etc.) it issues, but the report object could be reassigned by `set_report_object()`.
+Use `get_report_object()` to get the current report object.
 
 ## `get_sequencer`
 ```sv
 function uvm_sequencer_base get_sequencer();
 ```
 
-docstring
+Gets Bathtub's configured sequencer.
+
+Returns the sequencer on which Bathtub will execute all its sequences, as set by `configure()`.
 
 ## `get_sequence_priority`
 ```sv
 function int get_sequence_priority();
 ```
 
-docstring
+Gets Bathtub's configured sequence priority.
+
+Returns the sequence priority Bathtub starts all its sequences with, as set by `configure()`.
 
 ## `get_sequence_call_pre_post`
 ```sv
 function bit get_sequence_call_pre_post();
 ```
 
-docstring
+Gets Bathtub's configured `call_pre_post` value.
+
+Returns the `call_pre_post` value Bathtub starts all its sequences with, as set by `configure()`.
 
 ## `get_dry_run`
 ```sv
 function bit get_dry_run();
 ```
 
-docstring
+Gets Bathtub's dry-run status.
+
+If the simulation is run with the `+bathtub_dryrun` command-line plusarg, then Bathtub will parse the Gherkin feature files, but not run them.
+The `get_dry_run()` function returns the dry-run status: 1=dry-run; 0=run. 
 
 ## `get_starting_scenario_number`
 ```sv
 function int get_starting_scenario_number();
 ```
 
-docstring
+Gets Bathtub's starting scenario number.
+
+The simulator command-line plusarg `+bathtub_start=<number>` sets the zero-based index of the scenario Bathtub will start running with.
+`get_starting_scenario_number()` returns the starting number.
 
 ## `get_stopping_scenario_number`
 ```sv
 function int get_stopping_scenario_number();
 ```
 
-docstring
+Gets Bathtub's stopping scenario number.
+
+The simulator command-line plusarg `+bathtub_stop=<number>` sets the zero-based index of the scenario to stop running with.
+`get_stopping_scenario_number()` returns the stopping number.
 
 ## `get_include_tags`
 ```sv
 function strings_t get_include_tags();
 ```
 
-docstring
+Gets the list of Bathtub's include tags.
+
+The simulator command-line plusarg `+bathtub_include=<tags>` sets the comma-separated list of Gherkin tags to include.
+Only scenarios that have or inherit these tags will run.
+`get_include_tags()` returns the list of tags.
 
 ## `get_exclude_tags`
 ```sv
 function strings_t get_exclude_tags();
 ```
 
-docstring
+Gets the list of Bathtub's exclude tags.
+
+The simulator command-line plusarg `+bathtub_exclude=<tags>` sets the comma-separated list of Gherkin tags to exclude.
+Scenarios that have or inherit these tags will not run.
+`get_exclude_tags()` returns the list of tags.
 
 ## `concat_undefined_steps`
 ```sv
 function void concat_undefined_steps(gherkin_pkg::step steps[$]);
 ```
 
-docstring
+Concatenates steps to Bathtub's list of undefined steps.
+
+Bathtub maintains a list of steps in the feature files which do not have matching step definitions.
+The Gherkin runner uses `concat_undefined_steps()` to concatenate a queue of `gherkin_pkg::step` objects to the list.
+This is for internal use.
 
