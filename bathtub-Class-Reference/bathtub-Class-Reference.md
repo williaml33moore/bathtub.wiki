@@ -1,5 +1,4 @@
 # bathtub
-Good stuff goes here.
 
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 			   		
