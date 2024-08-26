@@ -19,18 +19,16 @@ print($file_separator, "\n");
 print("| Name | Description |\n");
 print("| :--- | :---------- |\n");
 foreach $record (@$records) {
-    if ($record->{'type'} eq 'class_method') {
-        $suffix = '()';
-    } else {
-        $suffix = '';
-    }
-    printf("| [`%s%s`](#%s) | %s |\n", $record->{'identifier'}, $suffix, $record->{'identifier'}, $record->{'doc_string'}[0]);
+    $label = &record_label($record);
+    $anchor = &anchor_from_label($label);
+    printf("| [`%s`](#%s) | %s |\n", $label, $anchor, $record->{'identifier'}, $record->{'doc_string'}[0]);
 }
 print ("\n");
 
-
 foreach $record (@$records) {
-    print ("## `" , $record->{'identifier'}, "()`\n");
+    $label = &record_label($record);
+    $anchor = &anchor_from_label($label);
+    print ("## `" , $label, "`\n");
     print ('```sv', "\n");
     print join("\n", @{$record->{'element'}});
     print "\n";
@@ -38,4 +36,21 @@ foreach $record (@$records) {
     print "\n";
     print join("\n", @{$record->{'doc_string'}});
     print "\n\n";
+}
+
+sub record_label {
+    my $record = shift;
+    if ($record->{'type'} eq 'class_method') {
+        return $record->{'identifier'} . '()';
+    } elsif ($record->{'type'} eq 'class_declaration') {
+        return 'Class ' . $record->{'identifier'};
+    }
+}
+
+sub anchor_from_label {
+    my $label = shift;
+    my $anchor = $label;
+    $anchor =~ s/ /-/g;
+    $anchor =~ s/[()]//g;
+    return $anchor;
 }
