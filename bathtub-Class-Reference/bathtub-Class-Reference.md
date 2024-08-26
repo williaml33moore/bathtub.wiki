@@ -1,25 +1,26 @@
 # bathtub
+[Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 			   		
 | Name | Description |
 | :--- | :---------- |
-| `new` | Constructor. |
-| `configure` | Configures how the Bathtub object runs its sequences. |
-| `run_test` | Run the Bathtub test. |
-| `get_plusarg_opts` | Gets the plusarg options object. |
-| `get_feature_files` | Gets the list of feature files. |
-| `concat_feature_files` | Concatenates strings to the end of the internal list of feature files to run. |
-| `push_back_feature_file` | Pushes a single string to the end of the internal list of feature files to run. |
-| `set_report_object` | Sets the Bathtub object's report object. |
-| `get_report_object` | docstring |
-| `get_sequencer` | docstring |
-| `get_sequence_priority` | docstring |
-| `get_sequence_call_pre_post` | docstring |
-| `get_dry_run` | docstring |
-| `get_starting_scenario_number` | docstring |
-| `get_stopping_scenario_number` | docstring |
-| `get_include_tags` | docstring |
-| `get_exclude_tags` | docstring |
-| `concat_undefined_steps` | docstring |
+| [`new`](#new) | Constructor. |
+| [`configure`](#configure) | Configures how the Bathtub object runs its sequences. |
+| [`run_test`](#run_test) | Run the Bathtub test. |
+| [`get_plusarg_opts`](#get_plusarg_opts) | Gets the plusarg options object. |
+| [`get_feature_files`](#get_feature_files) | Gets the list of feature files. |
+| [`concat_feature_files`](#concat_feature_files) | Concatenates strings to the end of the internal list of feature files to run. |
+| [`push_back_feature_file`](#push_back_feature_file) | Pushes a single string to the end of the internal list of feature files to run. |
+| [`set_report_object`](#set_report_object) | Sets the Bathtub object's report object. |
+| [`get_report_object`](#get_report_object) | docstring |
+| [`get_sequencer`](#get_sequencer) | docstring |
+| [`get_sequence_priority`](#get_sequence_priority) | docstring |
+| [`get_sequence_call_pre_post`](#get_sequence_call_pre_post) | docstring |
+| [`get_dry_run`](#get_dry_run) | docstring |
+| [`get_starting_scenario_number`](#get_starting_scenario_number) | docstring |
+| [`get_stopping_scenario_number`](#get_stopping_scenario_number) | docstring |
+| [`get_include_tags`](#get_include_tags) | docstring |
+| [`get_exclude_tags`](#get_exclude_tags) | docstring |
+| [`concat_undefined_steps`](#concat_undefined_steps) | docstring |
 
 ## `new`
 ```
