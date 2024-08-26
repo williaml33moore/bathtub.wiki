@@ -63,7 +63,7 @@ print ("\n");
 
 foreach $record (@records) {
     print ("## `" , $record->{'tf_identifier'}, "`\n");
-    print ('```', "\n");
+    print ('```sv', "\n");
     print join("\n", @{$record->{'tf_header'}});
     print "\n";
     print ('```', "\n");

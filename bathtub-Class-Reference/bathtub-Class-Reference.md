@@ -1,5 +1,6 @@
 # bathtub
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
+
 			   		
 | Name | Description |
 | :--- | :---------- |
@@ -23,7 +24,7 @@
 | [`concat_undefined_steps`](#concat_undefined_steps) | docstring |
 
 ## `new`
-```
+```sv
 function new(string name = "bathtub");
 ```
 
@@ -32,7 +33,7 @@ Constructor.
 Initializes the Bathtub object with the given `name`.
 
 ## `configure`
-```
+```sv
 virtual function void configure(
 uvm_sequencer_base sequencer,
 uvm_sequence_base parent_sequence = null,
@@ -58,7 +59,7 @@ Bathtub assigns `sequence_priority` to all its sequences.
 `sequence_call_pre_post` determines whether the sequences' `pre_body()` and `post_body()` tasks are called.
 
 ## `run_test`
-```
+```sv
 virtual task run_test(uvm_phase phase);
 ```
 
@@ -71,7 +72,7 @@ The `phase` argument is passed along from the phase method's parameter.
 Be sure to call `configure()` prior to calling `run_test()`.
 
 Typical usage:
-```
+```sv
 class bathtub_test extends uvm_test;
     ...
     task run_phase(uvm_phase phase);
@@ -87,7 +88,7 @@ then before returning, `run_test()` outputs a step definition snippet for each o
 The snippets can be used as the basis for actual step definitions.
 
 ## `get_plusarg_opts`
-```
+```sv
 function plusarg_options get_plusarg_opts();
 ```
 
@@ -96,7 +97,7 @@ Gets the plusarg options object.
 The plus arg options object contains values passed as `+bathtub_*` plusargs on the simulator command line.
 
 ## `get_feature_files`
-```
+```sv
 function strings_t get_feature_files();
 ```
 
@@ -105,7 +106,7 @@ Gets the list of feature files.
 `strings_t` is a typedef for `uvm_queue#(string)`.
 
 ## `concat_feature_files`
-```
+```sv
 function void concat_feature_files(string files[$]);
 ```
 
@@ -115,7 +116,7 @@ Concatenates strings to the end of the internal list of feature files to run.
 Each string should be a single filename or a whitespace-separated list of filenames for Gherkin feature files.
 
 e.g.
-```
+```sv
 bathtub.concat_feature_files('{"path/to/features/feature_A.feature"});
 bathtub.concat_feature_files('{"path/to/features/feature_B.feature", "path/to/features/feature_C.feature"});
 bathtub.concat_feature_files('{"path/to/features/feature_D.feature path/to/features/feature_E.feature"});
@@ -124,7 +125,7 @@ bathtub.run_test(phase);
 ```
 
 ## `push_back_feature_file`
-```
+```sv
 function void push_back_feature_file(string file);
 ```
 
@@ -132,14 +133,14 @@ Pushes a single string to the end of the internal list of feature files to run.
 
 `file` should be a single filename or a whitespace-separated list of filenames for Gherkin feature files.
 e.g.
-```
+```sv
 bathtub.push_back_feature_file("path/to/features/feature_A.feature");
 bathtub.push_back_feature_file("path/to/features/feature_B.feature path/to/features/feature_C.feature");
 bathtub.run_test(phase);
 ```
 
 ## `set_report_object`
-```
+```sv
 function void set_report_object(uvm_report_object report_object);
 ```
 
@@ -148,76 +149,76 @@ Sets the Bathtub object's report object.
 By default, Bathtub is its own UVM report object for the reports (`` `uvm_info()``, `` `uvm_error()``, etc.) it issues.
 This accessor assigns a different report object.
 e.g.
-```
+```sv
 bathtub.set_report_object(uvm_root::get()); // Global object
 bathtub.set_report_object(bathtub); // Back to self
 ```
 
 ## `get_report_object`
-```
+```sv
 function uvm_report_object get_report_object();
 ```
 
 docstring
 
 ## `get_sequencer`
-```
+```sv
 function uvm_sequencer_base get_sequencer();
 ```
 
 docstring
 
 ## `get_sequence_priority`
-```
+```sv
 function int get_sequence_priority();
 ```
 
 docstring
 
 ## `get_sequence_call_pre_post`
-```
+```sv
 function bit get_sequence_call_pre_post();
 ```
 
 docstring
 
 ## `get_dry_run`
-```
+```sv
 function bit get_dry_run();
 ```
 
 docstring
 
 ## `get_starting_scenario_number`
-```
+```sv
 function int get_starting_scenario_number();
 ```
 
 docstring
 
 ## `get_stopping_scenario_number`
-```
+```sv
 function int get_stopping_scenario_number();
 ```
 
 docstring
 
 ## `get_include_tags`
-```
+```sv
 function strings_t get_include_tags();
 ```
 
 docstring
 
 ## `get_exclude_tags`
-```
+```sv
 function strings_t get_exclude_tags();
 ```
 
 docstring
 
 ## `concat_undefined_steps`
-```
+```sv
 function void concat_undefined_steps(gherkin_pkg::step steps[$]);
 ```
 
