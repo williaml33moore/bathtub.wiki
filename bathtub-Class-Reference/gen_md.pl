@@ -21,7 +21,7 @@ print("| :--- | :---------- |\n");
 foreach $record (@$records) {
     $label = &record_label($record);
     $anchor = &anchor_from_label($label);
-    printf("| [`%s`](#%s) | %s |\n", $label, $anchor, $record->{'identifier'}, $record->{'doc_string'}[0]);
+    printf("| [`%s`](#%s) | %s |\n", $label, $anchor, $record->{'doc_string'}[0]);
 }
 print ("\n");
 

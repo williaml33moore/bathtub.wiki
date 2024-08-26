@@ -4,25 +4,25 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class bathtub`](#Class-bathtub) | bathtub |
-| [`new()`](#new) | new |
-| [`configure()`](#configure) | configure |
-| [`run_test()`](#run_test) | run_test |
-| [`get_plusarg_opts()`](#get_plusarg_opts) | get_plusarg_opts |
-| [`get_feature_files()`](#get_feature_files) | get_feature_files |
-| [`concat_feature_files()`](#concat_feature_files) | concat_feature_files |
-| [`push_back_feature_file()`](#push_back_feature_file) | push_back_feature_file |
-| [`set_report_object()`](#set_report_object) | set_report_object |
-| [`get_report_object()`](#get_report_object) | get_report_object |
-| [`get_sequencer()`](#get_sequencer) | get_sequencer |
-| [`get_sequence_priority()`](#get_sequence_priority) | get_sequence_priority |
-| [`get_sequence_call_pre_post()`](#get_sequence_call_pre_post) | get_sequence_call_pre_post |
-| [`get_dry_run()`](#get_dry_run) | get_dry_run |
-| [`get_starting_scenario_number()`](#get_starting_scenario_number) | get_starting_scenario_number |
-| [`get_stopping_scenario_number()`](#get_stopping_scenario_number) | get_stopping_scenario_number |
-| [`get_include_tags()`](#get_include_tags) | get_include_tags |
-| [`get_exclude_tags()`](#get_exclude_tags) | get_exclude_tags |
-| [`concat_undefined_steps()`](#concat_undefined_steps) | concat_undefined_steps |
+| [`Class bathtub`](#Class-bathtub) | The simulation's entry point to Bathtub. |
+| [`new()`](#new) | Constructor. |
+| [`configure()`](#configure) | Configures how the Bathtub object runs its sequences. |
+| [`run_test()`](#run_test) | Runs the Bathtub test. |
+| [`get_plusarg_opts()`](#get_plusarg_opts) | Gets the plusarg options object. |
+| [`get_feature_files()`](#get_feature_files) | Gets the list of feature files. |
+| [`concat_feature_files()`](#concat_feature_files) | Concatenates strings to the end of the internal list of feature files to run. |
+| [`push_back_feature_file()`](#push_back_feature_file) | Pushes a single string to the end of the internal list of feature files to run. |
+| [`set_report_object()`](#set_report_object) | Sets the Bathtub object's report object. |
+| [`get_report_object()`](#get_report_object) | Gets the Bathtub object's report object. |
+| [`get_sequencer()`](#get_sequencer) | Gets Bathtub's configured sequencer. |
+| [`get_sequence_priority()`](#get_sequence_priority) | Gets Bathtub's configured sequence priority. |
+| [`get_sequence_call_pre_post()`](#get_sequence_call_pre_post) | Gets Bathtub's configured `call_pre_post` value. |
+| [`get_dry_run()`](#get_dry_run) | Gets Bathtub's dry-run status. |
+| [`get_starting_scenario_number()`](#get_starting_scenario_number) | Gets Bathtub's starting scenario number. |
+| [`get_stopping_scenario_number()`](#get_stopping_scenario_number) | Gets Bathtub's stopping scenario number. |
+| [`get_include_tags()`](#get_include_tags) | Gets the list of Bathtub's include tags. |
+| [`get_exclude_tags()`](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
+| [`concat_undefined_steps()`](#concat_undefined_steps) | Concatenates steps to Bathtub's list of undefined steps. |
 
 ## `Class bathtub`
 ```sv
