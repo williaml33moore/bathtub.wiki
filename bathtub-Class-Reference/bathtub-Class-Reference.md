@@ -96,7 +96,7 @@ classDiagram
     }
     bathtub --|> uvm_report_object
     bathtub *-- test_sequence : current_test_seq
-	test_sequence o-- bathtub : bt
+	test_sequence --> bathtub : bt
 ```
 
 ## `new()`
