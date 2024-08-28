@@ -16,7 +16,7 @@ vpath %.svh $(BATHTUB_VIP_DIR)/src/bathtub_pkg:$(BATHTUB_VIP_DIR)/src/gherkin_pk
 
 all : ${PAGES}
 
-%.md : %.preamble.md %.docstring.md FORCE
+%.md : %.preamble.md %.docstring.md
 	cp $@ $@.bak
 	cat $*.preamble.md $*.docstring.md > $*.out.md
 	cp $*.out.md $@

@@ -14,7 +14,7 @@ interface class step_definition_interface;
 Interface class for the user's step definition classes.
 
 In order for Bathtub to run Gherkin feature files, every step in the feature file needs to be implemented by a user-created step definition class.
-Every step definition class must meet two criteria:
+Every step definition class must satisfy two criteria:
 1. It must extend the `uvm_pkg::uvm_sequence_base` class directly or indirectly.
 2. It must implement the `bathtub_pkg::step_definition_interface` class directly or indirectly.
 
@@ -26,6 +26,76 @@ This is easily accomplished automatically if the step definition class includes 
 * `virtual_step_definition()
 
 All of these macros expand into implementations of the required `step_definition_interface` methods.
+This is an example of a working step definition that satisfies the Bathtub criteria.
+It extends `uvm_sequence`, which itself is a child of `uvm_sequence_base`,
+it implements `step_definition_interface` in the declaration,
+and it contains a `` `When()`` macro which expands into implementations of the required `step_definition_interface` class methods.
+Every UVM class must include an object utility macro like `` `uvm_object_utils()`` or equivalent, and a constructor `new()`.
+Finally every UVM sequence class will override the `uvm_sequence_base::body()` task in order to provide its unique behavior.
+```sv
+class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
+	`When("the step definition prints 'Hello, World!'")
+
+	`uvm_object_utils(user_step_definition)
+
+	function new (string name="user_step_definition");
+		super.new(name);
+	endfunction
+
+	virtual task body();
+		`uvm_info("WHEN", "Hello, World!", UVM_NONE)
+	endtask
+endclass
+```
+
+The `step_definition_interface` class methods provide a rich API the user-defined step definition class can use for introspection,
+and for observation and manipulation of the Bathtub environment.
+The class diagram below illustrates the cascading stack of resources and the paths to reach them.
+This list summarizes a subset of accessors and utilities available to the class' methods.
+They are all detailed in their respective documentation sections.
+```sv
+// Static step attributes
+// See the `step_static_attributes_interface` Class Reference.
+this.get_step_static_attributes().get_keyword()
+this.get_step_static_attributes().get_regexp()
+this.get_step_static_attributes().get_expression()
+this.get_step_static_attributes().get_step_obj()
+this.get_step_static_attributes().get_step_obj_name()
+this.get_step_static_attributes().print_attributes()
+
+// Dynamic step attributes
+// See the `step attributes_interface` Class Reference.
+this.get_step_attributes().get_runtime_keyword()
+this.get_step_attributes().get_text()
+this.get_step_attributes().get_argument()
+this.get_step_attributes().get_static_attributes()
+this.get_step_attributes().get_format()
+this.get_step_attributes().get_static_keyword()
+this.get_step_attributes().get_expression()
+this.get_step_attributes().get_regexp()
+this.get_step_attributes().get_step_obj()
+this.get_step_attributes().get_step_obj_name()
+this.get_step_attributes().get_current_test_sequence()
+this.get_step_attributes().get_current_feature_sequence()
+this.get_step_attributes().get_current_rule_sequence()
+this.get_step_attributes().get_current_scenario_sequence()
+this.get_step_attributes().print_attributes()
+
+// Context sequence pools
+// The "*" stands for "test," "feature," "rule," or "scenario."
+// See the `pool_provider_interface` Class Reference.
+this.get_current_*_sequence().get_shortint_pool()
+this.get_current_*_sequence().get_int_pool()
+this.get_current_*_sequence().get_longint_pool()
+this.get_current_*_sequence().get_byte_pool()
+this.get_current_*_sequence().get_integer_pool()
+this.get_current_*_sequence().get_time_pool()
+this.get_current_*_sequence().get_real_pool()
+this.get_current_*_sequence().get_shortreal_pool()
+this.get_current_*_sequence().get_realtime_pool()
+this.get_current_*_sequence().get_string_pool()
+this.get_current_*_sequence().get_uvm_object_pool()
+```
 
 ```mermaid
 ---
