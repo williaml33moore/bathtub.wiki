@@ -5,6 +5,13 @@
 | Name | Description |
 | :--- | :---------- |
 | [`Class step_definition_interface`](#Class-step_definition_interface) | Interface class for the user's step definition classes. |
+| [`get_step_attributes()`](#get_step_attributes) | Gets the step attributes object. |
+| [`set_step_attributes()`](#set_step_attributes) | Sets the step attributes object. |
+| [`get_step_static_attributes()`](#get_step_static_attributes) | docstring |
+| [`get_current_test_sequence()`](#get_current_test_sequence) | docstring |
+| [`get_current_feature_sequence()`](#get_current_feature_sequence) | docstring |
+| [`get_current_rule_sequence()`](#get_current_rule_sequence) | docstring |
+| [`get_current_scenario_sequence()`](#get_current_scenario_sequence) | docstring |
 
 ## `Class step_definition_interface`
 ```sv
@@ -51,53 +58,57 @@ endclass
 The `step_definition_interface` class methods provide a rich API the user-defined step definition class can use for introspection,
 and for observation and manipulation of the Bathtub environment.
 The class diagram below illustrates the cascading stack of resources and the paths to reach them.
-This list summarizes a subset of accessors and utilities available to the class' methods.
+This list summarizes a selection of accessors and utilities available to the class' methods.
 They are all detailed in their respective documentation sections.
 ```sv
 // Static step attributes
 // See the `step_static_attributes_interface` Class Reference.
-this.get_step_static_attributes().get_keyword()
-this.get_step_static_attributes().get_regexp()
-this.get_step_static_attributes().get_expression()
-this.get_step_static_attributes().get_step_obj()
-this.get_step_static_attributes().get_step_obj_name()
-this.get_step_static_attributes().print_attributes()
+this.get_step_static_attributes().get_keyword();
+this.get_step_static_attributes().get_regexp();
+this.get_step_static_attributes().get_expression();
+this.get_step_static_attributes().get_step_obj();
+this.get_step_static_attributes().get_step_obj_name();
+this.get_step_static_attributes().print_attributes();
 
-// Dynamic step attributes
+// Run-time step attributes
 // See the `step attributes_interface` Class Reference.
-this.get_step_attributes().get_runtime_keyword()
-this.get_step_attributes().get_text()
-this.get_step_attributes().get_argument()
-this.get_step_attributes().get_static_attributes()
-this.get_step_attributes().get_format()
-this.get_step_attributes().get_static_keyword()
-this.get_step_attributes().get_expression()
-this.get_step_attributes().get_regexp()
-this.get_step_attributes().get_step_obj()
-this.get_step_attributes().get_step_obj_name()
-this.get_step_attributes().get_current_test_sequence()
-this.get_step_attributes().get_current_feature_sequence()
-this.get_step_attributes().get_current_rule_sequence()
-this.get_step_attributes().get_current_scenario_sequence()
-this.get_step_attributes().print_attributes()
+this.get_step_attributes().get_runtime_keyword();
+this.get_step_attributes().get_text();
+this.get_step_attributes().get_argument();
+this.get_step_attributes().get_static_attributes();
+this.get_step_attributes().get_format();
+this.get_step_attributes().get_static_keyword();
+this.get_step_attributes().get_expression();
+this.get_step_attributes().get_regexp();
+this.get_step_attributes().get_step_obj();
+this.get_step_attributes().get_step_obj_name();
+this.get_step_attributes().get_current_test_sequence();
+this.get_step_attributes().get_current_feature_sequence();
+this.get_step_attributes().get_current_rule_sequence();
+this.get_step_attributes().get_current_scenario_sequence();
+this.get_step_attributes().print_attributes();
 
 // Context sequences
-this.get_current_test_sequence().get_bathtub_object()
+// See the respective sequence Class References.
+this.get_current_test_sequence().get_bathtub_object();
+this.get_current_feature_sequence().get_feature();
+this.get_current_rule_sequence().get_rule();
+this.get_current_scenario_sequence().get_scenario();
 
 // Context sequence pools
 // The "*" stands for "test," "feature," "rule," or "scenario."
 // See the `pool_provider_interface` Class Reference.
-this.get_current_*_sequence().get_shortint_pool()
-this.get_current_*_sequence().get_int_pool()
-this.get_current_*_sequence().get_longint_pool()
-this.get_current_*_sequence().get_byte_pool()
-this.get_current_*_sequence().get_integer_pool()
-this.get_current_*_sequence().get_time_pool()
-this.get_current_*_sequence().get_real_pool()
-this.get_current_*_sequence().get_shortreal_pool()
-this.get_current_*_sequence().get_realtime_pool()
-this.get_current_*_sequence().get_string_pool()
-this.get_current_*_sequence().get_uvm_object_pool()
+this.get_current_*_sequence().get_shortint_pool();
+this.get_current_*_sequence().get_int_pool();
+this.get_current_*_sequence().get_longint_pool();
+this.get_current_*_sequence().get_byte_pool();
+this.get_current_*_sequence().get_integer_pool();
+this.get_current_*_sequence().get_time_pool();
+this.get_current_*_sequence().get_real_pool();
+this.get_current_*_sequence().get_shortreal_pool();
+this.get_current_*_sequence().get_realtime_pool();
+this.get_current_*_sequence().get_string_pool();
+this.get_current_*_sequence().get_uvm_object_pool();
 ```
 
 ```mermaid
@@ -132,14 +143,13 @@ classDiagram
             step_obj_name :  string
         }
         class step_nurture{
-            +runtime_keyword : string
-            +text : string
-            +argument : gherkin_pkg::step_argument
-            +static_attributes : step_static_attributes_interface
-            +current_test_seq : test_sequence_interface
-            +current_feature_seq : feature_sequence_interface
-            +current_rule_seq : rule_sequence_interface
-            +current_scenario_seq : scenario_sequence_interface
+            #runtime_keyword : string
+            #text : string
+            #argument : gherkin_pkg::step_argument
+            #current_test_seq : test_sequence_interface
+            #current_feature_seq : feature_sequence_interface
+            #current_rule_seq : rule_sequence_interface
+            #current_scenario_seq : scenario_sequence_interface
         }
         class step_static_attributes_interface{
             <<interface>>
@@ -157,27 +167,14 @@ classDiagram
         class step_attributes_interface{
             <<interface>>
             +get_runtime_keyword() : string
-            +set_runtime_keyword(string runtime_keyword) : void
             +get_text() : string
-            +set_text(string step_text) : void
             +get_argument() : gherkin_pkg::step_argument
-            +set_argument(gherkin_pkg::step_argument step_argument) : void
-            +get_static_attributes() : step_static_attributes_interface
-            +set_static_attributes(step_static_attributes_interface static_attributes) : void
-            +get_format() : string
-            +get_static_keyword() : step_keyword_t
-            +get_expression() : string
-            +get_regexp() : string
             +get_step_obj() : uvm_object_wrapper
             +get_step_obj_name() : string
             +get_current_test_sequence() : test_sequence_interface
-            +set_current_test_sequence(test_sequence_interface seq) : void
             +get_current_feature_sequence() : feature_sequence_interface
-            +set_current_feature_sequence(feature_sequence_interface seq) : void
             +get_current_rule_sequence() : rule_sequence_interface
-            +set_current_rule_sequence(rule_sequence_interface seq) : void
             +get_current_scenario_sequence() : scenario_sequence_interface
-            +set_current_scenario_sequence(scenario_sequence_interface seq) : void
             +print_attributes(uvm_verbosity verbosity) : void
         }
         class pool_provider_interface{
@@ -286,4 +283,62 @@ classDiagram
     style user_step_definition fill:#0ff
 ```
 
+
+## `get_step_attributes()`
+```sv
+pure virtual function step_attributes_interface get_step_attributes();
+```
+
+Gets the step attributes object.
+
+While Bathtub is running a Gherkin feature file, when it encounters a step,
+it packages the attributes of that step into a value object and provides it to the step definition sequence.
+`get_step_attributes()` retrieves that step attributes object.
+The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
+Internally, this is how the step parameter macros extract in-line arguments from the step text.
+
+## `set_step_attributes()`
+```sv
+pure virtual function void set_step_attributes(step_attributes_interface step_attributes);
+```
+
+Sets the step attributes object.
+
+Assigns the step definition's step attributes object to `step_attributes`.
+Intended for external use when Bathtub instantiates a step definition sequence, not for use inside the step definition.
+
+## `get_step_static_attributes()`
+```sv
+pure virtual function step_static_attributes_interface get_step_static_attributes();
+```
+
+docstring
+
+## `get_current_test_sequence()`
+```sv
+pure virtual function test_sequence_interface get_current_test_sequence();
+```
+
+docstring
+
+## `get_current_feature_sequence()`
+```sv
+pure virtual function feature_sequence_interface get_current_feature_sequence();
+```
+
+docstring
+
+## `get_current_rule_sequence()`
+```sv
+pure virtual function rule_sequence_interface get_current_rule_sequence();
+```
+
+docstring
+
+## `get_current_scenario_sequence()`
+```sv
+pure virtual function scenario_sequence_interface get_current_scenario_sequence();
+```
+
+docstring
 
