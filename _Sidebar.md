@@ -4,6 +4,7 @@
     * [Reference](Reference)
       * [Bathtub Package](bathtub_pkg-Reference)
         * [`bathtub` Class Reference](bathtub-Class-Reference)
+        * [`step_definition_interface` Class Reference](step_definition_interface-Class-Reference)
     * [Examples](Examples)
       * [alu_division](alu_division)
       * [UVM Codec](UVM-Codec)
