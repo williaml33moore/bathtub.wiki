@@ -9,15 +9,15 @@
 | [`get_step_text()`](#get_step_text) | Gets the run-time step text. |
 | [`get_step_argument_data_table()`](#get_step_argument_data_table) | Gets the run-time step data table argument. |
 | [`get_step_argument_doc_string()`](#get_step_argument_doc_string) | Gets the run-time step doc string argument. |
-| [`get_step_attributes()`](#get_step_attributes) | Gets the run-time step attributes object. |
 | [`get_step_definition_keyword()`](#get_step_definition_keyword) | Gets the static step keyword. |
 | [`get_step_definition_expression()`](#get_step_definition_expression) | Gets the static step definition expression. |
 | [`get_step_definition_regexp()`](#get_step_definition_regexp) | Gets the static step definition regular expression. |
-| [`get_step_static_attributes()`](#get_step_static_attributes) | Gets the static step attributes object. |
-| [`get_current_test_sequence()`](#get_current_test_sequence) | Gets a reference to the test context sequence. |
-| [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
-| [`get_current_rule_sequence()`](#get_current_rule_sequence) | Gets a reference to the current rule context sequence. |
 | [`get_current_scenario_sequence()`](#get_current_scenario_sequence) | Gets a reference to the current scenario context sequence. |
+| [`get_current_rule_sequence()`](#get_current_rule_sequence) | Gets a reference to the current rule context sequence. |
+| [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
+| [`get_current_test_sequence()`](#get_current_test_sequence) | Gets a reference to the test context sequence. |
+| [`get_step_attributes()`](#get_step_attributes) | Gets the run-time step attributes object. |
+| [`get_step_static_attributes()`](#get_step_static_attributes) | Gets the static step attributes object. |
 
 ## `Class step_definition_interface`
 ```sv
@@ -593,19 +593,6 @@ multi-line doc string
 ```
 See the `gherkin_pkg` Package Reference for `doc_string` class details.
 
-## `get_step_attributes()`
-```sv
-pure virtual function step_attributes_interface get_step_attributes();
-```
-
-Gets the run-time step attributes object.
-
-While Bathtub is running a Gherkin feature file, when it encounters a step,
-it packages the attributes of that step into a value object and provides it to the step definition sequence.
-`get_step_attributes()` retrieves that step attributes object.
-The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
-Internally, this is how the step parameter macros extract in-line arguments from the step text.
-
 ## `get_step_definition_keyword()`
 ```sv
 pure virtual function step_keyword_t get_step_definition_keyword();
@@ -647,46 +634,19 @@ then the regular expression is the expression translated into a POSIX regular ex
 The regular expression matches the run-time step text as returned by `get_step_text()`.
 Note that the regular expression is stored in the UVM resource database as the "scope" lookup string for the step definition class.
 
-## `get_step_static_attributes()`
+## `get_current_scenario_sequence()`
 ```sv
-pure virtual function step_static_attributes_interface get_step_static_attributes();
+pure virtual function scenario_sequence_interface get_current_scenario_sequence();
 ```
 
-Gets the static step attributes object.
+Gets a reference to the current scenario context sequence.
 
-The `` `Given(string)``, `` `When(string)``, or `` `Then(string)`` macro in the user's step definition class specifies the keyword and matching expression string for that step definition.
-Those are considered the static attributes of the step definition.
-There are three more static attributes: the  matching expression string formulated as a POSIX regular expression, the UVM object wrapper of the step definition class, and the name of the class.
-Every instance of the step definition sequences has different run-time attributes, but they all share the same static attributes.
-The static attributes are stored in a value object that implements interface class `step_static_attributes_interface`.
-`get_step_static_attributes()` allows step definition objects to retrieve the static step attributes object.
-The step definition can use it introspectively to access the expression string, the class name, etc.
-Internally, this is how the step parameter macros know how to extract and interpret in-line arguments from the step text.
-
-## `get_current_test_sequence()`
-```sv
-pure virtual function test_sequence_interface get_current_test_sequence();
-```
-
-Gets a reference to the test context sequence.
-
-Returns a reference to the test-level context sequence, whose life spans the duration of the Bathtub test run.
-The test-level context holds a reference to the Bathtub object.
+Returns a reference to the scenario-level context sequence, whose life spans the duration of the currently running Gherkin scenario.
+The scenario-level context holds a reference to the `gherkin_pkg::scenario` object representing the current scenario.
 All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
-The test-level context has the highest scope.
-
-## `get_current_feature_sequence()`
-```sv
-pure virtual function feature_sequence_interface get_current_feature_sequence();
-```
-
-Gets a reference to the current feature context sequence.
-
-Returns a reference to the feature-level context sequence, whose life spans the duration of the currently running Gherkin feature.
-The feature-level context holds a reference to the `gherkin_pkg::feature` object representing the current feature file.
-All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
-The feature-level context has the second highest scope.
-The test-level sequence is the feature-level sequence's parent sequence.
+If the scenario is part of a rule, the rule-level sequence is the scenario-level sequence's parent sequence.
+If there is no rule, the feature-level sequence is the scenario-level sequence's parent sequence.
+The scenario-level sequence is the parent of the step definition sequence.
 
 ## `get_current_rule_sequence()`
 ```sv
@@ -702,17 +662,59 @@ All the context sequences have a set of UVM pools the step definitions can use t
 The rule-level context has the third highest scope.
 The feature-level sequence is the rule-level sequence's parent sequence.
 
-## `get_current_scenario_sequence()`
+## `get_current_feature_sequence()`
 ```sv
-pure virtual function scenario_sequence_interface get_current_scenario_sequence();
+pure virtual function feature_sequence_interface get_current_feature_sequence();
 ```
 
-Gets a reference to the current scenario context sequence.
+Gets a reference to the current feature context sequence.
 
-Returns a reference to the scenario-level context sequence, whose life spans the duration of the currently running Gherkin scenario.
-The scenario-level context holds a reference to the `gherkin_pkg::scenario` object representing the current scenario.
+Returns a reference to the feature-level context sequence, whose life spans the duration of the currently running Gherkin feature.
+The feature-level context holds a reference to the `gherkin_pkg::feature` object representing the current feature file.
 All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
-If the scenario is part of a rule, the rule-level sequence is the scenario-level sequence's parent sequence.
-If there is no rule, the feature-level sequence is the scenario-level sequence's parent sequence.
-The scenario-level sequence is the parent of the step definition sequence.
+The feature-level context has the second highest scope.
+The test-level sequence is the feature-level sequence's parent sequence.
+
+## `get_current_test_sequence()`
+```sv
+pure virtual function test_sequence_interface get_current_test_sequence();
+```
+
+Gets a reference to the test context sequence.
+
+Returns a reference to the test-level context sequence, whose life spans the duration of the Bathtub test run.
+The test-level context holds a reference to the Bathtub object.
+All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
+The test-level context has the highest scope.
+
+## `get_step_attributes()`
+```sv
+pure virtual function step_attributes_interface get_step_attributes();
+```
+
+Gets the run-time step attributes object.
+
+While Bathtub is running a Gherkin feature file, when it encounters a step,
+it packages the attributes of that step into a value object and provides it to the step definition sequence.
+`get_step_attributes()` retrieves that step attributes object.
+The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
+Internally, this is how the step parameter macros extract in-line arguments from the step text.
+The facade methods `get_step_keyword()`, `get_step_text()`, `get_step_argument_data_table()`, and `get_step_argument_doc_string()` all delegate to the attributes object.
+
+## `get_step_static_attributes()`
+```sv
+pure virtual function step_static_attributes_interface get_step_static_attributes();
+```
+
+Gets the static step attributes object.
+
+The `` `Given(string)``, `` `When(string)``, or `` `Then(string)`` macro in the user's step definition class specifies the keyword and matching expression string for that step definition.
+Those are considered the static attributes of the step definition.
+There are three more static attributes: the  matching expression string formulated as a POSIX regular expression, the UVM object wrapper of the step definition class, and the name of the class.
+Every instance of a step definition sequence class has different run-time attributes, but they all share the same static class attributes.
+The static attributes are stored in a value object that implements interface class `step_static_attributes_interface`.
+`get_step_static_attributes()` allows step definition objects to retrieve the static step attributes object.
+The step definition can use it introspectively to access the expression string, the class name, etc.
+Internally, this is how the step parameter macros know how to extract and interpret in-line arguments from the step text.
+The facade methods `get_step_definition_keyword()`, `get_step_definition_expression()`, and `get_step_definition_regexp()` all delegate to the static attributes object.
 
