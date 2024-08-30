@@ -550,7 +550,7 @@ pure virtual function string get_step_text();
 
 Gets the run-time step text.
 
-Retrieves the actual step text from the Gherkin feature file, i.e., the step text following the keyword.
+Retrieves the actual step text from the Gherkin feature file, i.e., the text following the step keyword.
 The keyword is not part of the text.
 The step text should match the static regular expression returned by `get_step_static_expression()`.
 
@@ -563,6 +563,12 @@ Gets the run-time step data table argument.
 
 Retrieves the step data table argument from the Gherkin feature file.
 Returns null if the step has no data table argument.
+A Gherkin data table immediately follows the step, and is indicated by "|" characters, e.g.:
+```gherkin
+When a step like this has a data table like this
+| Example | of    | a |
+| data    | table |
+```
 See the `gherkin_pkg` Package Reference for `data_table` class details.
 
 ## `get_step_argument_doc_string()`
@@ -574,6 +580,14 @@ Gets the run-time step doc string argument.
 
 Retrieves the step doc string argument from the Gherkin feature file.
 Returns null if the step has no doc string argument.
+A Gherkin doc string immediately follows the step, and is indicated by triple quotes (""") or triple backticks (```), e.g.:
+```gherkin
+When a step like this has a doc string like this
+"""
+Example of a
+multi-line doc string
+"""
+```
 See the `gherkin_pkg` Package Reference for `doc_string` class details.
 
 ## `get_step_attributes()`
