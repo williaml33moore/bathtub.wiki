@@ -5,8 +5,11 @@
 | Name | Description |
 | :--- | :---------- |
 | [`Class step_definition_interface`](#Class-step_definition_interface) | Interface class for the user's step definition classes. |
+| [`get_step_keyword()`](#get_step_keyword) | Gets the run-time step keyword. |
+| [`get_step_text()`](#get_step_text) | Gets the run-time step text. |
+| [`get_step_argument_data_table()`](#get_step_argument_data_table) | Gets the run-time step data table argument. |
+| [`get_step_argument_doc_string()`](#get_step_argument_doc_string) | Gets the run-time step doc string argument. |
 | [`get_step_attributes()`](#get_step_attributes) | Gets the run-time step attributes object. |
-| [`set_step_attributes()`](#set_step_attributes) | Sets the step attributes object. |
 | [`get_step_static_attributes()`](#get_step_static_attributes) | Gets the static step attributes object. |
 | [`get_current_test_sequence()`](#get_current_test_sequence) | Gets a reference to the test context sequence. |
 | [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
@@ -115,16 +118,11 @@ classDiagram
         class step_definition_interface{
             <<interface>>
             +get_step_attributes() : step_attributes_interface
-            +set_step_attributes(step_attributes_interface step_attributes) : void
             +get_step_static_attributes() : step_static_attributes_interface
             +get_current_test_sequence() : test_sequence_interface
-            +set_current_test_sequence(test_sequence_interface seq) : void
             +get_current_feature_sequence() : feature_sequence_interface
-            +set_current_feature_sequence(feature_sequence_interface seq) : void
             +get_current_rule_sequence() : rule_sequence_interface
-            +set_current_rule_sequence(rule_sequence_interface seq) : void
             +get_current_scenario_sequence() : scenario_sequence_interface
-            +set_current_scenario_sequence(scenario_sequence_interface seq) : void
         }
         class step_nature{
             #step_keyword_t : keyword
@@ -509,15 +507,13 @@ Then the received data should be 0xccddeeff # step 8
 The _When_ step can store its data word in the scenario's `int` pool, and the _Then_ step can retrieve it.
 Recall that the pools are `uvm_pkg::uvm_pool()` objects that provide `add()` and `get()` methods, among others.
 ```sv
-// _When_ step
+// When step
 //   Store 0xccddeeff in the scenario pool:
 get_current_scenario_sequence().get_int_pool().add("data_word", transmit_data_word);
 ---
-// _Then_ step
-int expected_data_word;
-...
+// Then step
 //   Retrieve 0xccddeeff from the scenario pool:
-expected_data_word = get_current_scenario_sequence().get_int_pool().get("data_word");
+int expected_data_word = get_current_scenario_sequence().get_int_pool().get("data_word");
 ```
 The pools give the step definitions a great deal of freedom to store, retrieve, and even delete data across all the different contexts.
 Use this power mindfully and sparingly.
@@ -533,8 +529,52 @@ The contexts represent different scopes.
 The test sequence spans the lifetimes of all its child features.
 Each feature sequence spans the lifetimes of all its child rules and scenarios.
 Each rule sequence spans the lifetimes of all its scenarios.
-Each scenario sequence spans the liftimes of all its steps.
+Each scenario sequence spans the lifetimes of all its steps.
 When all of a parent sequence's children complete, then the sequence completes.
+
+## `get_step_keyword()`
+```sv
+pure virtual function string get_step_keyword();
+```
+
+Gets the run-time step keyword.
+
+Retrieves the actual step keyword from the Gherkin feature file.
+Could be "Given," "When," "Then," "And," "But," or "*."
+Note that the actual keyword may or may not match the static keyword returned by `get_step_static_keyword()`.
+
+## `get_step_text()`
+```sv
+pure virtual function string get_step_text();
+```
+
+Gets the run-time step text.
+
+Retrieves the actual step text from the Gherkin feature file, i.e., the step text following the keyword.
+The keyword is not part of the text.
+The step text should match the static regular expression returned by `get_step_static_expression()`.
+
+## `get_step_argument_data_table()`
+```sv
+pure virtual function gherkin_pkg::data_table get_step_argument_data_table();
+```
+
+Gets the run-time step data table argument.
+
+Retrieves the step data table argument from the Gherkin feature file.
+Returns null if the step has no data table argument.
+See the `gherkin_pkg` Package Reference for `data_table` class details.
+
+## `get_step_argument_doc_string()`
+```sv
+pure virtual function gherkin_pkg::doc_string get_step_argument_doc_string();
+```
+
+Gets the run-time step doc string argument.
+
+Retrieves the step doc string argument from the Gherkin feature file.
+Returns null if the step has no doc string argument.
+See the `gherkin_pkg` Package Reference for `doc_string` class details.
 
 ## `get_step_attributes()`
 ```sv
@@ -548,16 +588,6 @@ it packages the attributes of that step into a value object and provides it to t
 `get_step_attributes()` retrieves that step attributes object.
 The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
 Internally, this is how the step parameter macros extract in-line arguments from the step text.
-
-## `set_step_attributes()`
-```sv
-pure virtual function void set_step_attributes(step_attributes_interface step_attributes);
-```
-
-Sets the step attributes object.
-
-Assigns the step definition's step attributes object to `step_attributes`.
-Intended for external use when Bathtub instantiates and configures a step definition sequence, not for use inside the step definition.
 
 ## `get_step_static_attributes()`
 ```sv
