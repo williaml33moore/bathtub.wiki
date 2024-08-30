@@ -10,6 +10,9 @@
 | [`get_step_argument_data_table()`](#get_step_argument_data_table) | Gets the run-time step data table argument. |
 | [`get_step_argument_doc_string()`](#get_step_argument_doc_string) | Gets the run-time step doc string argument. |
 | [`get_step_attributes()`](#get_step_attributes) | Gets the run-time step attributes object. |
+| [`get_step_definition_keyword()`](#get_step_definition_keyword) | Gets the static step keyword. |
+| [`get_step_definition_expression()`](#get_step_definition_expression) | Gets the static step definition expression. |
+| [`get_step_definition_regexp()`](#get_step_definition_regexp) | Gets the static step definition regular expression. |
 | [`get_step_static_attributes()`](#get_step_static_attributes) | Gets the static step attributes object. |
 | [`get_current_test_sequence()`](#get_current_test_sequence) | Gets a reference to the test context sequence. |
 | [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
@@ -541,7 +544,7 @@ Gets the run-time step keyword.
 
 Retrieves the actual step keyword from the Gherkin feature file.
 Could be "Given," "When," "Then," "And," "But," or "*."
-Note that the actual keyword may or may not match the static keyword returned by `get_step_static_keyword()`.
+Note that the actual keyword may or may not match the static keyword returned by `get_step_definition_keyword()`.
 
 ## `get_step_text()`
 ```sv
@@ -602,6 +605,47 @@ it packages the attributes of that step into a value object and provides it to t
 `get_step_attributes()` retrieves that step attributes object.
 The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
 Internally, this is how the step parameter macros extract in-line arguments from the step text.
+
+## `get_step_definition_keyword()`
+```sv
+pure virtual function step_keyword_t get_step_definition_keyword();
+```
+
+Gets the static step keyword.
+
+Retrieves the Gherkin keyword from the user's step definition class.
+It is a static property of the class, and is determined by the user's choice of macro `` `Given``, `` `When()``, or `` `Then()``.
+This keyword is an enum of type `bathtub_pkg::step_keyword_t`, not a string.
+Possible values are `Given`, `When`, or `Then`.
+
+## `get_step_definition_expression()`
+```sv
+pure virtual function string get_step_definition_expression();
+```
+
+Gets the static step definition expression.
+
+Retrieves the step definition expression from the user's step definition class.
+It is a static property of the class, and is the argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
+The expression could be a POSIX regular expression surrounded by slashes ("/"),
+or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
+Taking the regular expression or format specification into account, the expression matches the run-time step text as returned by `get_step_text()`.
+
+## `get_step_definition_regexp()`
+```sv
+pure virtual function string get_step_definition_regexp();
+```
+
+Gets the static step definition regular expression.
+
+Retrieves the step definition regular expression from the user's step definition class.
+It is a static property of the class, and is derived from the step definition expression argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
+If the expression is a POSIX regular expression surrounded by slashes ("/"),
+then the regular expression from `get_step_definition_regexp()` is identical to the expression from `get_step_definition_expression()`.
+If the expression is a SystemVerilog format specification with escape sequences like `%d` and `%s`,
+then the regular expression is the expression translated into a POSIX regular expression pattern.
+The regular expression matches the run-time step text as returned by `get_step_text()`.
+Note that the regular expression is stored in the UVM resource database as the "scope" lookup string for the step definition class.
 
 ## `get_step_static_attributes()`
 ```sv
