@@ -265,6 +265,7 @@ classDiagram
 ```
 
 \### Context Sequences and Pools
+
 Gherkin feature files have a hierarchical structure of nested elements.
 For example, here are two feature files, each with one feature.
 The features have multiple scenarios and rules, the rules have multiple scenarios, and the scenarios have multiple steps.
@@ -273,38 +274,44 @@ The features have multiple scenarios and rules, the rules have multiple scenario
 # file_1.feature
 Feature: This is the first feature
     Scenario: This is the first scenario
-        When the host transmits 0x00112233
-        Then the received data should be 0x00112233
+        When the host transmits 0x00112233 # step 1
+        Then the received data should be 0x00112233 # step 2
     Rule: This is the first rule
         Scenario: This is the second scenario
-            When the host transmits 0x44556677
-            Then the received data should be 0x44556677
+            When the host transmits 0x44556677 # step 3
+            Then the received data should be 0x44556677 # step 4
         Scenario: This is the third scenario
-            When the host transmits 0x8899aabb
-            Then the received data should be 0x8899aabb
+            When the host transmits 0x8899aabb # step 5
+            Then the received data should be 0x8899aabb # step 6
     Rule: This is the second rule
         Scenario: This is the fourth scenario
-            When the host transmits 0xccddeeff
-            Then the received data should be 0xccddeeff
+            When the host transmits 0xccddeeff # step 7
+            Then the received data should be 0xccddeeff # step 8
 ```
 ```gherkin
 # file_2.feature
 Feature: This is the second feature
     Scenario: This is the first scenario
-        When the host transmits 0xffeeddcc
-        Then the received data should be 0xffeeddcc
+        When the host transmits 0xffeeddcc # step 9
+        Then the received data should be 0xffeeddcc # step 10
     Rule: This is the first rule
         Scenario: This is the second scenario
-            When the host transmits 0xbbaa9988
-            Then the received data should be 0xbbaa9988
+            When the host transmits 0xbbaa9988 # step 11
+            Then the received data should be 0xbbaa9988 # step 12
         Scenario: This is the third scenario
-            When the host transmits 0x77665544
-            Then the received data should be 0x77665544
+            When the host transmits 0x77665544 # step 13
+            Then the received data should be 0x77665544 # step 14
     Rule: This is the second rule
         Scenario: This is the fourth scenario
-            When the host transmits 0x33221100
-            Then the received data should be 0x33221100
+            When the host transmits 0x33221100 # step 15
+            Then the received data should be 0x33221100 # step 16
 ```
+
+We can visualize the feature files as a tree.
+The "Test" at the root of the tree is an abstract concept that corresponds to the Bathtub object in the user's UVM test.
+The feature files are its children.
+The details of the second feature file are omitted for clarity.
+
 ```mermaid
 ---
 title: Context Sequences
@@ -336,28 +343,28 @@ classDiagram
         "This is the fourth scenario"
     }
     class step_1["Step"]{
-        "step 1"
+        step 1
     }
     class step_2["Step"]{
-        "step 2"
+        step 2
     }
     class step_3["Step"]{
-        "step 3"
+        step 3
     }
     class step_4["Step"]{
-        "step 4"
+        step 4
     }
     class step_5["Step"]{
-        "step 5"
+        step 5
     }
     class step_6["Step"]{
-        "step 6"
+        step 6
     }
     class step_7["Step"]{
-        "step 7"
+        step 7
     }
     class step_8["Step"]{
-        "step 8"
+        step 8
     }
     Test --> feature_1
     feature_1 --> scenario_1
@@ -376,6 +383,11 @@ classDiagram
     scenario_4 --> step_8
     Test --> feature_2
 ```
+
+Bathtub traverses the tree and when it reaches a step, it matches the step text to the user's step definition sequence class,
+instantiates the step sequence, and runs it on a sequencer.
+This object diagram depicts a snapshot of the moment Bathtub runs step 8, "Then the received data should be 0xccddeeff."
+
 ```mermaid
 ---
 title: Run-time Context Sequences
@@ -396,7 +408,7 @@ classDiagram
     class step_8["Step"]{
         "Then the received data should be 0xccddeeff"
     }
-    class step_nurture["step_attributes : bathtub_pkg::step_nurture"]
+    class step_nurture["step_attributes : bathtub_pkg::step_attributes_interface"]
     class test_seq["current_test_seq : bathtub_pkg::test_sequence"] {
         #bt : bathtub_pkg::bathtub
         +*_pool : uvm_pool[0..11]
@@ -462,6 +474,30 @@ classDiagram
     %%rule_2 --|> gherkin_rule
     %%feature_1 --|> gherkin_feature
 ```
+
+The complete Gherkin tree path of Test --> Feature --> Rule --> Scenario --> Step is shown at the bottom.
+The matching `user_step_definition` instance is shown at the top.
+Every test/feature/rule/scenario element in the Gherkin tree path has an associated context sequence, shown in the middle of the diagram.
+The context sequences are themselves linked together in their own chain of parentage.
+
+The context sequences have three purposes.
+
+First, they run their associated Gherkin elements.
+The Gherkin elements are inert value objects comprised of strings parsed from the feature files.
+The context sequences are UVM sequences with active `body()` tasks that execute the Gherkin objects.
+For example if a Gherkin `feature` object has two rules, the `feature_sequence` contains the code that iterates over those rules, running each.
+
+Second, the context sequences hold references to their associated Gherkin objects.
+The user's step definition sequences can access the strings in the Gherkin objects through the context sequences.
+With this powerful capability, the step definitions can read the complete Gherkin code and act on it.
+Note that the Gherkin objects are immutable, so the step definitions can't alter or break the Gherkin tree.
+
+Third, the context sequences contain a set of UVM pools specialized for eleven different SystemVerilog data types:
+`shortint`, `int`, `longint`, `byte`, `integer`, `time`, `real`, `shortreal`, `realtime`, `string`, and `uvm_object`.
+Note the variety of two-state, four-state, integer, and real scalar types, plus one object type.
+The user step sequences can use these pools, at any level, to share data among themselves.
+
+Each context sequence is created when the test/feature/rule/scenario starts, and is destroyed when the test/feature/rule/scenario ends.
 
 ## `get_step_attributes()`
 ```sv
