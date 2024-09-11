@@ -25,8 +25,10 @@ while (<>) {
         }
     }
     if ($state eq 'DOC_STRING') {
-        s/\\$//; # Strip trailing backslashes
+        s/\\$//; # Strip trailing backslash
+        s/\\[^nt\"vfadx]//g; # Strip backslashes from un-special sequences 
         s/\\"/"/g; # Unescape double quotes
+        s/\\n$//; # Strip trailing newline
         if (/$doc_marker_end/) {
             $state = 'ELEMENT';
             $element = [];
