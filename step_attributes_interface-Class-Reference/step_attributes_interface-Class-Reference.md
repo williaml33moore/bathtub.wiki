@@ -2,7 +2,7 @@
 | Name | Description |
 | :--- | :---------- |
 | [`Class step_attributes_interface`](#Class-step_attributes_interface) | Interface for the step's run-time attributes object. |
-| [`get_step()`](#get_step) | Gets the Gherkin step object. |
+| [`get_step()`](#get_step) | Gets a reference to the Gherkin step object. |
 | [`get_current_scenario_sequence()`](#get_current_scenario_sequence) | Gets a reference to the current scenario context sequence. |
 | [`get_current_rule_sequence()`](#get_current_rule_sequence) | Gets a reference to the current rule context sequence. |
 | [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
@@ -29,9 +29,9 @@ The run-time attributes are in contrast to the static step attributes, which are
 pure virtual function gherkin_pkg::step get_step();
 ```
 
-Gets the Gherkin step object.
+Gets a reference to the Gherkin step object.
 
-The Gherkin step object contains the step string and any arguments parsed from the Gherkin feature file.
+Returns a reference to a `gherkin_pkg::step` object which contains the step text and any arguments parsed from the Gherkin feature file.
 
 ## `get_current_scenario_sequence()`
 ```sv
