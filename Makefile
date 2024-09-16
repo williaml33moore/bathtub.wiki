@@ -10,16 +10,25 @@ SHELL = /bin/sh
 PAGES=\
 	bathtub-Class-Reference/bathtub-Class-Reference.md\
 	step_definition_interface-Class-Reference/step_definition_interface-Class-Reference.md\
+	step_attributes_interface-Class-Reference/step_attributes_interface-Class-Reference.md\
 #
+
+YAML_FILES=${PAGES:.md=.docstring.yaml}
 
 vpath %.svh $(BATHTUB_VIP_DIR)/src/bathtub_pkg:$(BATHTUB_VIP_DIR)/src/gherkin_pkg
 
 all : ${PAGES}
 
-%.md : %.preamble.md %.docstring.md
+%.md: %.preamble.md %.docstring.md | %.touch
 	cp $@ $@.bak
 	cat $*.preamble.md $*.docstring.md > $*.out.md
 	cp $*.out.md $@
+
+%.touch:
+	mkdir -p $(@D)
+	touch $@
+
+.PRECIOUS: %.touch
 
 %.preamble.md :
 	sed -n -e "/^\t\t\t   \t\t$$/q;p" $*.md > $@
@@ -27,22 +36,13 @@ all : ${PAGES}
 %.docstring.md : %.docstring.yaml
 	perl scripts/gen_md.pl $< > $@
 
-# bathtub-Class-Reference/bathtub-Class-Reference.md : bathtub-Class-Reference/preamble.md bathtub-Class-Reference/docstring.md
-# 	cp bathtub-Class-Reference/bathtub-Class-Reference.md bathtub-Class-Reference/bathtub-Class-Reference.md.bak
-# 	cat bathtub-Class-Reference/preamble.md bathtub-Class-Reference/docstring.md > bathtub-Class-Reference/bathtub-Class-Reference.out.md
-# 	cp bathtub-Class-Reference/bathtub-Class-Reference.out.md bathtub-Class-Reference/bathtub-Class-Reference.md
+${YAML_FILES}:
+	perl scripts/get_doc_strings.pl $< > $@
 
-# bathtub-Class-Reference/preamble.md :
-# 	sed -n -e "/^\t\t\t   \t\t$$/q;p" bathtub-Class-Reference/bathtub-Class-Reference.md > bathtub-Class-Reference/preamble.md
-
+# Associate svh source files with docstring YAML files.
 bathtub-Class-Reference/bathtub-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/bathtub.svh
-	perl scripts/get_doc_strings.pl $< > $@
-	
 step_definition_interface-Class-Reference/step_definition_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/step_definition_interface.svh
-	perl scripts/get_doc_strings.pl $< > $@
-
-# bathtub-Class-Reference/docstring.md : bathtub-Class-Reference/docstring.yaml
-# 	perl scripts/gen_md.pl bathtub-Class-Reference/docstring.yaml > bathtub-Class-Reference/docstring.md
+step_attributes_interface-Class-Reference/step_attributes_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/step_attributes_interface.svh
 
 clean :
 	rm -f \
