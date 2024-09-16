@@ -21,13 +21,20 @@ while (<>) {
             $doc_marker = $doc_marker_begin;
             $doc_string = [];
             $state = 'DOC_STRING';
+            undef $leading_whitespace;
             next;
         }
     }
     if ($state eq 'DOC_STRING') {
+        # Observe leading whitespace in the first line
+        if (!defined $leading_whitespace) {
+            /^(\s*)/;
+            $leading_whitespace = $1;
+        }
         s/\\$//; # Strip trailing backslash
         s/\\[^nt\"vfadx]//g; # Strip backslashes from un-special sequences 
         s/\\"/"/g; # Unescape double quotes
+        s/^$leading_whitespace//; # Trim leading whitespace
         s/\\n$//; # Strip trailing newline
         if (/$doc_marker_end/) {
             $state = 'ELEMENT';
