@@ -6,6 +6,7 @@
         * [`bathtub` Class Reference](bathtub-Class-Reference)
         * [`step_definition_interface` Class Reference](step_definition_interface-Class-Reference)
         * [`step_attributes_interface` Class Reference](step_attributes_interface-Class-Reference)
+        * [`test_sequence_interface` Class Reference](test_sequence_interface-Class-Reference)
     * [Examples](Examples)
       * [alu_division](alu_division)
       * [UVM Codec](UVM-Codec)
