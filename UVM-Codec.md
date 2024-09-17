@@ -45,8 +45,8 @@ You'll be bouncing around a few different directories, so let's give them pseudo
 | --- | --- |
 | `USER_UVM_HOME` | Path to your personal UVM installation. |
 | `CODEC_WORKING_DIR` | Path to your codec example. This is your working directory. `CODEC_WORKING_DIR=$USER_UVM_HOME/examples/integrated/codec` |
-| `BATHTUB_VIP_DIR` | Path to your Bathtub installation directory. This should be an actual environment variable. |
-| `BATHTUB_CODEC_SRC` | Path to the Bathtub codec example source directory. You will copy files from `$BATHTUB_CODEC_SRC` to `$CODEC_WORKING_DIR`. `BATHTUB_CODEC_SRC=$BATHTUB_VIP_DIR/examples/uvm_examples/codec` |
+| `BATHTUB_VIP_DIR` | Path to your Bathtub [installation directory](https://github.com/williaml33moore/bathtub/tree/pages). This should be an actual environment variable. |
+| `BATHTUB_CODEC_SRC` | Path to the Bathtub [codec example](https://github.com/williaml33moore/bathtub/tree/pages/examples/uvm_examples/codec) source directory. You will copy files from `$BATHTUB_CODEC_SRC` to `$CODEC_WORKING_DIR`. `BATHTUB_CODEC_SRC=$BATHTUB_VIP_DIR/examples/uvm_examples/codec` |
 
 Change to your working directory (`cd $CODEC_WORKING_DIR`) and try to run the codec example as-is.
 The directory contains makefiles for the Big Three simulators: Incisive (`ius`), Questa, and VCS.
@@ -81,7 +81,7 @@ Edit `$CODEC_WORKING_DIR/../../Makefile.questa`:
 # to
         +acc=rb \
 ```
-You can find our modified versions of the makefiles in the Bathtub examples source directory, each with "inc" in the name.
+You can find our modified versions of the makefiles in the Bathtub [examples](https://github.com/williaml33moore/bathtub/tree/pages/examples/uvm_examples/codec) source directory, each with "inc" in the name.
 These files work for us, but you might need to make additional modifications.
 ```
 $BATHTUB_CODEC_SRC/Makefile_inc.ius
@@ -239,7 +239,7 @@ Unfortunately the testbench does not contain a virtual sequencer to tie them all
 This omission simplifies the testbench, but it precludes any virtual sequences that might combine the three concrete sequencers in interesting ways, such as looping back transmitted data.
 We want Bathtub to have the benefit of a virtual sequencer, so we enhance the codec testbench by adding one.
 
-Copy the virtual sequencer file from the Bathtub examples source directory to your working directory.
+Copy the [virtual sequencer](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/tb_virtual_sequencer.svh) file from the Bathtub examples source directory to your working directory.
 ```
 cp $BATHTUB_CODEC_SRC/tb_virtual_sequencer.svh $CODEC_WORKING_DIR
 ```
@@ -391,14 +391,14 @@ The new makefiles have a new target for running the original `test` on your upda
 | VCS | `make -f Makefile.vcs test_with_bathtub` |
 ## Write a Gherkin Feature File
 We have done this for you.
-Copy the feature file from the Bathtub examples source directory to your working directory.
+Copy the [feature file](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/codec.feature) from the Bathtub examples source directory to your working directory.
 ```
 cp $BATHTUB_CODEC_SRC/codec.feature $CODEC_WORKING_DIR
 ```
 It's a very small, simple feature file, just enough to demonstrate that Bathtub is working.
 ## Write Step Definitions
 Again, we have provided these.
-Copy the step definition file from the Bathtub examples source directory to your working directory.
+Copy the [step definition](https://github.com/williaml33moore/bathtub/blob/pages/examples/uvm_examples/codec/codec_step_definitions.svh) file from the Bathtub examples source directory to your working directory.
 ```
 cp $BATHTUB_CODEC_SRC/codec_step_definitions.svh $CODEC_WORKING_DIR
 ```
@@ -431,7 +431,7 @@ classDiagram
         +chr : int
     }
     codec_step_definition --|> uvm_sequence : extends
-    codec_step_definition --|> step_definition_interface : implements
+    codec_step_definition ..|> step_definition_interface : implements
     transmit_chr_seq --|> codec_step_definition
     vip_transmit_chr_seq --|> codec_step_definition
 ```
