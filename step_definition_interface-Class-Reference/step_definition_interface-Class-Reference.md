@@ -548,6 +548,7 @@ Each feature sequence spans the lifetimes of all its child rules and scenarios.
 Each rule sequence spans the lifetimes of all its scenarios.
 Each scenario sequence spans the lifetimes of all its steps.
 When all of a parent sequence's children complete, then the sequence completes.
+"
 
 ## `get_step_keyword()`
 ```sv
@@ -559,6 +560,7 @@ Gets the run-time step keyword.
 Retrieves the actual step keyword from the Gherkin feature file.
 Could be "Given," "When," "Then," "And," "But," or "*".
 Note that the actual keyword may or may not match the static keyword returned by `get_step_definition_keyword()`.
+"
 
 ## `get_step_text()`
 ```sv
@@ -570,6 +572,7 @@ Gets the run-time step text.
 Retrieves the actual step text from the Gherkin feature file, i.e., the text following the step keyword.
 The keyword is not part of the text.
 The step text should match the static expressions returned by `get_step_definition_expression()` and `get_step_definition_regexp()`.
+"
 
 ## `get_step_argument_data_table()`
 ```sv
@@ -587,6 +590,7 @@ When a step like this has a data table like this
 | data    | table |
 ```
 See the `gherkin_pkg` Package Reference for `data_table` class details.
+"
 
 ## `get_step_argument_doc_string()`
 ```sv
@@ -606,6 +610,7 @@ multi-line doc string
 """
 ```
 See the `gherkin_pkg` Package Reference for `doc_string` class details.
+"
 
 ## `get_step_definition_keyword()`
 ```sv
@@ -618,6 +623,7 @@ Retrieves the Gherkin keyword from the user's step definition class.
 It is a static property of the class, and is determined by the user's choice of macro: `` `Given``, `` `When()``, or `` `Then()``.
 This keyword is an enum of type `bathtub_pkg::step_keyword_t`, not a string.
 Possible values are `Given`, `When`, or `Then`.
+"
 
 ## `get_step_definition_expression()`
 ```sv
@@ -642,6 +648,7 @@ In this example, the expression is "/^this expression matches .*$/" and it is a 
 class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
 	`When("/^this expression matches .*$/")
 ```
+"
 
 ## `get_step_definition_regexp()`
 ```sv
@@ -666,6 +673,7 @@ Note that the SystemVerilog escape sequence `%c` has been translated into a grou
 class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
 	`When("the user types the single character %c")
 ```
+"
 
 ## `get_current_scenario_sequence()`
 ```sv
@@ -680,6 +688,7 @@ All the context sequences have a set of UVM pools the step definitions can use t
 If the scenario is part of a rule, the rule-level sequence is the scenario-level sequence's parent sequence.
 If there is no rule, the feature-level sequence is the scenario-level sequence's parent sequence.
 The scenario-level sequence is the parent of the step definition sequence.
+"
 
 ## `get_current_rule_sequence()`
 ```sv
@@ -694,6 +703,7 @@ The rule-level context holds a reference to the `gherkin_pkg::rule` object repre
 All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
 The rule-level context has the third highest scope.
 The feature-level sequence is the rule-level sequence's parent sequence.
+"
 
 ## `get_current_feature_sequence()`
 ```sv
@@ -707,6 +717,7 @@ The feature-level context holds a reference to the `gherkin_pkg::feature` object
 All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
 The feature-level context has the second highest scope.
 The test-level sequence is the feature-level sequence's parent sequence.
+"
 
 ## `get_current_test_sequence()`
 ```sv
@@ -719,6 +730,7 @@ Returns a reference to the test-level context sequence, whose life spans the dur
 The test-level context holds a reference to the Bathtub object.
 All the context sequences have a set of UVM pools the step definitions can use to store, retrieve, and share data among themselves.
 The test-level context has the highest scope.
+"
 
 ## `get_step_attributes()`
 ```sv
@@ -733,6 +745,7 @@ it packages the attributes of that step into a value object and provides it to t
 The step definition can use it to access the step text from the feature file and any Gherkin step arguments, i.e., doc strings or data tables.
 Internally, this is how the step parameter macros extract in-line arguments from the step text.
 The facade methods `get_step_keyword()`, `get_step_text()`, `get_step_argument_data_table()`, `get_step_argument_doc_string()`, and the context sequence accessors all delegate to the attributes object.
+"
 
 ## `get_step_static_attributes()`
 ```sv
@@ -750,4 +763,5 @@ The static attributes are stored in a value object that implements interface cla
 The step definition can use it introspectively to access the expression string, the class name, etc.
 Internally, this is how the step parameter macros know how to extract and interpret in-line arguments from the step text.
 The facade methods `get_step_definition_keyword()`, `get_step_definition_expression()`, and `get_step_definition_regexp()` all delegate to the static attributes object.
+"
 
