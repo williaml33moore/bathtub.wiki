@@ -4,7 +4,7 @@
 
 ALU Division is a small example of a complete Bathtub environment.
 It depicts a simple arithmetic logic unit (ALU) that can do integer division.
-This example is included in the DVCon U.S. 2024 paper, “Gherkin Implementation in SystemVerilog Brings Agile Behavior-Driven Development to UVM.”
+This example is included in the DVCon U.S. 2024 paper, [“Gherkin Implementation in SystemVerilog Brings Agile Behavior-Driven Development to UVM.”](https://dvcon-proceedings.org/document/gherkin-implementation-in-systemverilog-brings-agile-behavior-driven-development-to-uvm/)
 The paper contains complete code for:
 * The ALU Division Gherkin feature file
 * Two step definitions
