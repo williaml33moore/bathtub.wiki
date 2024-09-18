@@ -27,7 +27,7 @@ Gets a reference to the Bathtub object.
 
 The user typically instantiates a `bathtub_pkg::bathtub` object from their test or some other top-level component or module.
 The Bathtub object runs the Gherkin test via the context sequences.
-A user step definition sequence can retrieve a reference to the Bathtub object with this function, e.g.:
+A user step definition sequence can retrieve a reference to the Bathtub object with the context sequence's implementation of this function, e.g.:
 ```sv
 bathtub_pkg::bathtub my_bathtub = get_current_test_sequence().get_bathtub_object();
 ```

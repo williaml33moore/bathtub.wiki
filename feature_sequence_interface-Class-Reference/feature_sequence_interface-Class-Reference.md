@@ -27,7 +27,7 @@ Gets a reference to the feature object.
 
 When Bathtub parses a Gherkin feature file, Bathtub creates a `gherkin_pkg::feature` object for it.
 The feature-level context sequence contains a reference to the feature object.
-A user step definition sequence can retrieve a reference to the feature object with this function, e.g.:
+A user step definition sequence can retrieve a reference to the feature object with the context sequence's implementation of this function, e.g.:
 ```sv
 gherkin_pkg::feature my_feature = get_current_feature_sequence().get_feature();
 ```
