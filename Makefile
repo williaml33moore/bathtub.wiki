@@ -13,6 +13,7 @@ PAGES=\
 	rule_sequence_interface-Class-Reference/rule_sequence_interface-Class-Reference.md\
 	scenario_sequence_interface-Class-Reference/scenario_sequence_interface-Class-Reference.md\
 	step_attributes_interface-Class-Reference/step_attributes_interface-Class-Reference.md\
+	step_static_attributes_interface-Class-Reference/step_static_attributes_interface-Class-Reference.md\
 	step_definition_interface-Class-Reference/step_definition_interface-Class-Reference.md\
 	test_sequence_interface-Class-Reference/test_sequence_interface-Class-Reference.md\
 #
@@ -47,6 +48,7 @@ ${YAML_FILES} :
 bathtub-Class-Reference/bathtub-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/bathtub.svh
 step_definition_interface-Class-Reference/step_definition_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/step_definition_interface.svh
 step_attributes_interface-Class-Reference/step_attributes_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/step_attributes_interface.svh
+step_static_attributes_interface-Class-Reference/step_static_attributes_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/step_static_attributes_interface.svh
 test_sequence_interface-Class-Reference/test_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/test_sequence_interface.svh
 feature_sequence_interface-Class-Reference/feature_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/feature_sequence_interface.svh
 rule_sequence_interface-Class-Reference/rule_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/rule_sequence_interface.svh
