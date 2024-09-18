@@ -1,0 +1,92 @@
+---
+- doc_string:
+  - Given.
+  - ''
+  - Given.
+  - ''
+  element:
+  - '`define Given(e)'
+  identifier: Given
+  type: text_macro_definition
+- doc_string:
+  - When.
+  - ''
+  - When.
+  - ''
+  element:
+  - '`define When(e)'
+  identifier: When
+  type: text_macro_definition
+- doc_string:
+  - Then.
+  - ''
+  - Then.
+  - ''
+  element:
+  - '`define Then(e)'
+  identifier: Then
+  type: text_macro_definition
+- doc_string:
+  - Declares the step definition as virtual.
+  - ''
+  - Declares the step definition as virtual.
+  element:
+  - '`define virtual_step_definition(e)'
+  identifier: virtual_step_definition
+  type: text_macro_definition
+- doc_string:
+  - Begins args.
+  - ''
+  - Begins args.
+  element:
+  - '`define step_parameter_get_args_begin(f=(get_step_static_attributes().get_expression()))'
+  identifier: step_parameter_get_args_begin
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_get_arg_object(i)'
+  identifier: step_parameter_get_arg_object
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_get_arg_as(i, t)'
+  identifier: step_parameter_get_arg_as
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_get_next_arg_object'
+  identifier: step_parameter_get_next_arg_object
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_get_next_arg_as(t)'
+  identifier: step_parameter_get_next_arg_as
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_num_args'
+  identifier: step_parameter_num_args
+  type: text_macro_definition
+- doc_string:
+  - Arg macro.
+  - ''
+  - Arg macro.
+  element:
+  - '`define step_parameter_get_args_end'
+  identifier: step_parameter_get_args_end
+  type: text_macro_definition

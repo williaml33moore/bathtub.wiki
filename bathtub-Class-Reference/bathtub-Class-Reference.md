@@ -4,27 +4,27 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class bathtub`](#Class-bathtub) | The simulation's entry point to Bathtub. |
-| [`new()`](#new) | Constructor. |
-| [`configure()`](#configure) | Configures how the Bathtub object runs its sequences. |
-| [`run_test()`](#run_test) | Runs the Bathtub test. |
-| [`get_plusarg_opts()`](#get_plusarg_opts) | Gets the plusarg options object. |
-| [`get_feature_files()`](#get_feature_files) | Gets the list of feature files. |
-| [`concat_feature_files()`](#concat_feature_files) | Concatenates strings to the end of the internal list of feature files to run. |
-| [`push_back_feature_file()`](#push_back_feature_file) | Pushes a single string to the end of the internal list of feature files to run. |
-| [`set_report_object()`](#set_report_object) | Sets the Bathtub object's report object. |
-| [`get_report_object()`](#get_report_object) | Gets the Bathtub object's report object. |
-| [`get_sequencer()`](#get_sequencer) | Gets Bathtub's configured sequencer. |
-| [`get_sequence_priority()`](#get_sequence_priority) | Gets Bathtub's configured sequence priority. |
-| [`get_sequence_call_pre_post()`](#get_sequence_call_pre_post) | Gets Bathtub's configured `call_pre_post` value. |
-| [`get_dry_run()`](#get_dry_run) | Gets Bathtub's dry-run status. |
-| [`get_starting_scenario_number()`](#get_starting_scenario_number) | Gets Bathtub's starting scenario number. |
-| [`get_stopping_scenario_number()`](#get_stopping_scenario_number) | Gets Bathtub's stopping scenario number. |
-| [`get_include_tags()`](#get_include_tags) | Gets the list of Bathtub's include tags. |
-| [`get_exclude_tags()`](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
-| [`concat_undefined_steps()`](#concat_undefined_steps) | Adds steps to Bathtub's list of undefined steps. |
+| [`` Class bathtub ``](#class-bathtub) | The simulation's entry point to Bathtub. |
+| [`` new() ``](#new) | Constructor. |
+| [`` configure() ``](#configure) | Configures how the Bathtub object runs its sequences. |
+| [`` run_test() ``](#run_test) | Runs the Bathtub test. |
+| [`` get_plusarg_opts() ``](#get_plusarg_opts) | Gets the plusarg options object. |
+| [`` get_feature_files() ``](#get_feature_files) | Gets the list of feature files. |
+| [`` concat_feature_files() ``](#concat_feature_files) | Concatenates strings to the end of the internal list of feature files to run. |
+| [`` push_back_feature_file() ``](#push_back_feature_file) | Pushes a single string to the end of the internal list of feature files to run. |
+| [`` set_report_object() ``](#set_report_object) | Sets the Bathtub object's report object. |
+| [`` get_report_object() ``](#get_report_object) | Gets the Bathtub object's report object. |
+| [`` get_sequencer() ``](#get_sequencer) | Gets Bathtub's configured sequencer. |
+| [`` get_sequence_priority() ``](#get_sequence_priority) | Gets Bathtub's configured sequence priority. |
+| [`` get_sequence_call_pre_post() ``](#get_sequence_call_pre_post) | Gets Bathtub's configured `call_pre_post` value. |
+| [`` get_dry_run() ``](#get_dry_run) | Gets Bathtub's dry-run status. |
+| [`` get_starting_scenario_number() ``](#get_starting_scenario_number) | Gets Bathtub's starting scenario number. |
+| [`` get_stopping_scenario_number() ``](#get_stopping_scenario_number) | Gets Bathtub's stopping scenario number. |
+| [`` get_include_tags() ``](#get_include_tags) | Gets the list of Bathtub's include tags. |
+| [`` get_exclude_tags() ``](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
+| [`` concat_undefined_steps() ``](#concat_undefined_steps) | Adds steps to Bathtub's list of undefined steps. |
 
-## `Class bathtub`
+## `` Class bathtub ``
 ```sv
 class bathtub extends uvm_report_object;
 ```
@@ -61,7 +61,7 @@ This sequence is the parent sequence of all sequences Bathtub creates, and provi
 It contains UVM pools of various types so all the child sequences down to the step definitions can share information.
 `current_test_sequence` also contains a reciprocal reference back to the Bathtub object, so child sequences have access to it as well.
 
-Bathtub extends class `uvm_report_object` and by default serves as its own report object for the messages it prints through `` `uvm_info()``, `` `uvm_error()``, etc.
+Bathtub extends class `uvm_report_object` and by default serves as its own report object for the messages it prints through `` `uvm_info() ``, `` `uvm_error() ``, etc.
 The Bathtub object's verbosity can be set with simulator command line plusarg `+bathtub_verbosity=<verbosity>` independently of `+UVM_VERBOSITY=<verbosity>`.
 
 ```mermaid
@@ -100,7 +100,7 @@ classDiagram
 ```
    
 
-## `new()`
+## `` new() ``
 ```sv
 function new(string name = "bathtub");
 ```
@@ -110,7 +110,7 @@ Constructor.
 Initializes the Bathtub object with the given `name`.
        
 
-## `configure()`
+## `` configure() ``
 ```sv
 virtual function void configure(
 		uvm_sequencer_base sequencer,
@@ -137,7 +137,7 @@ Bathtub assigns `sequence_priority` to all its sequences.
 `sequence_call_pre_post` determines whether the sequences' `pre_body()` and `post_body()` tasks are called.
        
 
-## `run_test()`
+## `` run_test() ``
 ```sv
 virtual task run_test(uvm_phase phase);
 ```
@@ -167,7 +167,7 @@ then before returning, `run_test()` outputs a step definition snippet for each o
 The snippets can be used as the basis for actual step definitions.
        
 
-## `get_plusarg_opts()`
+## `` get_plusarg_opts() ``
 ```sv
 function plusarg_options get_plusarg_opts();
 ```
@@ -177,7 +177,7 @@ Gets the plusarg options object.
 The plusarg options object contains values passed as `+bathtub_*` plusargs on the simulator command line.
        
 
-## `get_feature_files()`
+## `` get_feature_files() ``
 ```sv
 function strings_t get_feature_files();
 ```
@@ -187,7 +187,7 @@ Gets the list of feature files.
 `strings_t` is a typedef for `uvm_queue#(string)`.
        
 
-## `concat_feature_files()`
+## `` concat_feature_files() ``
 ```sv
 function void concat_feature_files(string files[$]);
 ```
@@ -207,7 +207,7 @@ bathtub.run_test(phase);
 ```
        
 
-## `push_back_feature_file()`
+## `` push_back_feature_file() ``
 ```sv
 function void push_back_feature_file(string file);
 ```
@@ -223,14 +223,14 @@ bathtub.run_test(phase);
 ```
        
 
-## `set_report_object()`
+## `` set_report_object() ``
 ```sv
 function void set_report_object(uvm_report_object report_object);
 ```
 
 Sets the Bathtub object's report object.
 
-By default, Bathtub is its own UVM report object for the reports (`` `uvm_info()``, `` `uvm_error()``, etc.) it issues.
+By default, Bathtub is its own UVM report object for the reports (`` `uvm_info() ``, `` `uvm_error() ``, etc.) it issues.
 This accessor assigns a different report object.
 e.g.
 ```sv
@@ -239,18 +239,18 @@ bathtub.set_report_object(bathtub); // Back to self
 ```
        
 
-## `get_report_object()`
+## `` get_report_object() ``
 ```sv
 function uvm_report_object get_report_object();
 ```
 
 Gets the Bathtub object's report object.
 
-By default, Bathtub is its own UVM report object for the reports (`` `uvm_info()``, `` `uvm_error()``, etc.) it issues, but the report object could be reassigned by `set_report_object()`.
+By default, Bathtub is its own UVM report object for the reports (`` `uvm_info() ``, `` `uvm_error() ``, etc.) it issues, but the report object could be reassigned by `set_report_object()`.
 Use `get_report_object()` to get the current report object.
        
 
-## `get_sequencer()`
+## `` get_sequencer() ``
 ```sv
 function uvm_sequencer_base get_sequencer();
 ```
@@ -260,7 +260,7 @@ Gets Bathtub's configured sequencer.
 Returns the sequencer on which Bathtub will execute all its sequences, as set by `configure()`.
        
 
-## `get_sequence_priority()`
+## `` get_sequence_priority() ``
 ```sv
 function int get_sequence_priority();
 ```
@@ -270,7 +270,7 @@ Gets Bathtub's configured sequence priority.
 Returns the sequence priority Bathtub starts all its sequences with, as set by `configure()`.
        
 
-## `get_sequence_call_pre_post()`
+## `` get_sequence_call_pre_post() ``
 ```sv
 function bit get_sequence_call_pre_post();
 ```
@@ -280,7 +280,7 @@ Gets Bathtub's configured `call_pre_post` value.
 Returns the `call_pre_post` value Bathtub starts all its sequences with, as set by `configure()`.
        
 
-## `get_dry_run()`
+## `` get_dry_run() ``
 ```sv
 function bit get_dry_run();
 ```
@@ -291,7 +291,7 @@ If the simulation is run with the `+bathtub_dryrun` command-line plusarg, then B
 The `get_dry_run()` function returns the dry-run status: 1=dry-run; 0=run. 
        
 
-## `get_starting_scenario_number()`
+## `` get_starting_scenario_number() ``
 ```sv
 function int get_starting_scenario_number();
 ```
@@ -303,7 +303,7 @@ This is useful for narrowing the simulation down to scenarios of interest, for e
 `get_starting_scenario_number()` returns the starting number.
        
 
-## `get_stopping_scenario_number()`
+## `` get_stopping_scenario_number() ``
 ```sv
 function int get_stopping_scenario_number();
 ```
@@ -315,7 +315,7 @@ This is useful for narrowing the simulation down to scenarios of interest, for e
 `get_stopping_scenario_number()` returns the stopping number.
        
 
-## `get_include_tags()`
+## `` get_include_tags() ``
 ```sv
 function strings_t get_include_tags();
 ```
@@ -327,7 +327,7 @@ Only scenarios that have or inherit these tags will run.
 `get_include_tags()` returns the list of tags.
        
 
-## `get_exclude_tags()`
+## `` get_exclude_tags() ``
 ```sv
 function strings_t get_exclude_tags();
 ```
@@ -339,7 +339,7 @@ Scenarios that have or inherit these tags will not run.
 `get_exclude_tags()` returns the list of tags.
        
 
-## `concat_undefined_steps()`
+## `` concat_undefined_steps() ``
 ```sv
 function void concat_undefined_steps(gherkin_pkg::step steps[$]);
 ```

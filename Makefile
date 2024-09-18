@@ -16,6 +16,7 @@ PAGES=\
 	step_static_attributes_interface-Class-Reference/step_static_attributes_interface-Class-Reference.md\
 	step_definition_interface-Class-Reference/step_definition_interface-Class-Reference.md\
 	test_sequence_interface-Class-Reference/test_sequence_interface-Class-Reference.md\
+	Step-Definition-Macros/Step-Definition-Macros.md\
 #
 
 YAML_FILES=${PAGES:.md=.docstring.yaml}

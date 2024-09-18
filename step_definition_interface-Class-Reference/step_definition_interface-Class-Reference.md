@@ -4,22 +4,22 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class step_definition_interface`](#Class-step_definition_interface) | Interface class for the user's step definition classes. |
-| [`get_step_keyword()`](#get_step_keyword) | Gets the run-time step keyword. |
-| [`get_step_text()`](#get_step_text) | Gets the run-time step text. |
-| [`get_step_argument_data_table()`](#get_step_argument_data_table) | Gets the run-time step data table argument. |
-| [`get_step_argument_doc_string()`](#get_step_argument_doc_string) | Gets the run-time step doc string argument. |
-| [`get_step_definition_keyword()`](#get_step_definition_keyword) | Gets the static step keyword. |
-| [`get_step_definition_expression()`](#get_step_definition_expression) | Gets the static step definition expression. |
-| [`get_step_definition_regexp()`](#get_step_definition_regexp) | Gets the static step definition regular expression. |
-| [`get_current_scenario_sequence()`](#get_current_scenario_sequence) | Gets a reference to the current scenario context sequence. |
-| [`get_current_rule_sequence()`](#get_current_rule_sequence) | Gets a reference to the current rule context sequence. |
-| [`get_current_feature_sequence()`](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
-| [`get_current_test_sequence()`](#get_current_test_sequence) | Gets a reference to the test context sequence. |
-| [`get_step_attributes()`](#get_step_attributes) | Gets the run-time step attributes object. |
-| [`get_step_static_attributes()`](#get_step_static_attributes) | Gets the static step attributes object. |
+| [`` Class step_definition_interface ``](#class-step_definition_interface) | Interface class for the user's step definition classes. |
+| [`` get_step_keyword() ``](#get_step_keyword) | Gets the run-time step keyword. |
+| [`` get_step_text() ``](#get_step_text) | Gets the run-time step text. |
+| [`` get_step_argument_data_table() ``](#get_step_argument_data_table) | Gets the run-time step data table argument. |
+| [`` get_step_argument_doc_string() ``](#get_step_argument_doc_string) | Gets the run-time step doc string argument. |
+| [`` get_step_definition_keyword() ``](#get_step_definition_keyword) | Gets the static step keyword. |
+| [`` get_step_definition_expression() ``](#get_step_definition_expression) | Gets the static step definition expression. |
+| [`` get_step_definition_regexp() ``](#get_step_definition_regexp) | Gets the static step definition regular expression. |
+| [`` get_current_scenario_sequence() ``](#get_current_scenario_sequence) | Gets a reference to the current scenario context sequence. |
+| [`` get_current_rule_sequence() ``](#get_current_rule_sequence) | Gets a reference to the current rule context sequence. |
+| [`` get_current_feature_sequence() ``](#get_current_feature_sequence) | Gets a reference to the current feature context sequence. |
+| [`` get_current_test_sequence() ``](#get_current_test_sequence) | Gets a reference to the test context sequence. |
+| [`` get_step_attributes() ``](#get_step_attributes) | Gets the run-time step attributes object. |
+| [`` get_step_static_attributes() ``](#get_step_static_attributes) | Gets the static step attributes object. |
 
-## `Class step_definition_interface`
+## `` Class step_definition_interface ``
 ```sv
 interface class step_definition_interface;
 ```
@@ -42,8 +42,8 @@ All of these macros expand into implementations of the required `step_definition
 This is an example of a working step definition that satisfies the Bathtub criteria.
 It extends `uvm_sequence`, which itself is a child of `uvm_sequence_base`,
 it implements `step_definition_interface` in the declaration,
-and it contains a `` `When()`` macro which expands into implementations of the required `step_definition_interface` class methods.
-Every UVM class must include an object utility macro like `` `uvm_object_utils()`` or equivalent, and a constructor `new()`.
+and it contains a `` `When() `` macro which expands into implementations of the required `step_definition_interface` class methods.
+Every UVM class must include an object utility macro like `` `uvm_object_utils() `` or equivalent, and a constructor `new()`.
 Finally every UVM sequence class will override the `uvm_sequence_base::body()` task in order to provide its unique behavior.
 ```sv
 class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
@@ -550,7 +550,7 @@ Each scenario sequence spans the lifetimes of all its steps.
 When all of a parent sequence's children complete, then the sequence completes.
    
 
-## `get_step_keyword()`
+## `` get_step_keyword() ``
 ```sv
 pure virtual function string get_step_keyword();
 ```
@@ -562,7 +562,7 @@ Could be "Given," "When," "Then," "And," "But," or "*".
 Note that the actual keyword may or may not match the static keyword returned by `get_step_definition_keyword()`.
        
 
-## `get_step_text()`
+## `` get_step_text() ``
 ```sv
 pure virtual function string get_step_text();
 ```
@@ -574,7 +574,7 @@ The keyword is not part of the text.
 The step text should match the static expressions returned by `get_step_definition_expression()` and `get_step_definition_regexp()`.
        
 
-## `get_step_argument_data_table()`
+## `` get_step_argument_data_table() ``
 ```sv
 pure virtual function gherkin_pkg::data_table get_step_argument_data_table();
 ```
@@ -592,7 +592,7 @@ When a step like this has a data table like this
 See the `gherkin_pkg` Package Reference for `data_table` class details.
        
 
-## `get_step_argument_doc_string()`
+## `` get_step_argument_doc_string() ``
 ```sv
 pure virtual function gherkin_pkg::doc_string get_step_argument_doc_string();
 ```
@@ -612,7 +612,7 @@ multi-line doc string
 See the `gherkin_pkg` Package Reference for `doc_string` class details.
        
 
-## `get_step_definition_keyword()`
+## `` get_step_definition_keyword() ``
 ```sv
 pure virtual function step_keyword_t get_step_definition_keyword();
 ```
@@ -620,12 +620,12 @@ pure virtual function step_keyword_t get_step_definition_keyword();
 Gets the static step keyword.
 
 Retrieves the Gherkin keyword from the user's step definition class.
-It is a static property of the class, and is determined by the user's choice of macro: `` `Given``, `` `When()``, or `` `Then()``.
+It is a static property of the class, and is determined by the user's choice of macro: `` `Given ``, `` `When() ``, or `` `Then() ``.
 This keyword is an enum of type `bathtub_pkg::step_keyword_t`, not a string.
 Possible values are `Given`, `When`, or `Then`.
        
 
-## `get_step_definition_expression()`
+## `` get_step_definition_expression() ``
 ```sv
 pure virtual function string get_step_definition_expression();
 ```
@@ -633,7 +633,7 @@ pure virtual function string get_step_definition_expression();
 Gets the static step definition expression.
 
 Retrieves the step definition expression from the user's step definition class.
-It is a static property of the class, and is the argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
+It is a static property of the class, and is the argument to the `` `Given ``, `` `When() ``, and `` `Then() `` macros.
 The expression could be a POSIX regular expression surrounded by slashes ("/"),
 or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
 Taking the regular expression or format specification into account, the expression matches the run-time step text as returned by `get_step_text()`.
@@ -650,7 +650,7 @@ class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg:
 ```
        
 
-## `get_step_definition_regexp()`
+## `` get_step_definition_regexp() ``
 ```sv
 pure virtual function string get_step_definition_regexp();
 ```
@@ -658,7 +658,7 @@ pure virtual function string get_step_definition_regexp();
 Gets the static step definition regular expression.
 
 Retrieves the step definition regular expression from the user's step definition class.
-It is a static property of the class, and is derived from the step definition expression argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
+It is a static property of the class, and is derived from the step definition expression argument to the `` `Given ``, `` `When() ``, and `` `Then() `` macros.
 If the expression is a POSIX regular expression surrounded by slashes ("/"),
 then the regular expression from `get_step_definition_regexp()` is identical to the expression from `get_step_definition_expression()`.
 If the expression is a SystemVerilog format specification with escape sequences like `%d` and `%s`,
@@ -675,7 +675,7 @@ class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg:
 ```
        
 
-## `get_current_scenario_sequence()`
+## `` get_current_scenario_sequence() ``
 ```sv
 pure virtual function scenario_sequence_interface get_current_scenario_sequence();
 ```
@@ -690,7 +690,7 @@ If there is no rule, the feature-level sequence is the scenario-level sequence's
 The scenario-level sequence is the parent of the step definition sequence.
        
 
-## `get_current_rule_sequence()`
+## `` get_current_rule_sequence() ``
 ```sv
 pure virtual function rule_sequence_interface get_current_rule_sequence();
 ```
@@ -705,7 +705,7 @@ The rule-level context has the third highest scope.
 The feature-level sequence is the rule-level sequence's parent sequence.
        
 
-## `get_current_feature_sequence()`
+## `` get_current_feature_sequence() ``
 ```sv
 pure virtual function feature_sequence_interface get_current_feature_sequence();
 ```
@@ -719,7 +719,7 @@ The feature-level context has the second highest scope.
 The test-level sequence is the feature-level sequence's parent sequence.
        
 
-## `get_current_test_sequence()`
+## `` get_current_test_sequence() ``
 ```sv
 pure virtual function test_sequence_interface get_current_test_sequence();
 ```
@@ -732,7 +732,7 @@ All the context sequences have a set of UVM pools the step definitions can use t
 The test-level context has the highest scope.
        
 
-## `get_step_attributes()`
+## `` get_step_attributes() ``
 ```sv
 pure virtual function step_attributes_interface get_step_attributes();
 ```
@@ -747,14 +747,14 @@ Internally, this is how the step parameter macros extract in-line arguments from
 The facade methods `get_step_keyword()`, `get_step_text()`, `get_step_argument_data_table()`, `get_step_argument_doc_string()`, and the context sequence accessors all delegate to the attributes object.
        
 
-## `get_step_static_attributes()`
+## `` get_step_static_attributes() ``
 ```sv
 pure virtual function step_static_attributes_interface get_step_static_attributes();
 ```
 
 Gets the static step attributes object.
 
-The `` `Given(string)``, `` `When(string)``, or `` `Then(string)`` macro in the user's step definition class specifies the keyword and matching expression string for that step definition.
+The `` `Given(string) ``, `` `When(string) ``, or `` `Then(string) `` macro in the user's step definition class specifies the keyword and matching expression string for that step definition.
 Those are considered the static attributes of the step definition.
 There are three more static attributes: the  matching expression string translated into a POSIX regular expression, the UVM object wrapper of the step definition class, and the name of the class.
 Every instance of a step definition sequence class has different run-time attributes, but they all share the same static class attributes.

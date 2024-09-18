@@ -21,14 +21,14 @@ print("| :--- | :---------- |\n");
 foreach $record (@$records) {
     $label = &record_label($record);
     $anchor = &anchor_from_label($label);
-    printf("| [`%s`](#%s) | %s |\n", $label, $anchor, $record->{'doc_string'}[0]);
+    printf("| [`` %s ``](#%s) | %s |\n", $label, $anchor, $record->{'doc_string'}[0]);
 }
 print ("\n");
 
 foreach $record (@$records) {
     $label = &record_label($record);
     $anchor = &anchor_from_label($label);
-    print ("## `" , $label, "`\n");
+    print ("## `` " , $label, " ``\n");
     print ('```sv', "\n");
     print join("\n", @{$record->{'element'}});
     print "\n";
@@ -44,6 +44,10 @@ sub record_label {
         return $record->{'identifier'} . '()';
     } elsif ($record->{'type'} eq 'class_declaration') {
         return 'Class ' . $record->{'identifier'};
+    } elsif ($record->{'type'} eq 'text_macro_definition') {
+        return '`define ' . $record->{'identifier'};
+    } else {
+        die("Unknown type: " . $record->{'type'});
     }
 }
 
@@ -51,6 +55,7 @@ sub anchor_from_label {
     my $label = shift;
     my $anchor = $label;
     $anchor =~ s/ /-/g;
-    $anchor =~ s/[()]//g;
+    $anchor =~ s/[()`]//g;
+    $anchor = lc $anchor;
     return $anchor;
 }
