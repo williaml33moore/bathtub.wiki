@@ -52,7 +52,7 @@ Retrieves the step definition expression from the user's step definition class.
 It is a static property of the class, and is the argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
 The expression could be a POSIX regular expression surrounded by slashes ("/"),
 or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
-Taking the regular expression or format specification into account, the expression matches the run-time step text as returned by `get_step_text()`.
+Taking the regular expression or format specification into account, the expression matches the run-time step text.
 
 In this example, the expression is "this expression matches %s" and it is a SystemVerilog format specification.
 ```sv
@@ -76,14 +76,14 @@ Gets the static step definition regular expression.
 Retrieves the step definition regular expression from the user's step definition class.
 It is a static property of the class, and is derived from the step definition expression argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
 If the expression is a POSIX regular expression surrounded by slashes ("/"),
-then the regular expression from `get_step_definition_regexp()` is identical to the expression from `get_step_definition_expression()`.
+then the regular expression from `get_regexp()` is identical to the expression from `get_expression()`.
 If the expression is a SystemVerilog format specification with escape sequences like `%d` and `%s`,
 then the regular expression is the expression translated into a POSIX regular expression pattern.
-The regular expression matches the run-time step text as returned by `get_step_text()`.
+The regular expression matches the run-time step text`.
 Note that the regular expression is stored in the UVM resource database as the "scope" lookup string for the step definition class.
 
 In this example, the expression is, "the user types the single character %c",
-and `get_step_definition_regexp()` returns the translated POSIX regular expression, "/^the user types the single character (.)$/".
+and `get_regexp()` returns the translated POSIX regular expression, "/^the user types the single character (.)$/".
 Note that the SystemVerilog escape sequence `%c` has been translated into a grouped regular expression `(.)`.
 ```sv
 class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
