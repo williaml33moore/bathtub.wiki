@@ -1,5 +1,77 @@
 # Step Definition Macros
 
+User step definition classes can and should use the Bathtub step definition macros.
+There are two types of macros: step definition interface implementation macros, and step parameter macros.
+
+## Step Definition Interface Implementation Macros
+
+Step definition classes must directly or indirectly subclass `uvm_sequence_base`, and they must directly or indirectly implement interface class `step_definition_interface`.
+The step definition interface implementation macros automatically implement all the required methods from the interface class.
+They are:
+* `` `Given() ``
+* `` `When() ``
+* `` `Then() ``
+* `` `virtual_step_definition() ``
+
+Put one of these macros immediately after the step definition class declaration.
+For example:
+```sv
+class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg::step_definition_interface;
+	`When("the step definition prints 'Hello, World!'")
+
+	`uvm_object_utils(user_step_definition)
+
+	function new (string name="user_step_definition");
+		super.new(name);
+	endfunction
+
+	virtual task body();
+		`uvm_info("WHEN", "Hello, World!", UVM_NONE)
+	endtask
+endclass
+```
+Choose `` `Given() ``, `` `When() ``, or `` `Then() `` for concrete step definition classes.
+Use `` `virtual_step_definition() `` for virtual, or abstract step definition base classes, or for concrete classes that you do not want to store in the resource database or match with step strings.
+A concrete class that subclasses a virtual base class should use one of the concrete macros, effectively overriding the virtual macro.
+For example:
+```sv
+// Regular sequence base class; not a step definition
+virtual class base_vseq extends uvm_sequence#();
+    `uvm_object_utils(base_vseq)
+    `uvm_declare_p_sequencer(uvm_sequencer)
+
+    function new (string name="base_vseq");
+        super.new(name);
+    endfunction
+
+    virtual task body();
+        `uvm_info("USEFUL", "This is useful.", UVM_NONE)
+    endtask
+endclass
+
+// Virtual step definition base class implements the step definition interface
+virtual class virtual_base_step_definition extends base_vseq implements bathtub_pkg::step_definition_interface;
+    `virtual_step_definition("Base class for step definitions")
+
+    `uvm_object_utils(virtual_base_step_definition)
+
+    function new (string name="Base");
+        super.new(name);
+    endfunction
+endclass
+
+// Concrete step definition class inherits much from the base classes
+class concrete_step_definition extends virtual_base_step_definition;
+    `Given("a concrete step definition that does something useful")
+
+    function new (string name="concrete_step_definition");
+        supre.new(name);
+    endfunction
+endclass
+```
+
+## Step Parameter Macros
+
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 			   		
 | Name | Description |
