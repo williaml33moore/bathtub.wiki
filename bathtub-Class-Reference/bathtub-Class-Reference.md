@@ -98,6 +98,7 @@ classDiagram
     bathtub *-- test_sequence : current_test_seq
 	test_sequence --> bathtub : bt
 ```
+   
 
 ## `new()`
 ```sv
@@ -107,6 +108,7 @@ function new(string name = "bathtub");
 Constructor.
 
 Initializes the Bathtub object with the given `name`.
+       
 
 ## `configure()`
 ```sv
@@ -133,6 +135,7 @@ If `parent_sequence` is null, then `current_test_seq` is a root parent, otherwis
 Bathtub assigns `sequence_priority` to all its sequences.
 
 `sequence_call_pre_post` determines whether the sequences' `pre_body()` and `post_body()` tasks are called.
+       
 
 ## `run_test()`
 ```sv
@@ -162,6 +165,7 @@ endclass
 If Bathtub encounters any feature file steps that don't have step definitions registered in the resource database,
 then before returning, `run_test()` outputs a step definition snippet for each of the steps in the log file and in a separate file called `bathtub_snippets.svh`.
 The snippets can be used as the basis for actual step definitions.
+       
 
 ## `get_plusarg_opts()`
 ```sv
@@ -171,6 +175,7 @@ function plusarg_options get_plusarg_opts();
 Gets the plusarg options object.
 
 The plusarg options object contains values passed as `+bathtub_*` plusargs on the simulator command line.
+       
 
 ## `get_feature_files()`
 ```sv
@@ -180,6 +185,7 @@ function strings_t get_feature_files();
 Gets the list of feature files.
 
 `strings_t` is a typedef for `uvm_queue#(string)`.
+       
 
 ## `concat_feature_files()`
 ```sv
@@ -199,6 +205,7 @@ bathtub.concat_feature_files('{"path/to/features/feature_D.feature path/to/featu
 bathtub.concat_feature_files(my_queue_of_strings);
 bathtub.run_test(phase);
 ```
+       
 
 ## `push_back_feature_file()`
 ```sv
@@ -214,6 +221,7 @@ bathtub.push_back_feature_file("path/to/features/feature_A.feature");
 bathtub.push_back_feature_file("path/to/features/feature_B.feature path/to/features/feature_C.feature");
 bathtub.run_test(phase);
 ```
+       
 
 ## `set_report_object()`
 ```sv
@@ -229,6 +237,7 @@ e.g.
 bathtub.set_report_object(uvm_root::get()); // Global object
 bathtub.set_report_object(bathtub); // Back to self
 ```
+       
 
 ## `get_report_object()`
 ```sv
@@ -239,6 +248,7 @@ Gets the Bathtub object's report object.
 
 By default, Bathtub is its own UVM report object for the reports (`` `uvm_info()``, `` `uvm_error()``, etc.) it issues, but the report object could be reassigned by `set_report_object()`.
 Use `get_report_object()` to get the current report object.
+       
 
 ## `get_sequencer()`
 ```sv
@@ -248,6 +258,7 @@ function uvm_sequencer_base get_sequencer();
 Gets Bathtub's configured sequencer.
 
 Returns the sequencer on which Bathtub will execute all its sequences, as set by `configure()`.
+       
 
 ## `get_sequence_priority()`
 ```sv
@@ -257,6 +268,7 @@ function int get_sequence_priority();
 Gets Bathtub's configured sequence priority.
 
 Returns the sequence priority Bathtub starts all its sequences with, as set by `configure()`.
+       
 
 ## `get_sequence_call_pre_post()`
 ```sv
@@ -266,6 +278,7 @@ function bit get_sequence_call_pre_post();
 Gets Bathtub's configured `call_pre_post` value.
 
 Returns the `call_pre_post` value Bathtub starts all its sequences with, as set by `configure()`.
+       
 
 ## `get_dry_run()`
 ```sv
@@ -276,6 +289,7 @@ Gets Bathtub's dry-run status.
 
 If the simulation is run with the `+bathtub_dryrun` command-line plusarg, then Bathtub will parse the Gherkin feature files, but not run them.
 The `get_dry_run()` function returns the dry-run status: 1=dry-run; 0=run. 
+       
 
 ## `get_starting_scenario_number()`
 ```sv
@@ -287,6 +301,7 @@ Gets Bathtub's starting scenario number.
 The simulator command-line plusarg `+bathtub_start=<number>` sets the zero-based index of the scenario Bathtub will start running with.
 This is useful for narrowing the simulation down to scenarios of interest, for example to reproduce failures quickly.
 `get_starting_scenario_number()` returns the starting number.
+       
 
 ## `get_stopping_scenario_number()`
 ```sv
@@ -298,6 +313,7 @@ Gets Bathtub's stopping scenario number.
 The simulator command-line plusarg `+bathtub_stop=<number>` sets the zero-based index of the scenario to stop running with.
 This is useful for narrowing the simulation down to scenarios of interest, for example to reproduce failures quickly.
 `get_stopping_scenario_number()` returns the stopping number.
+       
 
 ## `get_include_tags()`
 ```sv
@@ -309,6 +325,7 @@ Gets the list of Bathtub's include tags.
 The simulator command-line plusarg `+bathtub_include=<tags>` sets the comma-separated list of Gherkin tags to include.
 Only scenarios that have or inherit these tags will run.
 `get_include_tags()` returns the list of tags.
+       
 
 ## `get_exclude_tags()`
 ```sv
@@ -320,6 +337,7 @@ Gets the list of Bathtub's exclude tags.
 The simulator command-line plusarg `+bathtub_exclude=<tags>` sets the comma-separated list of Gherkin tags to exclude.
 Scenarios that have or inherit these tags will not run.
 `get_exclude_tags()` returns the list of tags.
+       
 
 ## `concat_undefined_steps()`
 ```sv
@@ -332,4 +350,5 @@ As it runs, Bathtub maintains a list of feature file steps which do not have mat
 The Gherkin runner uses `concat_undefined_steps()` to add a queue of `gherkin_pkg::step` objects to the end of the list.
 Bathtub uses the list to produce snippets at the end of `run_test()`.
 This is for internal use.
+       
 
