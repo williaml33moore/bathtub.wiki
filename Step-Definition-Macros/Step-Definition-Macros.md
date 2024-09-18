@@ -4,17 +4,17 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`` `define Given ``](#`define-Given) | Given. |
-| [`` `define When ``](#`define-When) | When. |
-| [`` `define Then ``](#`define-Then) | Then. |
-| [`` `define virtual_step_definition ``](#`define-virtual_step_definition) | Declares the step definition as virtual. |
-| [`` `define step_parameter_get_args_begin ``](#`define-step_parameter_get_args_begin) | Begins args. |
-| [`` `define step_parameter_get_arg_object ``](#`define-step_parameter_get_arg_object) | Arg macro. |
-| [`` `define step_parameter_get_arg_as ``](#`define-step_parameter_get_arg_as) | Arg macro. |
-| [`` `define step_parameter_get_next_arg_object ``](#`define-step_parameter_get_next_arg_object) | Arg macro. |
-| [`` `define step_parameter_get_next_arg_as ``](#`define-step_parameter_get_next_arg_as) | Arg macro. |
-| [`` `define step_parameter_num_args ``](#`define-step_parameter_num_args) | Arg macro. |
-| [`` `define step_parameter_get_args_end ``](#`define-step_parameter_get_args_end) | Arg macro. |
+| [`` `define Given ``](#define-given) | Given. |
+| [`` `define When ``](#define-when) | When. |
+| [`` `define Then ``](#define-then) | Then. |
+| [`` `define virtual_step_definition ``](#define-virtual_step_definition) | Declares the step definition as virtual. |
+| [`` `define step_parameter_get_args_begin ``](#define-step_parameter_get_args_begin) | Begins args. |
+| [`` `define step_parameter_get_arg_object ``](#define-step_parameter_get_arg_object) | Arg macro. |
+| [`` `define step_parameter_get_arg_as ``](#define-step_parameter_get_arg_as) | Arg macro. |
+| [`` `define step_parameter_get_next_arg_object ``](#define-step_parameter_get_next_arg_object) | Arg macro. |
+| [`` `define step_parameter_get_next_arg_as ``](#define-step_parameter_get_next_arg_as) | Arg macro. |
+| [`` `define step_parameter_num_args ``](#define-step_parameter_num_args) | Arg macro. |
+| [`` `define step_parameter_get_args_end ``](#define-step_parameter_get_args_end) | Arg macro. |
 
 ## `` `define Given ``
 ```sv
