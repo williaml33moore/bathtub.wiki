@@ -32,7 +32,8 @@ while (<>) {
             $leading_whitespace = $1;
         }
         s/\\$//; # Strip trailing backslash
-        s/\\[^nt\"vfadx]//g; # Strip backslashes from un-special sequences 
+        s/\\[^nt\"vfadx]//g; # Strip backslashes from un-special sequences
+        s/[^\\]"//; # Strip closing double quote iff it is unescaped.
         s/\\"/"/g; # Unescape double quotes
         s/^$leading_whitespace//; # Trim leading whitespace
         s/\\n$//; # Strip trailing newline

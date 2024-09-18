@@ -5,7 +5,3 @@
 | Name | Description |
 | :--- | :---------- |
 
-			   		
-| Name | Description |
-| :--- | :---------- |
-

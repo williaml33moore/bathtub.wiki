@@ -54,10 +54,12 @@ scenario_sequence_interface-Class-Reference/scenario_sequence_interface-Class-Re
 
 clean :
 	rm -f \
-		${PAGES:.md=.preamble.md} \
 		${PAGES:.md=.docstring.md} \
 		${PAGES:.md=.docstring.yaml} \
-		${PAGES:.md=.out.md} \
 		${PAGES:.md=.md.bak} \
+		${PAGES:.md=.out.md} \
+		${PAGES:.md=.preamble.md} \
+		${PAGES:.md=.touch} \
 		#
+
 FORCE:
