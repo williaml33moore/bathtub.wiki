@@ -32,7 +32,7 @@ endclass
 ```
 Choose `` `Given() ``, `` `When() ``, or `` `Then() `` for concrete step definition classes.
 Use `` `virtual_step_definition() `` for virtual--i.e., abstract--step definition base classes.
-You can also use `` `virtual_step_definition() `` for concrete classes that you do not want to store in the resource database or match with step strings.
+You can also use `` `virtual_step_definition() `` for concrete classes that you do not want to store in the resource database or match with step text.
 A concrete class that subclasses a virtual base class should use one of the concrete macros, effectively overriding the virtual macro.
 
 Here is an example of an inheritance hierarchy of different types of classes:
@@ -80,7 +80,7 @@ If the expression has neither regular expression syntax nor SystemVerilog conver
 The step keyword "Given," "When," "Then", "And," "But," or "*" is not part of the expression matching.
 For purposes of matching, tt doesn't matter which keyword is used in the step definition, or which keyword is used in the Gherkin file; the keyword is ignored.
 
-The conversion specifiers in the expression are a subset of those accepted by the SystemVerilog `$sscanf()` function.
+The conversion specifiers in the expression are a subset of those accepted by the SystemVerilog `$sscanf()` function format string parameter.
 
 | Conversion Specifiers | Description |
 | :-------------------- | :---------- |
@@ -93,8 +93,62 @@ Strings and single characters cannot contain whitespace because `$sscanf()` trea
 ## Step Parameter Macros
 
 Step definitions can be parameterized so that a single definition can match step text strings with a variety of values.
-Parameters are defined by SystemVerilog format specification escape sequences in the expression.
+Parameters are defined by SystemVerilog conversion specifiers in the expression.
+Step definitions can and should use the step parameter macros to extract parameter values from the Gherkin step text.
 
+For the examples in the reference section below, assume a Gherkin feature file that has the following steps:
+```gherkin
+Then the device 1 SLOW clock should be running at 32.768e3 Hz
+And the device 2 FAST clock should be running at 11.2896e6 Hz
+```
+These steps clearly should be parameterized with an integer for the device number, a string for the clock name, and a real for the frequency.
+To that end, assume the user step definition has the following expression:
+```sv
+`Then("the device %d %s clock should be running at %f Hz")
+```
+User step definitions receive their runtime attributes, including step text, after they are created and before they start running.
+Therefore, do not use the step parameter macros in the constructor; that is too soon.
+The step definition sequence is executed by a call to `uvm_sequence_base::start()`, so use these parameter macros in the sequence's `pre_start()` or `body()`  tasks. (`pre_body()` also works, but only if the `bathtub` object's `call_pre_post` variable is set to 1.)
+
+Declare variables of suitable types to hold the parameters.
+Here is a complete step definition that extracts the argument values in `pre_start()` and uses them in `body()`.
+
+```sv
+class check_device_clock_frequency extends base_step_definition;
+    `Then("the device %d %s clock should be running at %f Hz")
+
+    // Local variables for the parameters extracted from the step text
+    protected int device_number;
+    protected string clock_name;
+    protected real clock_frequency;
+
+    `uvm_object_utils_begin(check_device_clock_frequency)
+    // Optional field macros for the variables
+    `uvm_field_int(device_number, UVM_ALL_ON)
+    `uvm_field_string(clock_name, UVM_ALL_ON)
+    `uvm_field_real(clock_frequency, UVM_ALL_ON)
+    `uvm_object_utils_end
+
+    function new (string name="check_device_clock_frequency");
+        super.new(name);
+    endfunction
+    
+    virtual task pre_start();
+        // Extract the arguments in the order they appear in the expression
+        `step_parameter_get_args_begin()
+        device_number = `step_parameter_get_next_arg_as(int)
+        clock_name = `step_parameter_get_next_arg_as(string)
+        clock_frequency = `step_parameter_get_next_arg_as(real)
+        `step_parameter_get_args_end
+    endtask
+
+    virtual task body();
+        assert (super.device_clock_frequency_matches(device_number, clock_name, clock_frequency));
+    endtask
+endclass
+```
+
+# Macro Reference
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 			   		
 | Name | Description |
