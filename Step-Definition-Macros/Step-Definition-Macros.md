@@ -68,17 +68,32 @@ class concrete_step_definition extends virtual_base_step_definition;
     `uvm_object_utils(concrete_step_definition)
 
     function new (string name="concrete_step_definition");
-        supre.new(name);
+        super.new(name);
     endfunction
 endclass
 ```
 The macros' string argument becomes the step definition's expression.
 It is a static attribute of the step definition.
-When Bathtub runs the feature file steps, it looks for a step definition whose expression matches the Gherkin step string.
-The expression could be a POSIX regular expression surrounded by slashes ("/"), or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
+When Bathtub runs the feature file steps, it looks for a step definition whose expression matches the Gherkin step text.
+The expression could be a POSIX regular expression surrounded by slashes ("/"), or a SystemVerilog format string with conversion specifiers like `%d` and `%s`.
+If the expression has neither regular expression syntax nor SystemVerilog conversion specifiers, then the expression must match the step text exactly.
+The step keyword "Given," "When," "Then", "And," "But," or "*" is not part of the expression matching.
+For purposes of matching, tt doesn't matter which keyword is used in the step definition, or which keyword is used in the Gherkin file; the keyword is ignored.
 
+The conversion specifiers in the expression are a subset of those accepted by the SystemVerilog `$sscanf()` function.
+
+| Conversion Specifiers | Description |
+| :-------------------- | :---------- |
+| `%b`, `%o`, `%d`, `%h`, `%x` | Integer numbers in a variety of bases. |
+| `%f`, `%e`, `%g` | Real numbers. |
+| `%s`, `%c` | Strings and single characters, respectively. |
+
+Strings and single characters cannot contain whitespace because `$sscanf()` treats its input strings as whitespace-delimited tokens.
 
 ## Step Parameter Macros
+
+Step definitions can be parameterized so that a single definition can match step text strings with a variety of values.
+Parameters are defined by SystemVerilog format specification escape sequences in the expression.
 
 [Do not edit anything below this line; it is automatically generated and will get overwritten.]: #
 			   		

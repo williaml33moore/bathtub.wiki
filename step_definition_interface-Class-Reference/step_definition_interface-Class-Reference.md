@@ -535,7 +535,8 @@ Use this power mindfully and sparingly.
 It has the potential to introduce fragility, coupling, and order sensitivity to your Bathtub runs.
 For example, you have to be careful that one step doesn't try to read a value from a pool before another step has written it.
 Or, a step could accidentally overwrite a value written by an earlier step.
-That being said, this sharing of state is a necessary evil and a common practice in BDD tools.
+That being said, this sharing of state is a necessary evil common in BDD tools.
+The best practice is to use only the lowest level scenario pools to share state among steps.
 
 Like the step definitions, each context sequence has a limited lifespan.
 It is created when the test/feature/rule/scenario starts, and is destroyed when the test/feature/rule/scenario ends.
