@@ -110,8 +110,8 @@ User step definitions receive their runtime attributes, including step text, aft
 Therefore, do not use the step parameter macros in the constructor; that is too soon.
 The step definition sequence is executed by a call to `uvm_sequence_base::start()`, so use these parameter macros in the sequence's `pre_start()` or `body()`  tasks. (`pre_body()` also works, but only if the `bathtub` object's `call_pre_post` variable is set to 1.)
 
-Declare variables of suitable types to hold the parameters.
-Here is a complete step definition that extracts the argument values in `pre_start()` and uses them in `body()`.
+Declare variables of suitable types to hold the argument values.
+Here is a complete step definition that extracts the argument values in `pre_start()`, and uses them in `body()`.
 
 ```sv
 class check_device_clock_frequency extends base_step_definition;
@@ -143,7 +143,10 @@ class check_device_clock_frequency extends base_step_definition;
     endtask
 
     virtual task body();
-        assert (super.device_clock_frequency_matches(device_number, clock_name, clock_frequency));
+        assert (super.device_clock_frequency_matches(device_number, clock_name, clock_frequency))
+            `uvm_info("OK", sprint(), UVM_MEDIUM)
+        else
+            `uvm_error("MISMATCH", sprint())
     endtask
 endclass
 ```
