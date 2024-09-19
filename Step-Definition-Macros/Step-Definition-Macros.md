@@ -31,21 +31,22 @@ class user_step_definition extends uvm_pkg::uvm_sequence implements bathtub_pkg:
 endclass
 ```
 Choose `` `Given() ``, `` `When() ``, or `` `Then() `` for concrete step definition classes.
-Use `` `virtual_step_definition() `` for virtual, or abstract step definition base classes, or for concrete classes that you do not want to store in the resource database or match with step strings.
+Use `` `virtual_step_definition() `` for virtual--i.e., abstract--step definition base classes.
+You can also use `` `virtual_step_definition() `` for concrete classes that you do not want to store in the resource database or match with step strings.
 A concrete class that subclasses a virtual base class should use one of the concrete macros, effectively overriding the virtual macro.
-For example:
+
+Here is an example of an inheritance hierarchy of different types of classes:
 ```sv
 // Regular sequence base class; not a step definition
-virtual class base_vseq extends uvm_sequence#();
-    `uvm_object_utils(base_vseq)
-    `uvm_declare_p_sequencer(uvm_sequencer)
+virtual class base_sequence extends uvm_sequence#();
+    `uvm_object_utils(base_sequence)
 
-    function new (string name="base_vseq");
+    function new (string name="base_sequence");
         super.new(name);
     endfunction
 
     virtual task body();
-        `uvm_info("USEFUL", "This is useful.", UVM_NONE)
+        `uvm_info("BODY", "This is useful.", UVM_NONE)
     endtask
 endclass
 
@@ -55,20 +56,27 @@ virtual class virtual_base_step_definition extends base_vseq implements bathtub_
 
     `uvm_object_utils(virtual_base_step_definition)
 
-    function new (string name="Base");
+    function new (string name="virtual_base_step_definition");
         super.new(name);
     endfunction
 endclass
 
-// Concrete step definition class inherits much from the base classes
+// Concrete step definition class inherits from the superclasses
 class concrete_step_definition extends virtual_base_step_definition;
     `Given("a concrete step definition that does something useful")
+
+    `uvm_object_utils(concrete_step_definition)
 
     function new (string name="concrete_step_definition");
         supre.new(name);
     endfunction
 endclass
 ```
+The macros' string argument becomes the step definition's expression.
+It is a static attribute of the step definition.
+When Bathtub runs the feature file steps, it looks for a step definition whose expression matches the Gherkin step string.
+The expression could be a POSIX regular expression surrounded by slashes ("/"), or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
+
 
 ## Step Parameter Macros
 
