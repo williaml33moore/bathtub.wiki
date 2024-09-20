@@ -139,7 +139,7 @@
   - Arguments in the Gherkin step text are strings.
   - Use the second macro argument to convert the string to a value of type `t`, where `t` can be `int`, `real`, or `string`.
   - '`t` should be compatible with whatever local variable or expression you use it with.'
-  - '  ```sv'
+  - '```sv'
   - 'class check_device_clock_frequency extends base_step_definition;'
   - '    // Argument order is int, string, real'
   - '    `Then("the device %d %s clock should be running at %f Hz")'
@@ -156,6 +156,7 @@
   - '        clock_frequency = `step_parameter_get_next_arg_as(real)'
   - '        `step_parameter_get_args_end'
   - '    endtask'
+  - '```'
   - ''
   element:
   - '`define step_parameter_get_next_arg_as(t)'
