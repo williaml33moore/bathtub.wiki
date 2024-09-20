@@ -4,10 +4,10 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class scenario_sequence_interface`](#Class-scenario_sequence_interface) | Interface for scenario-level context sequences. |
-| [`get_scenario()`](#get_scenario) | Gets a reference to the scenario object. |
+| [`` Class scenario_sequence_interface ``](#class-scenario_sequence_interface) | Interface for scenario-level context sequences. |
+| [`` get_scenario() ``](#get_scenario) | Gets a reference to the scenario object. |
 
-## `Class scenario_sequence_interface`
+## `` Class scenario_sequence_interface ``
 ```sv
 interface class scenario_sequence_interface extends pool_provider_interface;
 ```
@@ -18,7 +18,7 @@ The scenario-level context sequences implement this interface.
 A user step definition sequence can access the current scenario-level context sequence through its `get_current_scenario_sequence()` function.
    
 
-## `get_scenario()`
+## `` get_scenario() ``
 ```sv
 pure virtual function gherkin_pkg::scenario get_scenario();
 ```

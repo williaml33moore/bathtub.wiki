@@ -161,10 +161,10 @@ endclass
 | [`` `define Then ``](#define-then) | Sets the keyword and expression, and implements required interface methods. |
 | [`` `define virtual_step_definition ``](#define-virtual_step_definition) | Implements placeholders for the required interface methods suitable for abstract base classes. |
 | [`` `define step_parameter_get_args_begin ``](#define-step_parameter_get_args_begin) | Begins a block to get arguments from the step text. |
-| [`` `define step_parameter_get_arg_as ``](#define-step_parameter_get_arg_as) | Extracts the value of the argument at the given index and convert it to the given type. |
-| [`` `define step_parameter_get_next_arg_as ``](#define-step_parameter_get_next_arg_as) | Extracts the value of the next argument and convert it to the given type. |
+| [`` `define step_parameter_get_arg_as ``](#define-step_parameter_get_arg_as) | Gets the value of the argument at the given index and convert it to the given type. |
+| [`` `define step_parameter_get_next_arg_as ``](#define-step_parameter_get_next_arg_as) | Gets the value of the next argument and convert it to the given type. |
 | [`` `define step_parameter_num_args ``](#define-step_parameter_num_args) | Returns the number of arguments in the format string. |
-| [`` `define step_parameter_get_arg_object ``](#define-step_parameter_get_arg_object) | Arg macro. |
+| [`` `define step_parameter_get_arg_object ``](#define-step_parameter_get_arg_object) | Gets the argument object at the given index. |
 | [`` `define step_parameter_get_next_arg_object ``](#define-step_parameter_get_next_arg_object) | Arg macro. |
 | [`` `define step_parameter_get_args_end ``](#define-step_parameter_get_args_end) | Ends a block tnat gets arguments from the step text. |
 
@@ -241,6 +241,8 @@ The string argument `e` is included for parity with `` `Given() ``, `` `When() `
 Begins a block to get arguments from the step text.
 
 Create a begin-end macro "sandwich" to extract argument values from the Gherkin step text, using a SystemVerilog format string as the template.
+The begin-end block form a context in which the remaining step parameter macros can operate.
+The step parameter macros can only be used inside a step definition class that implements `step_definition_interface`.
 ```sv
 `step_parameter_get_args_begin()
 device_number = `step_parameter_get_next_arg_as(int)
@@ -277,7 +279,7 @@ Use them in the `body()` or `pre_start()` task, or in methods called by those ta
 `define step_parameter_get_arg_as(i, t)
 ```
 
-Extracts the value of the argument at the given index and convert it to the given type.
+Gets the value of the argument at the given index and convert it to the given type.
 
 Arguments are numbered according to their position in the format string, beginning with 0.
 This macro retrieves the parameter at the given index, integer `i`.
@@ -309,7 +311,7 @@ class check_device_clock_frequency extends base_step_definition;
 `define step_parameter_get_next_arg_as(t)
 ```
 
-Extracts the value of the next argument and convert it to the given type.
+Gets the value of the next argument and convert it to the given type.
 
 The macro keeps an internal counter that starts at 0, then increments each time the macro is called.
 The macro thus returns each argument in order.
@@ -351,15 +353,14 @@ class check_device_clock_frequency extends base_step_definition;
     `Then("the device %d %s clock should be running at %f Hz")
 
     // Array of step_parameter_arg objects
-    bathtub_pkg::step_parameter_arg arg_values[3];
+    protected bathtub_pkg::step_parameter_arg arg_values[3];
     ...
     virtual task pre_start();
-
         // Extract the arguments with a for-loop
         // `step_parameter_num_args returns 3
         `step_parameter_get_args_begin()
         for (int i = 0; i < `step_parameter_num_args; i++) begin
-            arg_values[i] = `step_parameter_get_arg_object(i)
+            arg_values[i] = `step_parameter_get_arg_object(i);
         end
         `step_parameter_get_args_end
     endtask
@@ -371,9 +372,38 @@ class check_device_clock_frequency extends base_step_definition;
 `define step_parameter_get_arg_object(i)
 ```
 
-Arg macro.
+Gets the argument object at the given index.
 
-Arg macro.
+Arguments are numbered according to their position in the format string, beginning with 0.
+This macro retrieves the `bathtub_pkg::step_parameter_arg` argument object at the given index, integer `i`.
+A `step_parameter_arg` instance is a value object that encapsulates the argument text, type, and value.
+```sv
+class check_device_clock_frequency extends base_step_definition;
+    // Argument order is int, string, real
+    `Then("the device %d %s clock should be running at %f Hz")
+
+    // Array of step_parameter_arg objects
+    protected bathtub_pkg::step_parameter_arg arg_values[3];
+    protected int device_number;
+    protected string clock_name;
+    protected real clock_frequency;
+    ...
+    virtual task pre_start();
+        `step_parameter_get_args_begin()
+        // Extract the array of argument objects
+        `step_parameter_get_args_begin()
+        for (int i = 0; i < `step_parameter_num_args; i++) begin
+            arg_values[i] = `step_parameter_get_arg_object(i);
+        end
+        `step_parameter_get_args_end
+
+        // Convert and assign argument object values to individual variables
+        device_number = arg_values[0].as_int();
+        clock_name = arg_values[1].as_string();
+        clock_frequency = arg_values[2].as_real();
+    endtask
+```
+
 
 ## `` `define step_parameter_get_next_arg_object ``
 ```sv

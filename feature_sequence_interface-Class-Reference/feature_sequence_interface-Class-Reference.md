@@ -4,10 +4,10 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class feature_sequence_interface`](#Class-feature_sequence_interface) | Interface for feature-level context sequences. |
-| [`get_feature()`](#get_feature) | Gets a reference to the feature object. |
+| [`` Class feature_sequence_interface ``](#class-feature_sequence_interface) | Interface for feature-level context sequences. |
+| [`` get_feature() ``](#get_feature) | Gets a reference to the feature object. |
 
-## `Class feature_sequence_interface`
+## `` Class feature_sequence_interface ``
 ```sv
 interface class feature_sequence_interface extends pool_provider_interface;
 ```
@@ -18,7 +18,7 @@ The feature-level context sequences implement this interface.
 A user step definition sequence can access the current feature-level context sequence through its `get_current_feature_sequence()` function.
    
 
-## `get_feature()`
+## `` get_feature() ``
 ```sv
 pure virtual function gherkin_pkg::feature get_feature();
 ```

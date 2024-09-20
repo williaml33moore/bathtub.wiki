@@ -4,10 +4,10 @@
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`Class rule_sequence_interface`](#Class-rule_sequence_interface) | Interface for rule-level context sequences. |
-| [`get_rule()`](#get_rule) | Gets a reference to the rule object. |
+| [`` Class rule_sequence_interface ``](#class-rule_sequence_interface) | Interface for rule-level context sequences. |
+| [`` get_rule() ``](#get_rule) | Gets a reference to the rule object. |
 
-## `Class rule_sequence_interface`
+## `` Class rule_sequence_interface ``
 ```sv
 interface class rule_sequence_interface extends pool_provider_interface;
 ```
@@ -18,7 +18,7 @@ The rule-level context sequences implement this interface.
 A user step definition sequence can access the current rule-level context sequence through its `get_current_rule_sequence()` function.
    
 
-## `get_rule()`
+## `` get_rule() ``
 ```sv
 pure virtual function gherkin_pkg::rule get_rule();
 ```
