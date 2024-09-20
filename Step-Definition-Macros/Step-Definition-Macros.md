@@ -159,14 +159,14 @@ endclass
 | [`` `define Given ``](#define-given) | Sets the keyword and expression, and implements required interface methods. |
 | [`` `define When ``](#define-when) | Sets the keyword and expression, and implements required interface methods. |
 | [`` `define Then ``](#define-then) | Sets the keyword and expression, and implements required interface methods. |
-| [`` `define virtual_step_definition ``](#define-virtual_step_definition) | Declares the step definition as virtual. |
-| [`` `define step_parameter_get_args_begin ``](#define-step_parameter_get_args_begin) | Begins args. |
+| [`` `define virtual_step_definition ``](#define-virtual_step_definition) | Implements placeholders for the required interface methods suitable for abstract base classes. |
+| [`` `define step_parameter_get_args_begin ``](#define-step_parameter_get_args_begin) | Begins a block to get arguments from the step text. |
+| [`` `define step_parameter_get_arg_as ``](#define-step_parameter_get_arg_as) | Extracts the value of the argument at the given index and convert it to the given type. |
+| [`` `define step_parameter_get_next_arg_as ``](#define-step_parameter_get_next_arg_as) | Extracts the value of the next argument and convert it to the given type. |
+| [`` `define step_parameter_num_args ``](#define-step_parameter_num_args) | Returns the number of arguments in the format string. |
 | [`` `define step_parameter_get_arg_object ``](#define-step_parameter_get_arg_object) | Arg macro. |
-| [`` `define step_parameter_get_arg_as ``](#define-step_parameter_get_arg_as) | Arg macro. |
 | [`` `define step_parameter_get_next_arg_object ``](#define-step_parameter_get_next_arg_object) | Arg macro. |
-| [`` `define step_parameter_get_next_arg_as ``](#define-step_parameter_get_next_arg_as) | Arg macro. |
-| [`` `define step_parameter_num_args ``](#define-step_parameter_num_args) | Arg macro. |
-| [`` `define step_parameter_get_args_end ``](#define-step_parameter_get_args_end) | Arg macro. |
+| [`` `define step_parameter_get_args_end ``](#define-step_parameter_get_args_end) | Ends a block tnat gets arguments from the step text. |
 
 ## `` `define Given ``
 ```sv
@@ -180,8 +180,10 @@ This is the keyword returned by `step_definition_interface::get_step_definition_
 Sets the expression for this step definition to the string `e`.
 This is the expression returned by `step_definition_interface::get_step_definition_keyword()`.
 Expands into implementations of all the methods and supporting variables required by `step_definition_interface`.
+Registers this class as a step definition in the UVM resource database, so Bathtub can match it to Gherkin step text.
+
 Every concrete step definition class needs to have a `` `Given() ``, `` `When() ``, or `` `Then() `` macro immediately after the class declaration.
-The choice of keyword, `Given`, `When`, or `Then` makes no functional difference.
+The choice of keyword--`Given`, `When`, or `Then`--makes no functional difference.
 Choose whichever keyword expresses the semantics of the step.
 
 The expression `e` can be a SystemVerilog `$sscanf()`-style format string with conversion specifiers like `%d` or `%s`, or it could be a Posix regular expression surrounded by slashes ("/").
@@ -222,31 +224,149 @@ See `` `Given() ``.
 `define virtual_step_definition(e)
 ```
 
-Declares the step definition as virtual.
+Implements placeholders for the required interface methods suitable for abstract base classes.
 
-Declares the step definition as virtual.
+Use this macro for abstract base classes that implement the `step_definition_interface`.
+The implemented methods are minimal placeholders.
+A child class can easily extend such an abstract base class, but the child must re-implement the methods with its own `` `Given() ``, `` `When() ``, or `` `Then() `` macro.
+This macro does not register the class in the UVM resorce database, so it is not available for matching with Gherkin step text.
+The string argument `e` is included for parity with `` `Given() ``, `` `When() ``, and `` `Then() ``, but it is unused and ignored.
+
 
 ## `` `define step_parameter_get_args_begin ``
 ```sv
-`define step_parameter_get_args_begin(f=(get_step_static_attributes().get_expression()))
+`define step_parameter_get_args_begin(f=<expression>)
 ```
 
-Begins args.
+Begins a block to get arguments from the step text.
 
-Begins args.
-
-## `` `define step_parameter_get_arg_object ``
+Create a begin-end macro "sandwich" to extract argument values from the Gherkin step text, using a SystemVerilog format string as the template.
 ```sv
-`define step_parameter_get_arg_object(i)
+`step_parameter_get_args_begin()
+device_number = `step_parameter_get_next_arg_as(int)
+clock_name = `step_parameter_get_next_arg_as(string)
+clock_frequency = `step_parameter_get_next_arg_as(real)
+`step_parameter_get_args_end
 ```
+The macro's string argument `f` is the format string.
+It must be a SystemVerilog format string suitable for use with `$sscanf()`.
+If `f` is omitted, the macro uses the step definition's static expression by default.
+Override `f` if you want to use a expression different from the class' static expression.
+For example, if the class expression is a POSIX regular expression, you must call the macro with a SystemVerilog format string with conversion specifiers for the parameters.
+```sv
+class check_device_clock_frequency extends base_step_definition;
+    // Regular expression
+    `Then("/the device \d+ \S+ clock should be running at \S+ Hz/")
+    ...
+    virtual task pre_start();
+        // An equivalent SystemVerilog format string
+        `step_parameter_get_args_begin("the device %d %s clock should be running at %f Hz")
+        device_number = `step_parameter_get_next_arg_as(int)
+        clock_name = `step_parameter_get_next_arg_as(string)
+        clock_frequency = `step_parameter_get_next_arg_as(real)
+        `step_parameter_get_args_end
+    endtask
+```
+The begin macro must always have parentheses, even if `f` is omitted.
+The parameter macros won't work in the constructor.
+Use them in the `body()` or `pre_start()` task, or in methods called by those tasks.
 
-Arg macro.
-
-Arg macro.
 
 ## `` `define step_parameter_get_arg_as ``
 ```sv
 `define step_parameter_get_arg_as(i, t)
+```
+
+Extracts the value of the argument at the given index and convert it to the given type.
+
+Arguments are numbered according to their position in the format string, beginning with 0.
+This macro retrieves the parameter at the given index, integer `i`.
+Arguments in the Gherkin step text are strings.
+Use the second macro argument to convert the string to a value of type `t`, where `t` can be `int`, `real`, or `string`.
+`t` should be compatible with whatever local variable or expression you use it with.
+```sv
+class check_device_clock_frequency extends base_step_definition;
+    // Argument order is int, string, real
+    `Then("the device %d %s clock should be running at %f Hz")
+
+     protected int device_number;
+     protected string clock_name;
+     protected real clock_frequency;
+    ...
+    virtual task pre_start();
+        `step_parameter_get_args_begin()
+        // Get the arguments in reverse order
+        clock_frequency = `step_parameter_get_arg_as(2, real)
+        clock_name = `step_parameter_get_arg_as(1, string)
+        device_number = `step_parameter_get_arg_as(0, int)
+        `step_parameter_get_args_end
+    endtask
+```
+
+
+## `` `define step_parameter_get_next_arg_as ``
+```sv
+`define step_parameter_get_next_arg_as(t)
+```
+
+Extracts the value of the next argument and convert it to the given type.
+
+The macro keeps an internal counter that starts at 0, then increments each time the macro is called.
+The macro thus returns each argument in order.
+Repeated macro calls will eventually get every argument.
+
+Arguments in the Gherkin step text are strings.
+Use the second macro argument to convert the string to a value of type `t`, where `t` can be `int`, `real`, or `string`.
+`t` should be compatible with whatever local variable or expression you use it with.
+  ```sv
+class check_device_clock_frequency extends base_step_definition;
+    // Argument order is int, string, real
+    `Then("the device %d %s clock should be running at %f Hz")
+
+    protected int device_number;
+    protected string clock_name;
+    protected real clock_frequency;
+    ...
+    virtual task pre_start();
+        // Extract the arguments in the order they appear in the expression
+        `step_parameter_get_args_begin()
+        device_number = `step_parameter_get_next_arg_as(int)
+        clock_name = `step_parameter_get_next_arg_as(string)
+        clock_frequency = `step_parameter_get_next_arg_as(real)
+        `step_parameter_get_args_end
+    endtask
+
+
+## `` `define step_parameter_num_args ``
+```sv
+`define step_parameter_num_args
+```
+
+Returns the number of arguments in the format string.
+
+The number of arguments may be useful in for-loops, or other forms of introspection.
+  ```sv
+class check_device_clock_frequency extends base_step_definition;
+    `Then("the device %d %s clock should be running at %f Hz")
+
+    // Array of step_parameter_arg objects
+    bathtub_pkg::step_parameter_arg arg_values[3];
+    ...
+    virtual task pre_start();
+
+        // Extract the arguments with a for-loop
+        // `step_parameter_num_args returns 3
+        `step_parameter_get_args_begin()
+        for (int i = 0; i < `step_parameter_num_args; i++) begin
+            arg_values[i] = `step_parameter_get_arg_object(i)
+        end
+        `step_parameter_get_args_end
+    endtask
+
+
+## `` `define step_parameter_get_arg_object ``
+```sv
+`define step_parameter_get_arg_object(i)
 ```
 
 Arg macro.
@@ -262,30 +382,12 @@ Arg macro.
 
 Arg macro.
 
-## `` `define step_parameter_get_next_arg_as ``
-```sv
-`define step_parameter_get_next_arg_as(t)
-```
-
-Arg macro.
-
-Arg macro.
-
-## `` `define step_parameter_num_args ``
-```sv
-`define step_parameter_num_args
-```
-
-Arg macro.
-
-Arg macro.
-
 ## `` `define step_parameter_get_args_end ``
 ```sv
 `define step_parameter_get_args_end
 ```
 
-Arg macro.
+Ends a block tnat gets arguments from the step text.
 
 Arg macro.
 

@@ -80,7 +80,7 @@
   - 'class check_device_clock_frequency extends base_step_definition;'
   - '    // Regular expression'
   - '    `Then("/the device \d+ \S+ clock should be running at \S+ Hz/")'
-  - '...'
+  - '    ...'
   - '    virtual task pre_start();'
   - '        // An equivalent SystemVerilog format string'
   - '        `step_parameter_get_args_begin("the device %d %s clock should be running at %f Hz")'
@@ -99,6 +99,95 @@
   identifier: step_parameter_get_args_begin
   type: text_macro_definition
 - doc_string:
+  - Extracts the value of the argument at the given index and convert it to the given type.
+  - ''
+  - Arguments are numbered according to their position in the format string, beginning with 0.
+  - This macro retrieves the parameter at the given index, integer `i`.
+  - Arguments in the Gherkin step text are strings.
+  - Use the second macro argument to convert the string to a value of type `t`, where `t` can be `int`, `real`, or `string`.
+  - '`t` should be compatible with whatever local variable or expression you use it with.'
+  - '```sv'
+  - 'class check_device_clock_frequency extends base_step_definition;'
+  - '    // Argument order is int, string, real'
+  - '    `Then("the device %d %s clock should be running at %f Hz")'
+  - ''
+  - '     protected int device_number;'
+  - '     protected string clock_name;'
+  - '     protected real clock_frequency;'
+  - '    ...'
+  - '    virtual task pre_start();'
+  - '        `step_parameter_get_args_begin()'
+  - '        // Get the arguments in reverse order'
+  - '        clock_frequency = `step_parameter_get_arg_as(2, real)'
+  - '        clock_name = `step_parameter_get_arg_as(1, string)'
+  - '        device_number = `step_parameter_get_arg_as(0, int)'
+  - '        `step_parameter_get_args_end'
+  - '    endtask'
+  - '```'
+  - ''
+  element:
+  - '`define step_parameter_get_arg_as(i, t)'
+  identifier: step_parameter_get_arg_as
+  type: text_macro_definition
+- doc_string:
+  - Extracts the value of the next argument and convert it to the given type.
+  - ''
+  - The macro keeps an internal counter that starts at 0, then increments each time the macro is called.
+  - The macro thus returns each argument in order.
+  - Repeated macro calls will eventually get every argument.
+  - ''
+  - Arguments in the Gherkin step text are strings.
+  - Use the second macro argument to convert the string to a value of type `t`, where `t` can be `int`, `real`, or `string`.
+  - '`t` should be compatible with whatever local variable or expression you use it with.'
+  - '  ```sv'
+  - 'class check_device_clock_frequency extends base_step_definition;'
+  - '    // Argument order is int, string, real'
+  - '    `Then("the device %d %s clock should be running at %f Hz")'
+  - ''
+  - '    protected int device_number;'
+  - '    protected string clock_name;'
+  - '    protected real clock_frequency;'
+  - '    ...'
+  - '    virtual task pre_start();'
+  - '        // Extract the arguments in the order they appear in the expression'
+  - '        `step_parameter_get_args_begin()'
+  - '        device_number = `step_parameter_get_next_arg_as(int)'
+  - '        clock_name = `step_parameter_get_next_arg_as(string)'
+  - '        clock_frequency = `step_parameter_get_next_arg_as(real)'
+  - '        `step_parameter_get_args_end'
+  - '    endtask'
+  - ''
+  element:
+  - '`define step_parameter_get_next_arg_as(t)'
+  identifier: step_parameter_get_next_arg_as
+  type: text_macro_definition
+- doc_string:
+  - Returns the number of arguments in the format string.
+  - ''
+  - 'The number of arguments may be useful in for-loops, or other forms of introspection.'
+  - '  ```sv'
+  - 'class check_device_clock_frequency extends base_step_definition;'
+  - '    `Then("the device %d %s clock should be running at %f Hz")'
+  - ''
+  - '    // Array of step_parameter_arg objects'
+  - '    bathtub_pkg::step_parameter_arg arg_values[3];'
+  - '    ...'
+  - '    virtual task pre_start();'
+  - ''
+  - '        // Extract the arguments with a for-loop'
+  - '        // `step_parameter_num_args returns 3'
+  - '        `step_parameter_get_args_begin()'
+  - '        for (int i = 0; i < `step_parameter_num_args; i++) begin'
+  - '            arg_values[i] = `step_parameter_get_arg_object(i)'
+  - '        end'
+  - '        `step_parameter_get_args_end'
+  - '    endtask'
+  - ''
+  element:
+  - '`define step_parameter_num_args'
+  identifier: step_parameter_num_args
+  type: text_macro_definition
+- doc_string:
   - Arg macro.
   - ''
   - Arg macro.
@@ -111,32 +200,8 @@
   - ''
   - Arg macro.
   element:
-  - '`define step_parameter_get_arg_as(i, t)'
-  identifier: step_parameter_get_arg_as
-  type: text_macro_definition
-- doc_string:
-  - Arg macro.
-  - ''
-  - Arg macro.
-  element:
   - '`define step_parameter_get_next_arg_object'
   identifier: step_parameter_get_next_arg_object
-  type: text_macro_definition
-- doc_string:
-  - Arg macro.
-  - ''
-  - Arg macro.
-  element:
-  - '`define step_parameter_get_next_arg_as(t)'
-  identifier: step_parameter_get_next_arg_as
-  type: text_macro_definition
-- doc_string:
-  - Arg macro.
-  - ''
-  - Arg macro.
-  element:
-  - '`define step_parameter_num_args'
-  identifier: step_parameter_num_args
   type: text_macro_definition
 - doc_string:
   - Ends a block tnat gets arguments from the step text.
