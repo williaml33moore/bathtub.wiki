@@ -156,9 +156,9 @@ endclass
 			   		
 | Name | Description |
 | :--- | :---------- |
-| [`` `define Given ``](#define-given) | Given. |
-| [`` `define When ``](#define-when) | When. |
-| [`` `define Then ``](#define-then) | Then. |
+| [`` `define Given ``](#define-given) | Sets the keyword and expression, and implements required interface methods. |
+| [`` `define When ``](#define-when) | Sets the keyword and expression, and implements required interface methods. |
+| [`` `define Then ``](#define-then) | Sets the keyword and expression, and implements required interface methods. |
 | [`` `define virtual_step_definition ``](#define-virtual_step_definition) | Declares the step definition as virtual. |
 | [`` `define step_parameter_get_args_begin ``](#define-step_parameter_get_args_begin) | Begins args. |
 | [`` `define step_parameter_get_arg_object ``](#define-step_parameter_get_arg_object) | Arg macro. |
@@ -173,19 +173,38 @@ endclass
 `define Given(e)
 ```
 
-Given.
+Sets the keyword and expression, and implements required interface methods.
 
-Given.
+Sets the keyword for this step definition.
+This is the keyword returned by `step_definition_interface::get_step_definition_keyword()`.
+Sets the expression for this step definition to the string `e`.
+This is the expression returned by `step_definition_interface::get_step_definition_keyword()`.
+Expands into implementations of all the methods and supporting variables required by `step_definition_interface`.
+Every concrete step definition class needs to have a `` `Given() ``, `` `When() ``, or `` `Then() `` macro immediately after the class declaration.
+The choice of keyword, `Given`, `When`, or `Then` makes no functional difference.
+Choose whichever keyword expresses the semantics of the step.
 
+The expression `e` can be a SystemVerilog `$sscanf()`-style format string with conversion specifiers like `%d` or `%s`, or it could be a Posix regular expression surrounded by slashes ("/").
+
+Examples:
+```sv
+class check_device_clock_frequency extends base_step_definition;
+    // SystemVerilog format string
+    `Then("the device %d %s clock should be running at %f Hz")
+...
+class check_device_clock_frequency extends base_step_definition;
+    // Regular expression
+    `Then("/the device \d+ \S+ clock should be running at \S+ Hz/")
+```
 
 ## `` `define When ``
 ```sv
 `define When(e)
 ```
 
-When.
+Sets the keyword and expression, and implements required interface methods.
 
-When.
+See `` `Given() ``.
 
 
 ## `` `define Then ``
@@ -193,9 +212,9 @@ When.
 `define Then(e)
 ```
 
-Then.
+Sets the keyword and expression, and implements required interface methods.
 
-Then.
+See `` `Given() ``.
 
 
 ## `` `define virtual_step_definition ``
