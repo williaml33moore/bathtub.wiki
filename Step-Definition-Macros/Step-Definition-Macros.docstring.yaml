@@ -66,7 +66,7 @@
   - Create a begin-end macro "sandwich" to extract argument values from the Gherkin step text, using a SystemVerilog format string as the template.
   - '```sv'
   - '`step_parameter_get_args_begin()'
-  - 'device_number = `step_parameter_get_next_arg_as(int)''
+  - 'device_number = `step_parameter_get_next_arg_as(int)'
   - 'clock_name = `step_parameter_get_next_arg_as(string)'
   - 'clock_frequency = `step_parameter_get_next_arg_as(real)'
   - '`step_parameter_get_args_end'
