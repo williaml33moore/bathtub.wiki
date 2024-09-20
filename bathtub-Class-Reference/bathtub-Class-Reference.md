@@ -102,7 +102,7 @@ classDiagram
 
 ## `` new() ``
 ```sv
-function new(string name="bathtub", uvm_component parent);
+function new(string name="bathtub", uvm_component parent=null);
 ```
 
 Constructor.
