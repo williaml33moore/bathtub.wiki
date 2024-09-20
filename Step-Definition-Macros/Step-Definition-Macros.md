@@ -345,7 +345,7 @@ class check_device_clock_frequency extends base_step_definition;
 Returns the number of arguments in the format string.
 
 The number of arguments may be useful in for-loops, or other forms of introspection.
-  ```sv
+```sv
 class check_device_clock_frequency extends base_step_definition;
     `Then("the device %d %s clock should be running at %f Hz")
 
@@ -362,6 +362,7 @@ class check_device_clock_frequency extends base_step_definition;
         end
         `step_parameter_get_args_end
     endtask
+```
 
 
 ## `` `define step_parameter_get_arg_object ``
