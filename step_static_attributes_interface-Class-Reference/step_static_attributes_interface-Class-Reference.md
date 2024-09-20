@@ -36,7 +36,7 @@ pure virtual function step_keyword_t get_keyword();
 Gets the static step keyword.
 
 Retrieves the Gherkin keyword from the user's step definition class.
-It is a static property of the class, and is determined by the user's choice of macro: `` `Given() ``, `` `When() ``, or `` `Then() ``.
+It is a static property of the class, and is determined by the user's choice of macro: `` `Given``, `` `When()``, or `` `Then()``.
 This keyword is an enum of type `bathtub_pkg::step_keyword_t`, not a string.
 Possible values are `Given`, `When`, or `Then`.
        
@@ -49,7 +49,7 @@ pure virtual function string get_expression();
 Gets the static step definition expression.
 
 Retrieves the step definition expression from the user's step definition class.
-It is a static property of the class, and is the argument to the `` `Given ``, `` `When() ``, and `` `Then() `` macros.
+It is a static property of the class, and is the argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
 The expression could be a POSIX regular expression surrounded by slashes ("/"),
 or a SystemVerilog format specification with escape sequences like `%d` and `%s`.
 Taking the regular expression or format specification into account, the expression matches the run-time step text.
@@ -74,7 +74,7 @@ pure virtual function string get_regexp();
 Gets the static step definition regular expression.
 
 Retrieves the step definition regular expression from the user's step definition class.
-It is a static property of the class, and is derived from the step definition expression argument to the `` `Given() ``, `` `When() ``, and `` `Then() `` macros.
+It is a static property of the class, and is derived from the step definition expression argument to the `` `Given``, `` `When()``, and `` `Then()`` macros.
 If the expression is a POSIX regular expression surrounded by slashes ("/"),
 then the regular expression from `get_regexp()` is identical to the expression from `get_expression()`.
 If the expression is a SystemVerilog format specification with escape sequences like `%d` and `%s`,

@@ -26,14 +26,14 @@
 
 ## `` Class bathtub ``
 ```sv
-class bathtub extends uvm_report_object;
+class bathtub extends uvm_component;
 ```
 
 The simulation's entry point to Bathtub.
 
 The Bathtub class reads Gherkin feature files and runs them aginst the DUT.
 In your UVM test or some other component, instantiate a Bathtub object, configure it with a sequencer (perhaps a virtual sequencer from your UVM environment), then run it.
-Note that `bathtub` is a UVM object, not a `uvm_component`.
+Note that `bathtub` is a `uvm_component`.
 
 Typical usage:
 ```sv
@@ -42,7 +42,7 @@ class bathtub_test extends uvm_test;
 	uvm_env my_env;
 
     virtual function void build_phase(uvm_phase phase);
-        bathtub = bathtub_pkg::bathtub::type_id::create("bathtub");
+        bathtub = bathtub_pkg::bathtub::type_id::create("bathtub", this);
         super.build_phase(phase);
         ...
     endfunction
@@ -61,7 +61,7 @@ This sequence is the parent sequence of all sequences Bathtub creates, and provi
 It contains UVM pools of various types so all the child sequences down to the step definitions can share information.
 `current_test_sequence` also contains a reciprocal reference back to the Bathtub object, so child sequences have access to it as well.
 
-Bathtub extends class `uvm_report_object` and by default serves as its own report object for the messages it prints through `` `uvm_info() ``, `` `uvm_error() ``, etc.
+Bathtub is a subclass of `uvm_report_object` and by default serves as its own report object for the messages it prints through `` `uvm_info() ``, `` `uvm_error() ``, etc.
 The Bathtub object's verbosity can be set with simulator command line plusarg `+bathtub_verbosity=<verbosity>` independently of `+UVM_VERBOSITY=<verbosity>`.
 
 ```mermaid
@@ -102,7 +102,7 @@ classDiagram
 
 ## `` new() ``
 ```sv
-function new(string name = "bathtub");
+function new(string name="bathtub", uvm_component parent);
 ```
 
 Constructor.
