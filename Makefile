@@ -42,7 +42,12 @@ all : ${PAGES}
 %.docstring.md : %.docstring.yaml
 	perl scripts/gen_md.pl $< > $@
 
-${YAML_FILES} :
+# This YAML file is not generated from an svh source file.
+# Instead it is generated (copied) from a source YAML file.
+Step-Definition-Macros/Step-Definition-Macros.docstring.yaml : Step-Definition-Macros/Step-Definition-Macros.src.yaml
+	cp $< $@
+
+$(filter-out Step-Definition-Macros/Step-Definition-Macros.docstring.yaml, ${YAML_FILES}) :
 	perl scripts/get_doc_strings.pl $< > $@
 
 # Associate svh source files with docstring YAML files.
@@ -54,11 +59,6 @@ test_sequence_interface-Class-Reference/test_sequence_interface-Class-Reference.
 feature_sequence_interface-Class-Reference/feature_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/feature_sequence_interface.svh
 rule_sequence_interface-Class-Reference/rule_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/rule_sequence_interface.svh
 scenario_sequence_interface-Class-Reference/scenario_sequence_interface-Class-Reference.docstring.yaml : $(BATHTUB_VIP_DIR)/src/bathtub_pkg/scenario_sequence_interface.svh
-
-# This YAML file is not generated from an svh source file.
-# Instead it is generated (copied) from a source YAML file.
-Step-Definition-Macros/Step-Definition-Macros.docstring.yaml : Step-Definition-Macros/Step-Definition-Macros.src.yaml
-	cp $< $@
 
 clean :
 	rm -f \
