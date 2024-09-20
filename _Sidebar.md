@@ -1,6 +1,7 @@
 * [Home](Home)
   * [Getting Started](Getting-Started)
   * [Reference](Reference)
+    * [Bathtub Command-Line Plusarg Options](Bathtub-Plusargs)
     * [Bathtub Package](bathtub_pkg-Reference)
       * [`bathtub`](bathtub-Class-Reference)
       * [`step_definition_interface`](step_definition_interface-Class-Reference)
