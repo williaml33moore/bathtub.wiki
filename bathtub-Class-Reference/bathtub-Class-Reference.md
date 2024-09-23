@@ -27,7 +27,7 @@
 
 ## `` Class bathtub ``
 ```sv
-class bathtub extends uvm_component;
+class bathtub extends uvm_component implements bathtub_interface;
 ```
 
 The simulation's entry point to Bathtub.
@@ -170,7 +170,7 @@ The snippets can be used as the basis for actual step definitions.
 
 ## `` get_plusarg_opts() ``
 ```sv
-function plusarg_options get_plusarg_opts();
+virtual function plusarg_options get_plusarg_opts();
 ```
 
 Gets the plusarg options object.
@@ -180,7 +180,7 @@ The plusarg options object contains values passed as `+bathtub_*` plusargs on th
 
 ## `` get_feature_files() ``
 ```sv
-function strings_t get_feature_files();
+virtual function strings_t get_feature_files();
 ```
 
 Gets the list of feature files.
@@ -190,7 +190,7 @@ Gets the list of feature files.
 
 ## `` concat_feature_files() ``
 ```sv
-function void concat_feature_files(string files[$]);
+virtual function void concat_feature_files(string files[$]);
 ```
 
 Concatenates strings to the end of the internal list of feature files to run.
@@ -210,7 +210,7 @@ bathtub.run_test(phase);
 
 ## `` push_back_feature_file() ``
 ```sv
-function void push_back_feature_file(string file);
+virtual function void push_back_feature_file(string file);
 ```
 
 Pushes a single string to the end of the internal list of feature files to run.
@@ -226,7 +226,7 @@ bathtub.run_test(phase);
 
 ## `` set_report_object() ``
 ```sv
-function void set_report_object(uvm_report_object report_object);
+virtual function void set_report_object(uvm_report_object report_object);
 ```
 
 Sets the Bathtub object's report object.
@@ -242,7 +242,7 @@ bathtub.set_report_object(bathtub); // Back to self
 
 ## `` get_report_object() ``
 ```sv
-function uvm_report_object get_report_object();
+virtual function uvm_report_object get_report_object();
 ```
 
 Gets the Bathtub object's report object.
@@ -253,7 +253,7 @@ Use `get_report_object()` to get the current report object.
 
 ## `` get_sequencer() ``
 ```sv
-function uvm_sequencer_base get_sequencer();
+virtual function uvm_sequencer_base get_sequencer();
 ```
 
 Gets Bathtub's configured sequencer.
@@ -263,7 +263,7 @@ Returns the sequencer on which Bathtub will execute all its sequences, as set by
 
 ## `` get_sequence_priority() ``
 ```sv
-function int get_sequence_priority();
+virtual function int get_sequence_priority();
 ```
 
 Gets Bathtub's configured sequence priority.
@@ -273,7 +273,7 @@ Returns the sequence priority Bathtub starts all its sequences with, as set by `
 
 ## `` get_sequence_call_pre_post() ``
 ```sv
-function bit get_sequence_call_pre_post();
+virtual function bit get_sequence_call_pre_post();
 ```
 
 Gets Bathtub's configured `call_pre_post` value.
@@ -283,7 +283,7 @@ Returns the `call_pre_post` value Bathtub starts all its sequences with, as set 
 
 ## `` get_dry_run() ``
 ```sv
-function bit get_dry_run();
+virtual function bit get_dry_run();
 ```
 
 Gets Bathtub's dry-run status.
@@ -294,7 +294,7 @@ The `get_dry_run()` function returns the dry-run status: 1=dry-run; 0=run.
 
 ## `` get_starting_scenario_number() ``
 ```sv
-function int get_starting_scenario_number();
+virtual function int get_starting_scenario_number();
 ```
 
 Gets Bathtub's starting scenario number.
@@ -306,7 +306,7 @@ This is useful for narrowing the simulation down to scenarios of interest, for e
 
 ## `` get_stopping_scenario_number() ``
 ```sv
-function int get_stopping_scenario_number();
+virtual function int get_stopping_scenario_number();
 ```
 
 Gets Bathtub's stopping scenario number.
@@ -318,7 +318,7 @@ This is useful for narrowing the simulation down to scenarios of interest, for e
 
 ## `` get_include_tags() ``
 ```sv
-function strings_t get_include_tags();
+virtual function strings_t get_include_tags();
 ```
 
 Gets the list of Bathtub's include tags.
@@ -330,7 +330,7 @@ Only scenarios that have or inherit these tags will run.
 
 ## `` get_exclude_tags() ``
 ```sv
-function strings_t get_exclude_tags();
+virtual function strings_t get_exclude_tags();
 ```
 
 Gets the list of Bathtub's exclude tags.
@@ -342,7 +342,7 @@ Scenarios that have or inherit these tags will not run.
 
 ## `` concat_undefined_steps() ``
 ```sv
-function void concat_undefined_steps(gherkin_pkg::step steps[$]);
+virtual function void concat_undefined_steps(gherkin_pkg::step steps[$]);
 ```
 
 Adds steps to Bathtub's list of undefined steps.
@@ -355,7 +355,7 @@ This is for internal use.
 
 ## `` as_sequence() ``
 ```sv
-function uvm_sequence_base as_sequence();
+virtual function uvm_sequence_base as_sequence();
 ```
 
 Gets a sequence that can configure and run Bathtub.
