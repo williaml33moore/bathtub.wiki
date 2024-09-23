@@ -23,6 +23,7 @@
 | [`` get_include_tags() ``](#get_include_tags) | Gets the list of Bathtub's include tags. |
 | [`` get_exclude_tags() ``](#get_exclude_tags) | Gets the list of Bathtub's exclude tags. |
 | [`` concat_undefined_steps() ``](#concat_undefined_steps) | Adds steps to Bathtub's list of undefined steps. |
+| [`` as_sequence() ``](#as_sequence) | Gets a sequence that can configure and run Bathtub. |
 
 ## `` Class bathtub ``
 ```sv
@@ -350,5 +351,49 @@ As it runs, Bathtub maintains a list of feature file steps which do not have mat
 The Gherkin runner uses `concat_undefined_steps()` to add a queue of `gherkin_pkg::step` objects to the end of the list.
 Bathtub uses the list to produce snippets at the end of `run_test()`.
 This is for internal use.
+       
+
+## `` as_sequence() ``
+```sv
+function uvm_sequence_base as_sequence();
+```
+
+Gets a sequence that can configure and run Bathtub.
+
+The classic way to run Bathtub is with the `run_test()` method.
+This `as_sequence()` method presents an alternative way to run Bathtub.
+Given a `bathtub` instance, `as_sequence()` returns a `uvm_sequence` object.
+The user can start that sequence like any other sequence.
+The sequence automatically configures and runs Bathtub, so the user doesn't have to call `run_test()` or `configure()`.
+The Bathtub sequence may even be run implicitly by providing it as the default sequence instance (not type) to the user's sequencer.
+
+This example explicitly runs the Bathtub sequence with `start()`.
+```sv
+virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    bathtub = bathtub_pkg::bathtub::type_id::create("bathtub", this);
+    env = basic_env::type_id::create("env", this);
+endfunction
+
+virtual task main_phase(uvm_phase phase);
+    uvm_sequence_base bathtub_seq;
+
+    bathtub_seq = bathtub.as_sequence();
+    bathtub_seq.set_starting_phase(phase);
+    bathtub_seq.start(env.seqr);
+endtask
+```
+
+This example configures the sequencer so that the Bathtub sequence is the default sequence that runs implicitly.
+```sv
+virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    bathtub = bathtub_pkg::bathtub::type_id::create("bathtub", this);
+    env = basic_env::type_id::create("env", this);
+
+    uvm_config_db#(uvm_sequence_base)::set(this, "env.seqr.main_phase",
+        "default_sequence", bathtub.as_sequence());
+endfunction
+```
        
 
