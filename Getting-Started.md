@@ -318,13 +318,13 @@ Here are the same simulator commands without the environment variable.
 Note that these commands use `-F` for the options file whereas the earlier commands used `-f`.
 ```sh
 # Xcelium
-xrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+xrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
 
 # Questa
-qrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+qrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
 
 # VCS
-vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_dpi.cc -CFLAGS -DVCS -sverilog -F /path/to/installation/dir/bathtub/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_dpi.cc -CFLAGS -DVCS -sverilog -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
 ```
 ### VIP Setup Script
 There is one more way to acquire a Bathtub options file.

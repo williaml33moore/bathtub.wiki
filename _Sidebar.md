@@ -5,7 +5,7 @@
     * [Bathtub Package](bathtub_pkg-Reference)
       * [`bathtub`](bathtub-Class-Reference)
       * [`step_definition_interface`](step_definition_interface-Class-Reference)
-      * [`Step Definition Macros`](Step-Definition-Macros)
+      * [Step Definition Macros](Step-Definition-Macros)
       * [`step_attributes_interface`](step_attributes_interface-Class-Reference)
       * [`step_static_attributes_interface`](step_static_attributes_interface-Class-Reference)
       * [`test_sequence_interface`](test_sequence_interface-Class-Reference)
