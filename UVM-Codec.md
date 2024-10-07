@@ -146,7 +146,7 @@ classDiagram
     tb_env *-- vip_sequencer : tx_src
     tb_env *-- vip_agent : vip
     test o-- tb_env : env
-    vip_agent *-- vip_sequencer : vip_sequencer
+    vip_agent *-- vip_sequencer : sqr
     class vip_agent {
         +drv : vip_driver
         +tx_mon : vip_monitor
