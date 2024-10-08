@@ -267,6 +267,7 @@ classDiagram
         class tb_virtual_sequencer
         class tb_env
         class reg_dut
+        class codec_step_definition_rif
     }
     namespace bathtub_pkg {
         class bathtub
@@ -290,9 +291,10 @@ classDiagram
     style tb_virtual_sequencer fill:#0ff
     note for tb_virtual_sequencer "New virtual sequencer"
     bathtub_test *-- bathtub : bathtub
-    tb_virtual_sequencer o-- reg_dut : regmodel
-    tb_virtual_sequencer o-- vip_sequencer : tx_src
-    tb_virtual_sequencer o-- vip_sequencer : vip_sqr
+    tb_virtual_sequencer ..> reg_dut : regmodel()
+    tb_virtual_sequencer ..> vip_sequencer : tx_src()
+    tb_virtual_sequencer ..> vip_sequencer : vip_sqr()
+    tb_virtual_sequencer ..|> codec_step_definition_rif
 
     class tb_env {
         +vif : tb_ctl_vif
@@ -331,10 +333,21 @@ classDiagram
         class uvm_sequencer["uvm_sequencer#(REQ)"]
         class uvm_reg_block
     }
+    class codec_step_definition_rif {
+        <<interface>>
+        +regmodel()
+        +tx_src()
+        +vip_sqr()
+    }
+    class tb_virtual_sequencer {
+        #env : tb_env
+        +set_env(env) : void
+        +get_env() : tb_env
+    }
 ```
 
 This UML object diagram shows how the `tb_env` component instantiates all the concrete sequencers as children or grandchildren, and the virtual sequencer simply references them all.
-The register model has a reference to the APB sequencer and provides a useful UVM register-based interface to it, so the virtual sequencer contains a reference to the register model instead of the APB sequencer directly.
+The register model has a reference to the APB sequencer and provides a useful UVM register-based interface to it, so the virtual sequencer returns a reference to the register model instead of the APB sequencer directly.
 ```mermaid
 ---
 title: Object Diagram of the Virtual Sequencer Connections
