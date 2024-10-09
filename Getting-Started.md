@@ -163,3 +163,5 @@ The log file from UVM 1.1 or earlier would look like this:
 # UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(68) @ 0: reporter [step_attributes] argument:null
 ```
 Congratulations, Bathtub is installed correctly and is working!
+
+See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for [Bathtub options file](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#bathtub-options-file) choices available for your simulations.
