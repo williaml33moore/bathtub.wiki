@@ -25,7 +25,7 @@ mv bathtub-X.Y.Z /path/to/installation/dir
 ls /path/to/installation/dir/bathtub-X.Y.Z
 ```
 
-See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods of [downloading the release](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#download-the-release), and for instructions on [cloning the entire repository](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#clone-the-repository).
+See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods to [download the release](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#download-the-release), and for instructions to [clone the repository](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#clone-the-repository).
 
 Set up Your Environment
 =======================
@@ -40,7 +40,7 @@ setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub
 # sh/bash
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
 ```
-See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods of setting up the environment, such as running a Bathtub setup [shell script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#run-a-bathtub-setup-script) or [SystemVerilog script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#vip-setup-script).
+See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods of setting up the environment, including how to [run a Bathtub setup script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#run-a-bathtub-setup-script) or SystemVerilog [VIP setup script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#vip-setup-script).
 
 "Hello, World!"
 ===============
