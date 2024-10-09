@@ -13,7 +13,7 @@ curl --location --remote-name https://github.com/williaml33moore/bathtub/archive
 ```
 Curl requires the `--location` option because GitHub stores the files at a different location than the URL.
 
-Unpack the downloaded file with the appropriate tool.
+Unpack the downloaded file.
 ```sh
 tar xzvf vX.Y.Z.tar.gz
 ```
@@ -24,13 +24,8 @@ mkdir -p /path/to/installation/dir
 mv bathtub-X.Y.Z /path/to/installation/dir
 ls /path/to/installation/dir/bathtub-X.Y.Z
 ```
-It's a common practice to create symbolic links that point to the latest installed release so users' environments don't need to change each time a new release is installed.
-```
-ln -s /path/to/installation/dir/bathtub-X.Y.Z /path/to/installation/dir/bathtub-latest
-ln -s /path/to/installation/dir/bathtub-latest /path/to/installation/dir/bathtub
-```
 
-See the [Complete Setup Guide] for alternative methods of [downloading the release](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#download-the-release), and for instructions on [cloning the entire repository](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#clone-the-repository).
+See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods of [downloading the release](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#download-the-release), and for instructions on [cloning the entire repository](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#clone-the-repository).
 
 Set up Your Environment
 =======================
@@ -45,7 +40,7 @@ setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub
 # sh/bash
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
 ```
-See the [Complete Setup Guide] for alternative methods of setting up the environment, such as running a Bathtub setup [shell script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#run-a-bathtub-setup-script) or [SystemVerilog script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#vip-setup-script).
+See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for alternative methods of setting up the environment, such as running a Bathtub setup [shell script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#run-a-bathtub-setup-script) or [SystemVerilog script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#vip-setup-script).
 
 "Hello, World!"
 ===============
@@ -55,8 +50,12 @@ Your First Bathtub Testbench
 ----------------------------
 Create the following two plain text files, `hello_world.sv` and `hello_world.feature`, in a suitable workspace directory.
 You can copy the files from your Bathtub installation:
-* [$BATHTUB_VIP_DIR/examples/getting_started/hello_world.feature](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.feature)
-* [$BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.sv)
+```sh
+cd /path/to/my/work/dir
+cp $BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv .
+cp $BATHTUB_VIP_DIR/examples/getting_started/hello_world.feature .
+```
+[$BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.sv):
 ```sv
 // hello_world.sv
 
@@ -103,6 +102,7 @@ program hello_world();
 endprogram : hello_world
 ```
 
+[$BATHTUB_VIP_DIR/examples/getting_started/hello_world.feature](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.feature):
 ```gherkin
 # hello_world.feature
 Feature: Hello, World!
@@ -111,8 +111,6 @@ Feature: Hello, World!
         When I print 'Hello, World!'
         Then the test should pass
 ```
-Indentation in the feature file is customary, but not required or significant.
-Leading and trailing white space is ignored.
 
 Run the Simulation
 ------------------
@@ -122,8 +120,8 @@ The most prevalent options are:
 * [Siemens EDA Questa](https://eda.sw.siemens.com/en-US/ic/questa/simulation/advanced-simulator/)
 * [Synopsys VCS](https://www.synopsys.com/verification/simulation/vcs.html)
 
-Change to your workspace directory, where you created the two files `hello_world.sv` and `hello_world.feature`.
-Use the one of the following commands for your preferred simulator to run Bathtub with UVM.
+In your workspace directory, where you created the two files `hello_world.sv` and `hello_world.feature`,
+use the one of the following commands for your preferred simulator to run Bathtub with UVM.
 You may customize the command for your system, environment, and preferences.
 (The VCS command line is untested; it's a guess.)
 ```sh
@@ -178,65 +176,3 @@ The log file from UVM 1.1 or earlier would look like this:
 # UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(81) @ 0: reporter [static_step_object] step_obj_name:echo_step
 ```
 Congratulations, Bathtub is installed correctly and is working!
-
-Bathtub Options File
---------------------
-You ran your simulation with the Bathtub options file `bathtub_vip.f`.
-It specifies search directories for included files and paths to the Bathtub source code packages.
-The options file is available in a few different ways.
-
-There are two equivalent versions of the options file in the installation directory:
-
-| File | Description |
-| --- | --- |
-| [`$BATHTUB_VIP_DIR/src/bathtub_vip.f`](https://github.com/williaml33moore/bathtub/blob/main/src/bathtub_vip.f) | Specifies absolute paths by means of the `$BATHTUB_VIP_DIR` environment variable. This file is suitable for use with the simulators' `-f <file>` command line option (lowercase `-f`). |
-| [`$BATHTUB_VIP_DIR/src/bathtub_vip_rel.f`](https://github.com/williaml33moore/bathtub/blob/main/src/bathtub_vip_rel.f) | Specifies relative paths, relative to `bathtub_vip_rel.f` itself. This file is suitable for use with the simulators' `-F <file>` command line option (uppercase `-F`). |
-
-The motivation behind having two versions is that the absolute path version requires that `$BATHTUB_VIP_DIR` be defined, whereas the relative path version does not, and works fine without it.
-There may be situations where you do not have the environment variable defined, or you do have it defined but want to use a different installation of Bathtub without having to redefine the variable.
-
-Here are the same simulator commands without the environment variable.
-Note that these commands use `-F` for the options file whereas the earlier commands used `-f`.
-```sh
-# Xcelium
-xrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
-
-# Questa
-qrun -uvm -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
-
-# VCS
-vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_dpi.cc -CFLAGS -DVCS -sverilog -F /path/to/installation/dir/bathtub/src/bathtub_vip_rel.f hello_world.sv +bathtub_features=hello_world.feature
-```
-### VIP Setup Script
-There is one more way to acquire a Bathtub options file.
-The installation directory contains a SystemVerilog program called [`vip_setup.sv`](https://github.com/williaml33moore/bathtub/blob/main/vip_setup.sv) that outputs a `bathtub_vip.f` options file in your current working directory.
-You run the program in any directory to "bless" it in preparation for Bathtub simulations.
-
-The program also generates local copies of the `bathtub_vip.csh` and `bathtub_vip.sh` environment setup scripts.
-If you didn't set your environment variable before, you can do so now by running one of these local scripts.
-```sh
-# Create a new working directory
-mkdir -p my/new/work/dir
-cd my/new/work/dir
-
-# Run the setup program with Xcelium/Questa/VCS
-xrun /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
-# or
-qrun /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
-# or
-vcs -R /path/to/installation/dir/bathtub/vip-spec.sv /path/to/installation/dir/bathtub/vip_setup.sv
-
-# Run a Bathtub simulation with the newly created options file, "./bathtub_vip.f"
-xrun -uvm -f ./bathtub_vip.f # <additional files and options...>
-# or
-qrun -uvm -f ./bathtub_vip.f # <additional files and options...>
-# or
-vcs -R -f ./bathtub_vip.f # <additional files and options...>
-
-# Run one of the newly created environment setup scripts.
-source ./bathtub_vip.csh
-# or
-source ./bathtub_vip.sh
-
-echo $BATHTUB_VIP_DIR
-```
