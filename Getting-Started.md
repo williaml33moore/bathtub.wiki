@@ -3,109 +3,18 @@ This page describes the steps to get up and running with your first Bathtub simu
 2. Set up your Environment
 3. "Hello, World!"
 
-The theme here is [TMTOWTDI](https://en.wiktionary.org/wiki/TMTOWTDI).
-Use this flowchart to navigate the process with its many options.
-```mermaid
----
-title: Getting Started
----
-flowchart
-    start([Start]) --> create_install_dir
-
-    create_install_dir["Create install dir"] --> release_or_repo
-
-    release_or_repo{"Release
-    or repository?"}
-
-    release_or_repo -- release --> download_release["Download release"] --> zip_tar[[.zip/.tar.gz]] --> unzip_to_install_dir["Unpack into install dir"] --> define_env_var
-    release_or_repo -- repository -->clone_repo["Clone repository to install dir"] --> define_env_var
-    
-    define_env_var{"Define environment
-    variable?"}
-
-    define_env_var -- yes --> env_setup
-    define_env_var -- no --> create_wd
-
-    env_setup{"Manually or
-    with setup script?"}
-
-    env_setup -- manually --> env_setup_manual_sh
-    env_setup -- script --> env_setup_script_sh
-
-    env_setup_manual_sh[[csh/sh]] --> env_setup_manual
-    env_setup_manual["Define environment variable"]
-    env_setup_manual --> create_wd
-
-    env_setup_script_sh[[csh/sh]] --> env_setup_script
-    env_setup_script["Run install dir setup script"]
-    env_setup_script --> create_wd
-
-    create_wd["Create working dir"]
-    create_wd --> cp1
-
-    cp1["Copy 'Hello, World!' files"]
-    cp1 --> run_vip_setup
-
-    run_vip_setup{"Run setup program
-    in working dir?"}
-    run_vip_setup -- yes --> run_vip_setup_sim[[Xcelium/Questa/VCS]] --> run_vip_setup_here["Run install dir's setup program
-to prepare working dir"] --> env_setup_script_sh2[[csh/sh]] --> opt_run_setup["Optionally run local setup script"] --> sim_local
-    run_vip_setup -- no --> abs_or_rel
-
-    sim_local[[Xcelium/Questa/VCS]] --> run_local
-    run_local["Run 'Hello, World!' with
-local options file"]
-    run_local --> finish
-
-    abs_or_rel{"Use options file with
-    absolute or relative paths?"}
-    
-    abs_or_rel -- absolute --> sim_abs
-    abs_or_rel -- relative --> sim_rel
-
-    sim_abs[[Xcelium/Questa/VCS]] --> run_abs
-    run_abs["Run 'Hello, World!' with
-installed absolute path options file"]
-    run_abs --> finish
-
-    sim_rel[[Xcelium/Questa/VCS]] --> run_rel
-    run_rel["Run 'Hello, World!' with
-installed relative path options file"]
-    run_rel --> finish
-
-
-    finish([Finish])
-```
 Download and Install Bathtub
 ============================
-There are two ways to download and install Bathtub: download a release or clone the Git repository.
-
-A release is a stable snapshot of the repository at a particular point in time.
-In contrast, the repository contains the entire history of the project, and will continue to evolve.
-Also, the repository contains every file associated with the project, whereas the release is a curated subset.
-
-The release is the recommended choice if you want to _use_ Bathtub.
-The repository is the better choice if you want to _develop_ Bathtub.
-
-You could use both methods.
-For example, you could install the release in a central location for an entire team to use, and clone a Git repository in a personal space for your own use.
-
-Download the Release
---------------------
 View the available releases at <https://github.com/williaml33moore/bathtub/releases>.
-Download the latest zip or tarball (tar.gz) from the Assets section to a suitable download directory.
+Download the latest tarball (tar.gz) from the Assets section to a suitable download directory.
 You can use a web browser to download the file, or a command line tool like curl.
 ```sh
-curl --location --remote-name https://github.com/williaml33moore/bathtub/archive/refs/tags/vX.Y.Z.zip
-# or
 curl --location --remote-name https://github.com/williaml33moore/bathtub/archive/refs/tags/vX.Y.Z.tar.gz
 ```
 Curl requires the `--location` option because GitHub stores the files at a different location than the URL.
 
 Unpack the downloaded file with the appropriate tool.
 ```sh
-unzip vX.Y.Z.zip
-# or
 tar xzvf vX.Y.Z.tar.gz
 ```
 The resulting directory `bathtub-X.Y.Z` is your Bathtub VIP directory.
@@ -120,31 +29,13 @@ It's a common practice to create symbolic links that point to the latest install
 ln -s /path/to/installation/dir/bathtub-X.Y.Z /path/to/installation/dir/bathtub-latest
 ln -s /path/to/installation/dir/bathtub-latest /path/to/installation/dir/bathtub
 ```
- 
-Clone the Repository
---------------------
-Create an empty Bathtub VIP directory in your installation location.
-This could be a central location that your entire team can share, or a personal workspace for your own use.
-You can give your new directory any name, e.g., `bathtub`.
-Clone the repository into your new directory.
-```sh
-mkdir -p /path/to/installation/dir/bathtub
-git clone https://github.com/williaml33moore/bathtub.git /path/to/installation/dir/bathtub
-```
+
+See the [Complete Setup Guide] for alternative methods of [downloading the release](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#download-the-release), and for instructions on [cloning the entire repository](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#clone-the-repository).
+
 Set up Your Environment
 =======================
-We recommend you define an environment variable called `BATHTUB_VIP_DIR` and set it to the absolute path to your bathtub installation directory.
-The Bathtub source code doesn't strictly require the environment variable, but some of the included scripts do, and the documentation assumes you have it set.
-Without the environment variable, you'll need to provide explicit paths.
+Define an environment variable called `BATHTUB_VIP_DIR` and set it to the absolute path to your bathtub installation directory.
 
-
-By definition, you need to define the environment variable every time you start a new shell.
-We recommend setting it in some type of project initialization script.
-You can set the environment variable yourself manually, or you can use the setup scripts provided with Bathtub.
-
-Set BATHTUB_VIP_DIR Manually
-----------------------------
-The syntax varies whether you are using the csh/tcsh family of shells, or the sh/bash family.
 ```sh
 # csh/tcsh
 setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub
@@ -154,18 +45,8 @@ setenv BATHTUB_VIP_DIR /path/to/installation/dir/bathtub
 # sh/bash
 export BATHTUB_VIP_DIR=/path/to/installation/dir/bathtub
 ```
-Run a Bathtub Setup Script
---------------------------
-The Bathtub directory contains simple setup scripts you can use to set up your environment: [`bathtub_vip.csh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.csh) and [`bathtub_vip.sh`](https://github.com/williaml33moore/bathtub/blob/pages/bathtub_vip.sh).
-```
-cd /path/to/installation/dir/bathtub
+See the [Complete Setup Guide] for alternative methods of setting up the environment, such as running a Bathtub setup [shell script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#run-a-bathtub-setup-script) or [SystemVerilog script](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#vip-setup-script).
 
-source ./bathtub_vip.csh
-# or
-source ./bathtub_vip.sh
-
-echo $BATHTUB_VIP_DIR
-```
 "Hello, World!"
 ===============
 Run a simple simulation to ensure that Bathtub is functional.
