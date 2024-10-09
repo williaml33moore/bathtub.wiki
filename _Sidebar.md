@@ -1,6 +1,9 @@
-* [Home](Home)
+* [Home](Home) | [Docs](Docs)
   * [Getting Started](Getting-Started)
     * [Complete Setup Guide](Complete-Setup-Guide)
+  * [Examples](Examples)
+    * [alu_division](alu_division)
+    * [UVM Codec](UVM-Codec)
   * [Reference](Reference)
     * [Bathtub Command-Line Plusargs](Bathtub-Plusargs)
     * [Bathtub Package](bathtub_pkg-Reference)
@@ -13,7 +16,4 @@
       * [`feature_sequence_interface`](feature_sequence_interface-Class-Reference)
       * [`rule_sequence_interface`](rule_sequence_interface-Class-Reference)
       * [`scenario_sequence_interface`](scenario_sequence_interface-Class-Reference)
-  * [Examples](Examples)
-    * [alu_division](alu_division)
-    * [UVM Codec](UVM-Codec)
 
