@@ -1,5 +1,6 @@
 * [Home](Home)
   * [Getting Started](Getting-Started)
+    * [Complete Setup Guide](Complete-Setup-Guide)
   * [Reference](Reference)
     * [Bathtub Command-Line Plusargs](Bathtub-Plusargs)
     * [Bathtub Package](bathtub_pkg-Reference)
