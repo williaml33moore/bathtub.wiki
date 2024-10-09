@@ -242,7 +242,7 @@ The most prevalent options are:
 * [Synopsys VCS](https://www.synopsys.com/verification/simulation/vcs.html)
 
 Change to your workspace directory, where you created the two files `hello_world.sv` and `hello_world.feature`.
-Use the one of the following commands for your preferred simulator to run Bathtub with UVM.
+Use one of the following commands for your preferred simulator to run Bathtub with UVM.
 You may customize the command for your system, environment, and preferences.
 (The VCS command line is untested; it's a guess.)
 ```sh
@@ -270,17 +270,6 @@ UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(65) @ 0: reporter [step_attrib
  +  argument         object                                -     <null>                 
  +--------------------------------------------------------------------------------------
  +
-UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(77) @ 0: reporter [static_step_object] 
- +------------------------------------------------------------------------
- +Name               Type                                  Size  Value    
- +------------------------------------------------------------------------
- +element_container  uvm_report_message_element_container  -     @2255    
- +  keyword          string                                5     Given    
- +  expression       string                                2     .*       
- +  regexp           string                                6     /^.*$/   
- +  step_obj_name    string                                9     echo_step
- +------------------------------------------------------------------------
- +
 ```
 The log file from UVM 1.1 or earlier would look like this:
 ```
@@ -290,11 +279,6 @@ The log file from UVM 1.1 or earlier would look like this:
 # UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(66) @ 0: reporter [step_attributes] runtime_keyword:When
 # UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(67) @ 0: reporter [step_attributes] text:I print 'Hello, World!'
 # UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(68) @ 0: reporter [step_attributes] argument:null
-# UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(77) @ 0: reporter [static_step_object] 
-# UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(78) @ 0: reporter [static_step_object] keyword:Given
-# UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(79) @ 0: reporter [static_step_object] expression:.*
-# UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(80) @ 0: reporter [static_step_object] regexp:/^.*$/
-# UVM_INFO bathtub/src/bathtub_pkg/step_nature.svh(81) @ 0: reporter [static_step_object] step_obj_name:echo_step
 ```
 Congratulations, Bathtub is installed correctly and is working!
 
