@@ -5,7 +5,7 @@ Still, it's a useful introduction to the anatomy of the creature.
 
 See the [Getting Started](Getting-Started) page for instructions on how to run this example.
 
-# hello_world.feature
+# `hello_world.feature`
 The first file is [`$BATHTUB_VIP_DIR/examples/getting_started/hello_world.feature`](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.feature):
 ```gherkin
 # hello_world.feature
@@ -75,7 +75,7 @@ If the "`Then`" fails, the test should fail.
 Our "Hello, World!" example is not self-checking.
 We'll have to check the log file manually.
 
-# hello_world.sv
+# `hello_world.sv`
 The second file is [$BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.sv):
 ```sv
 // hello_world.sv
@@ -125,15 +125,42 @@ endprogram : hello_world
 It represents an incredibly small UVM testbench.
 So small, in fact, that there is no DUT.
 
-It is wrapped in a SystemVerilog `program`, `hello_world`, which is playing the role of the testbench top module, which would normally instantiate the UVM test and DUT.
+## Program `hello_world`
+The code is contained in a SystemVerilog `program`, `hello_world`, which is playing the role of the testbench top module, which would normally instantiate the UVM test and DUT.
 Our program has no DUT, but it does define a UVM test, `bathtub_test`.
 
+At the bottom of the file, `hello_world` calls the global UVM function `run_test()` and gives it a hard-coded test name, "`bathtub_test`", described below.
+In this small example, we can hard-code the test name because there is only one test.
+A typical UVM testbench contains many tests, and the user selects one with the command-line plusarg `+UVM_TESTNAME=<test name>`.
+A Bathtub-enabled testbench works the same way.
+The expectation is that you have one Bathtub test which is simply one among many "normal" tests, and you select that Bathtub test with plusarg `+UVM_TESTNAME=bathtub_test`.
+
+Note that all the Bathtub functionality in `hello_world` is contained inside `bathtub_test`.
+We could easily have a second test called `normal_test` with no mention of Bathtub, and run either one at will.
+```sv
+    class normal_test extends uvm_test;
+
+        `uvm_component_utils(normal_test )
+
+        function new(string name, uvm_component parent);
+            super.new(name, parent);
+        endfunction : new
+        
+        virtual task run_phase(uvm_phase phase);
+            `uvm_info("normal", "Hello, World!", UVM_NONE)
+        endtask : run_phase
+    endclass : normal_test 
+```
+The intent is that one testbench can support both your normal and your Bathtub tests.
+ 
+## Test Class `bathtub_test`
 Typically a UVM test instantiates a UVM environment, connects it to the DUT, and launches sequences on it.
 A Bathtub test is very similar, but instead of launching sequences, it instantiates a Bathtub object and "runs" that.
 The Bathtub object reads and parses the feature file and uses that to run sequences on the DUT.
 
 Our Bathtub test very simply instantiates a Bathtub object in the constructor `new()`, then runs it in `run_phase()` with a call to `bathtub.run_test()`.
 
+## Step Definition Sequence Class `echo_step`
 When Bathtub executes the feature file, it needs to know what to do for each `Given`-`When`-`Then` step.
 You must provide a UVM sequence class that covers every step.
 These sequence classes are known as step definitions, because they define the action for each Gherkin step.
