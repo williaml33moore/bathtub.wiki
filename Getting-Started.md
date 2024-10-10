@@ -165,3 +165,7 @@ The log file from UVM 1.1 or earlier would look like this:
 Congratulations, Bathtub is installed correctly and is working!
 
 See the [Complete Setup Guide](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide) for [Bathtub options file](https://github.com/williaml33moore/bathtub/wiki/Complete-Setup-Guide#bathtub-options-file) choices available for your simulations.
+
+Next Steps
+==========
+Check out ["Hello, World!"](Hello-World) for a tour of our simple example.
