@@ -198,3 +198,42 @@ Bathtub provides several plusargs that control how it runs.
 This one tells Bathtub which feature file to read.
 This `hello_world.feature` file is in the same directory as the simulation, so all we need is the filename.
 If the file were in a different directory, we would need to provide a fully qualified absolute or relative hierarchical pathname.
+
+# Results
+Since our simple test is not self-checking, we must examine the log file.
+By default Bathtub emits several messages containing the tag "bathtub" to the log file.
+Bathtub logs the name of the feature files it reads, and a dump of the parsed feature files in the form of a recursive UVM object tree.
+Then, when Bathtub starts running the feature file, it prints out each Gherkin line as it goes: `Feature:`, `Scenario:`, `Given`, `When`, `Then`.
+This is a nice benefit of a Gherkin's granularity; a Bathtub test is self-documenting.
+You can always tell where it is and what it's doing.
+
+For each step, our catch-all step definition dumps the step's attributes.
+
+With UVM 1.2 and later, Bathtub takes advantage of the UVM message printing facility for dumping step attributes.
+Here's a typical excerpt from the log file. Yours may differ slightly.
+```
+UVM_INFO bathtub/src/bathtub_pkg/gherkin_document_runner/gherkin_document_runner.svh(605) @ 0: bathtub [runner] When 
+I print 'Hello, World!'
+UVM_INFO bathtub/src/bathtub_pkg/gherkin_document_runner/gherkin_document_runner.svh(189) @ 0: bathtub [bathtub_pkg::
+gherkin_document_runner.start_step] When I print 'Hello, World!'
+UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(89) @ 0: reporter [step_attributes] 
+ +--------------------------------------------------------------------------------------
+ +Name               Type                                  Size  Value                  
+ +--------------------------------------------------------------------------------------
+ +element_container  uvm_report_message_element_container  -     @2331                  
+ +  step             step                                  -     @2171                  
+ +    keyword        string                                4     When                   
+ +    text           string                                23    I print 'Hello, World!'
+ +    argument       object                                -     <null>                 
+ +--------------------------------------------------------------------------------------
+ +
+```
+The log file from UVM 1.1 has much the same information, but simpler formatting:
+```
+# UVM_INFO bathtub/src/bathtub_pkg/gherkin_document_runner/gherkin_document_runner.svh(597) @ 0: bathtub [runner] When I print 'Hello, World!'
+# UVM_INFO bathtub/src/bathtub_pkg/gherkin_document_runner/gherkin_document_runner.svh(181) @ 0: bathtub [bathtub_pkg.gherkin_document_runner.start_step] When I print 'Hello, World!'
+# UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(65) @ 0: reporter [step_attributes] 
+# UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(66) @ 0: reporter [step_attributes] runtime_keyword:When
+# UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(67) @ 0: reporter [step_attributes] text:I print 'Hello, World!'
+# UVM_INFO bathtub/src/bathtub_pkg/step_nurture.svh(68) @ 0: reporter [step_attributes] argument:null
+```
