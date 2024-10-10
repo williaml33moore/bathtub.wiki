@@ -156,3 +156,45 @@ Step definition `body()` tasks can start sub-sequences or sequence items on sequ
 When Bathtub launches your step definition, Bathtub configures it with a number of attributes, such as the original step text from the feature file.
 Since our `echo_step` step definition matches every step, all the body task does is call `get_step_attribute().print_attributes()` to print all the attributes to the log file.
 This is effectively our "Hello, World!"
+
+For simplicity, we put our top "`hello_world`" program, UVM test, and step definition all in one file.
+Naturally, the best practice for a UVM test environment is to partition modules and classes into as many files as makes sense.
+
+# Run the Simulation
+These are the commands to run our simulation.
+```sh
+# Xcelium
+xrun -uvm -f $BATHTUB_VIP_DIR/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+
+# Questa
+qrun -uvm -f $BATHTUB_VIP_DIR/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+
+# VCS
+vcs -R -full64 +incdir+$UVM_HOME/src $UVM_HOME/src/uvm.sv $UVM_HOME/src/dpi/uvm_dpi.cc -CFLAGS -DVCS -sverilog -f $BATHTUB_VIP_DIR/src/bathtub_vip.f hello_world.sv +bathtub_features=hello_world.feature
+```
+The Xcelium and Questa commands are very similar, so let's examine them argument-by-argument.
+```sh
+xrun/qrun
+```
+These are the executables for Xcelium and Questa, respectively.
+```sh
+-uvm
+```
+Bathtub requires UVM, so provide the simulator option which enables it.
+```sh
+-f $BATHTUB_VIP_DIR/src/bathtub_vip.f
+```
+Bathtub includes a simulator options file, `bathtub_vip.f`, which contains Bathtub's include directories and source code packages.
+Put this argument before all your Bathtub user code which depends on Bathtub so that your code can compile.
+```sh
+hello_world.sv
+```
+Read our all-in-one UVM test environment source code files.
+If we had several source files, we would put them all here.
+```sh
++bathtub_features=hello_world.feature
+```
+Bathtub provides several plusargs that control how it runs.
+This one tells Bathtub which feature file to read.
+This `hello_world.feature` file is in the same directory as the simulation, so all we need is the filename.
+If the file were in a different directory, we would need to provide a fully qualified absolute or relative hierarchical pathname.
