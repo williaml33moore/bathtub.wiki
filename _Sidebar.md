@@ -2,6 +2,7 @@
   * [Getting Started](Getting-Started)
     * [Complete Setup Guide](Complete-Setup-Guide)
   * [Examples](Examples)
+    * ["Hello, World!"](Hello-World)
     * [alu_division](alu_division)
     * [UVM Codec](UVM-Codec)
   * [Reference](Reference)
