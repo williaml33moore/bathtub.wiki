@@ -74,3 +74,85 @@ In a real scenario, "`Then`" steps would be hard, verifiable checks.
 If the "`Then`" fails, the test should fail.
 Our "Hello, World!" example is not self-checking.
 We'll have to check the log file manually.
+
+# hello_world.sv
+The second file is [$BATHTUB_VIP_DIR/examples/getting_started/hello_world.sv](https://github.com/williaml33moore/bathtub/blob/pages/examples/getting_started/hello_world.sv):
+```sv
+// hello_world.sv
+
+`timescale 1s/1ms
+`include "uvm_macros.svh"
+`include "bathtub_macros.sv"
+
+program hello_world();
+
+    import uvm_pkg::*;
+    
+    class echo_step extends uvm_sequence implements bathtub_pkg::step_definition_interface;
+        `Given(".*")
+
+        `uvm_object_utils(echo_step)
+
+        function new (string name="echo_step");
+            super.new(name);
+        endfunction : new
+
+        virtual task body();
+            get_step_attributes().print_attributes(UVM_NONE);
+        endtask : body
+    endclass : echo_step
+
+
+    class bathtub_test extends uvm_test;
+        bathtub_pkg::bathtub bathtub;
+
+        `uvm_component_utils(bathtub_test)
+
+        function new(string name, uvm_component parent);
+            super.new(name, parent);
+            bathtub = new();
+        endfunction : new
+        
+        virtual task run_phase(uvm_phase phase);
+            bathtub.run_test(phase);
+        endtask : run_phase
+    endclass : bathtub_test
+    
+    initial run_test("bathtub_test");
+    
+endprogram : hello_world
+```
+It represents an incredibly small UVM testbench.
+So small, in fact, that there is no DUT.
+
+It is wrapped in a SystemVerilog `program`, `hello_world`, which is playing the role of the testbench top module, which would normally instantiate the UVM test and DUT.
+Our program has no DUT, but it does define a UVM test, `bathtub_test`.
+
+Typically a UVM test instantiates a UVM environment, connects it to the DUT, and launches sequences on it.
+A Bathtub test is very similar, but instead of launching sequences, it instantiates a Bathtub object and "runs" that.
+The Bathtub object reads and parses the feature file and uses that to run sequences on the DUT.
+
+Our Bathtub test very simply instantiates a Bathtub object in the constructor `new()`, then runs it in `run_phase()` with a call to `bathtub.run_test()`.
+
+When Bathtub executes the feature file, it needs to know what to do for each `Given`-`When`-`Then` step.
+You must provide a UVM sequence class that covers every step.
+These sequence classes are known as step definitions, because they define the action for each Gherkin step.
+There doesn't have to be a one-to-one correspondence between Gherkin steps and step definitions; in can be one-to-many in that one step definition can cover multiple steps.
+That's what we have done here.
+We define one step definition, class `echo_step`, which covers all the steps.
+
+A Bathtub step definition must satisfy three criteria:
+1. It must be a UVM sequence, i.e., be a direct or indirect descendent of `uvm_sequence_base`.
+2. It must implement interface class `bathtub_pkg::step_definition_interface`.
+3. It must provide implementations for all the virtual methods in `step_definition_interface`.
+   The easiest way to do that is to contain a Bathtub step definition macro, `` `Given()``, `` `When()``, or `` `Then()``.
+
+As you can see, our `echo_step` meets all three requirements.
+The `` `Given()`` macro's argument is a POSIX regular expression which indicates which Gherkin steps it will cover.
+Since the regular expression, "`.*`", matches every string, this one step definition will be called for every step.
+
+Like all UVM sequences, step definitions have `body()` tasks that perform the step's actions.
+Step definition `body()` tasks can start sub-sequences or sequence items on sequences, check results with immediate assertions, or perform pretty much any procedural operations.
+When Bathtub launches your step definition, Bathtub configures it with a number of attributes, such as the original step text from the feature file.
+Since our `echo_step` step definition matches every step, all the body task does is call `get_step_attribute().print_attributes()` to print all the attributes to the log file.
+This is effectively our "Hello, World!"
