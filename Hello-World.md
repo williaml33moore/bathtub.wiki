@@ -140,7 +140,7 @@ We could easily have a second test called `normal_test` with no mention of Batht
 ```sv
     class normal_test extends uvm_test;
 
-        `uvm_component_utils(normal_test )
+        `uvm_component_utils(normal_test)
 
         function new(string name, uvm_component parent);
             super.new(name, parent);
@@ -151,7 +151,7 @@ We could easily have a second test called `normal_test` with no mention of Batht
         endtask : run_phase
     endclass : normal_test 
 ```
-The intent is that one testbench can support both your normal and your Bathtub tests.
+One testbench can support both your normal and your Bathtub tests.
  
 ## Test Class `bathtub_test`
 Typically a UVM test instantiates a UVM environment, connects it to the DUT, and launches sequences on it.
@@ -160,6 +160,34 @@ The Bathtub object reads and parses the feature file and uses that to run sequen
 
 Our Bathtub test very simply instantiates a Bathtub object in the constructor `new()`, then runs it in `run_phase()` with a call to `bathtub.run_test()`.
 
+A Bathtub test is meant to fit in with all your other normal tests.
+Our `bathtub_test` class directly extends `uvm_test`, but if you have an abstract or concrete test base class that all your other tests extend, and which provides useful shared members and methods, your Bathtub test could extend that base class as well.
+This class diagram shows a family of tests, two normal and one Bathtub test, that descend from a common user base class.
+```mermaid
+---
+title: Family of Tests
+---
+classDiagram
+    class uvm_test {
+    }
+    class language_base_test {
+        -language
+        +set_language()
+        +get_language()
+    }
+    class english_test {
+    }
+    class french_test {
+    }
+    class bathtub_test {
+        #bathtub
+    }
+
+    language_base_test --|> uvm_test
+    english_test --|> language_base_test
+    french_test --|> language_base_test
+    bathtub_test --|> language_base_test
+```
 ## Step Definition Sequence Class `echo_step`
 When Bathtub executes the feature file, it needs to know what to do for each `Given`-`When`-`Then` step.
 You must provide a UVM sequence class that covers every step.
