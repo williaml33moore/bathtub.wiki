@@ -207,7 +207,7 @@ The `` `Given()`` macro's argument is a POSIX regular expression which indicates
 Since the regular expression, "`.*`", matches every string, this one step definition will be called for every step.
 
 Like all UVM sequences, step definitions have `body()` tasks that perform the step's actions.
-Step definition `body()` tasks can start sub-sequences or sequence items on sequences, check results with immediate assertions, or perform pretty much any procedural operations.
+Step definition `body()` tasks can start sub-sequences or sequence items on sequencers, check results with immediate assertions, or perform pretty much any procedural operations.
 When Bathtub launches your step definition, Bathtub configures it with a number of attributes, such as the original step text from the feature file.
 Since our `echo_step` step definition matches every step, all the body task does is call `get_step_attribute().print_attributes()` to print all the attributes to the log file.
 This is effectively our "Hello, World!"
