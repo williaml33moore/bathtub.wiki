@@ -55,7 +55,7 @@ Leading and trailing whitespace is ignored.
         Given a Bathtub simulation
 ```
 The fourth, fifth, and sixth lines are the steps that make up the scenario.
-Steps are simple sequential statements that break a scenario into discreet chunks.
+Steps are simple sequential statements that break a scenario into discrete chunks.
 Gherkin steps [famously](https://www.google.com/search?q=given+when+then) start with the keywords "`Given`", "`When`", or "`Then`", without colons.
 There are other keywords as well: "`And`", "`But`", and "`*`", which can be viewed as a bullet point or wildcard.
 Choose the keyword that makes your steps and scenarios the most readable.
