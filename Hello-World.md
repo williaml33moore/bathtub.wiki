@@ -259,7 +259,7 @@ Since our simple test is not self-checking, we must examine the log file.
 By default Bathtub emits several messages containing the tag "bathtub" to the log file.
 Bathtub logs the name of the feature files it reads, and a dump of the parsed feature files in the form of a recursive UVM object tree.
 Then, when Bathtub starts running the feature file, it prints out each Gherkin line as it goes: `Feature:`, `Scenario:`, `Given`, `When`, `Then`.
-This is a nice benefit of a Gherkin's granularity; a Bathtub test is self-documenting.
+This is a nice benefit of Gherkin's granularity; a Bathtub test is self-documenting.
 You can always tell where it is and what it's doing.
 
 For each step, our catch-all step definition dumps the step's attributes.
